@@ -121,7 +121,7 @@ body[data-style="wool"] {
 
 /* ---------- reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 130px; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--anchor-pad, 130px); }
 body {
   margin: 0;
   font-family: var(--sans);
@@ -220,7 +220,7 @@ code { font-family: var(--mono); font-size: .88em; background: rgba(36, 31, 25, 
 
 /* ---------- style tabs ---------- */
 .stylebar {
-  position: sticky; top: 53px; z-index: 55;
+  position: sticky; top: var(--topbar-h, 53px); z-index: 55;
   background: linear-gradient(180deg, rgba(246, 239, 226, .97), rgba(246, 239, 226, .88));
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
@@ -233,8 +233,9 @@ code { font-family: var(--mono); font-size: .88em; background: rgba(36, 31, 25, 
   margin: 0; font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
   color: var(--ink-faint); flex: none; font-weight: 600;
 }
-.tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px; scrollbar-width: none; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
-.tabs::-webkit-scrollbar { display: none; }
+/* 스타일이 늘어도 잘리지 않게 한 줄 가로 스크롤 대신 줄바꿈 그리드를 씁니다.
+   (예전엔 overflow-x:auto + 스크롤바 숨김이라 PC 폭에서 09 같은 끝 항목이 반쯤 잘려 보였습니다) */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px; flex: 1 1 auto; min-width: 0; }
 .tab {
   display: inline-flex; align-items: center; gap: 9px;
   background: transparent; border: 1px solid var(--line-strong);
@@ -673,19 +674,11 @@ main { display: block; }
   .stylebar-inner { padding: 9px 16px; gap: 10px; }
   .section { padding: 42px 16px; }
   .hero { padding: 28px 16px 30px; }
-  .stylebar { top: 49px; }
   .tab { padding: 5px 12px 5px 6px; }
   .tab-text em { display: none; }
-  .stylebar-inner { position: relative; }
-  .stylebar-inner::after {
-    content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 36px;
-    background: linear-gradient(90deg, rgba(246, 239, 226, 0), rgba(246, 239, 226, .96));
-    pointer-events: none;
-  }
 }
 
 @media (max-width: 560px) {
-  html { scroll-padding-top: 118px; }
   body { font-size: 15px; }
   .brand-text em { display: none; }
   .brand-text b { font-size: 14px; }
@@ -693,7 +686,6 @@ main { display: block; }
   .lib-btn b { min-width: 18px; height: 18px; font-size: 10.5px; }
   .hero h1 { font-size: 30px; }
   .hero-art { transform: none; max-width: 100%; }
-  .stylebar { top: 47px; }
   .stylebar-label { display: none; }
   .tabs { gap: 6px; }
   .tab { padding: 5px 11px 5px 5px; }

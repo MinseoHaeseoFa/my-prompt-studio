@@ -122,7 +122,7 @@
   function renderTabs() {
     $("#styleTabs").innerHTML = STYLES.map(
       (s, i) => `<button type="button" class="tab" role="tab" data-style="${s.id}" aria-selected="${s.id === currentId}">
-        <span class="tab-num" aria-hidden="true">0${i + 1}</span>
+        <span class="tab-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
         <span class="tab-text"><b>${esc(s.tab)}</b><em>${esc(s.name)} · ${esc(s.tabSub)}</em></span>
       </button>`
     ).join("");
@@ -144,6 +144,7 @@
     if (!box) return;
     const tab = box.querySelector(`[data-style="${currentId}"]`);
     if (!tab) return;
+    if (box.scrollWidth <= box.clientWidth + 1) return;   /* 줄바꿈으로 다 보이면 스크롤할 것이 없습니다 */
     const left = tab.offsetLeft - (box.clientWidth - tab.offsetWidth) / 2;
     box.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
   }
@@ -952,6 +953,20 @@
     });
   }
 
+  /* ---------------- sticky 높이 동기화 ---------------- */
+  /* 스타일 탭이 한 줄을 넘어 줄바꿈되면 스타일 바 높이가 달라집니다. 고정 위치(top)와
+     앵커 이동 여백(scroll-padding-top)을 실제 높이로 맞춰, 탭이 늘어나도 겹치거나 가려지지 않게 합니다. */
+  function syncStickyMetrics() {
+    const top = document.querySelector(".topbar");
+    const bar = document.querySelector(".stylebar");
+    if (!top || !bar) return;
+    const th = Math.round(top.getBoundingClientRect().height);
+    const bh = Math.round(bar.getBoundingClientRect().height);
+    const root = document.documentElement;
+    root.style.setProperty("--topbar-h", th + "px");
+    root.style.setProperty("--anchor-pad", th + bh + 10 + "px");
+  }
+
   /* ---------------- init ---------------- */
   function init() {
     if (!STYLES.length) return;
@@ -965,6 +980,10 @@
     renderLibrary();
     bind();
     update();
+    syncStickyMetrics();
+    window.addEventListener("resize", syncStickyMetrics);
+    window.addEventListener("load", syncStickyMetrics);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncStickyMetrics);
   }
 
   document.addEventListener("DOMContentLoaded", init);
