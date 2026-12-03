@@ -1,5 +1,5 @@
 /* ============================================================
-   My Prompt Studio · data/mini.js
+   PicturePrompt Studio · data/mini.js
    ⑤ MINI — 미니어처 피규어형 (무광 점토 · 시네마틱 매크로)
    @sibal.kirok 스레드 「월요일의 김씨 (feat.연차)」의 화면 언어를
    분석해, 이미지/영상 × 영어/한국어 4종 프롬프트로 다시 엮은 모듈.

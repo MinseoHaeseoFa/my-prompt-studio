@@ -1,5 +1,5 @@
 /* ============================================================
-   My Prompt Studio · app.js
+   PicturePrompt Studio · app.js
    스타일 탭 · 동적 빌더 · 프롬프트 4종 · 보관함(localStorage) · .md 내보내기
    스타일별 지식은 data/*.js 에만 있고, 이 파일은 엔진입니다.
    ============================================================ */
@@ -702,7 +702,7 @@
 
   function buildMarkdown(list) {
     const lines = [
-      "# My Prompt Studio · 프롬프트 보관함",
+      "# PicturePrompt Studio · 프롬프트 보관함",
       "",
       `- 내보낸 시각: ${fmtDate(new Date().toISOString())}`,
       `- 저장된 프롬프트: ${list.length}개`,

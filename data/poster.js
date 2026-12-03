@@ -1,5 +1,5 @@
 /* ============================================================
-   My Prompt Studio · data/poster.js
+   PicturePrompt Studio · data/poster.js
    ⑦ POSTER — 펜 앤 잉크 도시 포스터형 (순백 종이 · 플랫 채색)
    @ai_traveler_k 스레드 「한국 도시들을 펜 드로잉 & 채색으로」의
    화면 언어를 분석해, 이미지/영상 × 영어/한국어 4종 프롬프트로

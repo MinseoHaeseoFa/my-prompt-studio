@@ -1,5 +1,5 @@
 /* ============================================================
-   My Prompt Studio · data/wash.js
+   PicturePrompt Studio · data/wash.js
    ⑥ WASH — 전통 수채 초상형 (코튼지 · 젖은 번짐)
    @fran_co_657 스레드 「RAINY DAY LETTER — 비 오는 날의 수채화」의
    화면 언어를 분석해, 이미지/영상 × 영어/한국어 4종 프롬프트로

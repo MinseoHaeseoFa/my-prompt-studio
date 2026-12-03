@@ -1,5 +1,5 @@
 /* ============================================================
-   My Prompt Studio · data/zen.js
+   PicturePrompt Studio · data/zen.js
    ④ ZEN — 라인 아트 풍경형 (가는 먹선 · 은행잎 노랑)
    @zen.ai.kr(@Dhruv의 line-art-animation 스킬) 24초 은행나무길
    영상의 화면 언어를 분석해, 이미지/영상 × 영어/한국어 4종

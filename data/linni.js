@@ -1,5 +1,5 @@
 /* ============================================================
-   My Prompt Studio · data/linni.js
+   PicturePrompt Studio · data/linni.js
    ① 린니 — 에세이 시퀀스형 (종이 · 잉크 펜선)
    linni-prompt-studio/ 의 스타일 DNA · 프리셋 8종 · 샘플을 계승해
    이미지/영상 × 영어/한국어 4종 프롬프트로 다시 엮은 모듈.

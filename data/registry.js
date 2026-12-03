@@ -1,5 +1,5 @@
 /* ============================================================
-   My Prompt Studio · data/registry.js
+   PicturePrompt Studio · data/registry.js
    스타일 레지스트리와 모든 스타일이 공유하는 선택지.
 
    새 스타일을 추가하는 법:
