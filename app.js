@@ -1,6 +1,6 @@
 /* ============================================================
    PicturePrompt Studio · app.js
-   스타일 탭 · 동적 빌더 · 프롬프트 4종 · 보관함(localStorage) · .md 내보내기
+   스타일 탭 · 동적 빌더 · 프롬프트 네 가지 · 보관함(localStorage) · .md 내보내기
    스타일별 지식은 data/*.js 에만 있고, 이 파일은 엔진입니다.
    ============================================================ */
 
@@ -12,13 +12,17 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
   const CARDS = [
-    { key: "imageEn", icon: "🖼️", title: "이미지 프롬프트", kind: "image", lang: "ENGLISH", cls: "en" },
-    { key: "imageKo", icon: "🖼️", title: "이미지 프롬프트", kind: "image", lang: "한국어", cls: "ko" },
-    { key: "motionEn", icon: "🎬", title: "영상 모션 프롬프트", kind: "motion", lang: "ENGLISH", cls: "en" },
-    { key: "motionKo", icon: "🎬", title: "영상 모션 프롬프트", kind: "motion", lang: "한국어", cls: "ko" }
+    { key: "imageEn", icon: "🖼️", title: "이미지 프롬프트", kind: "image", lang: "영문", cls: "en" },
+    { key: "imageKo", icon: "🖼️", title: "이미지 프롬프트", kind: "image", lang: "국문", cls: "ko" },
+    { key: "motionEn", icon: "🎬", title: "영상 모션 프롬프트", kind: "motion", lang: "영문", cls: "en" },
+    { key: "motionKo", icon: "🎬", title: "영상 모션 프롬프트", kind: "motion", lang: "국문", cls: "ko" }
   ];
 
-  /* 날짜·서명·@계정 워터마크 금지 — 스타일 파일이 빠뜨려도 엔진이 4종 모두에 마지막으로 붙입니다.
+  /* 화면에 개수를 적을 때 쓰는 한글 수사 — 카드 수가 바뀌어도 문구가 따라갑니다 */
+  const KO_NUM = { 1: "한", 2: "두", 3: "세", 4: "네", 5: "다섯", 6: "여섯" };
+  const COUNT_KO = (n) => `${KO_NUM[n] || n} 가지`;
+
+  /* 날짜·서명·@계정 워터마크 금지 — 스타일 파일이 빠뜨려도 엔진이 네 가지 모두에 마지막으로 붙입니다.
      글귀(캡션)는 스타일이 의도적으로 그리는 것이라 "위에서 요청한 글귀 외"로 한정합니다. */
   const TEXT_GUARD = {
     en: "No date stamp, no time stamp, no signature, no watermark, no logo, and no @ username or social media handle anywhere in the frame; no text beyond the caption this prompt already asks for.",
@@ -134,8 +138,23 @@
     const presetCount = STYLES.reduce((n, s) => n + ((s.presets && s.presets.length) || 0), 0);
     const sEl = $("#statStyles");
     const pEl = $("#statPresets");
+    const oEl = $("#statOutputs");
     if (sEl) sEl.textContent = String(styleCount);
     if (pEl) pEl.textContent = String(presetCount);
+    if (oEl) oEl.textContent = COUNT_KO(CARDS.length);
+  }
+
+  /* 메타 설명도 등록된 스타일에서 만듭니다 — 스타일을 더해도 설명문이 옛 목록으로 남지 않게. */
+  function renderMetaDescription() {
+    const meta = document.querySelector('meta[name="description"]');
+    if (!meta || !STYLES.length) return;
+    const tabs = STYLES.map((s) => s.tab);
+    const shown = tabs.slice(0, 4).join("·");
+    const more = tabs.length > 4 ? " 등" : "";
+    meta.setAttribute(
+      "content",
+      `PicturePrompt Studio — ${shown}${more} ${tabs.length}가지 화풍을 고르고 상황만 적으면 이미지 프롬프트와 영상 모션 프롬프트가 영문·국문 ${COUNT_KO(CARDS.length)}로 한 화면에서 나오는 프롬프트 스튜디오.`
+    );
   }
 
   /* 활성 탭이 모바일 스트립에서 잘리지 않게 가로 스크롤만 가운데로 맞춥니다 */
@@ -216,7 +235,7 @@
       })
       .join("");
     $("#presetLead").textContent =
-      `${style.name} 스타일의 상황 카드 ${style.presets.length}장입니다. 누르면 장면·색·구도가 빌더에 들어가고, 아래 프롬프트 4종이 바로 다시 쓰입니다.`;
+      `${style.name} 스타일의 상황 카드 ${style.presets.length}장입니다. 누르면 장면·색·구도가 빌더에 들어가고, 아래 프롬프트 네 가지가 바로 다시 쓰입니다.`;
   }
 
   /* ---------------- render: controls ---------------- */
@@ -378,7 +397,7 @@
       const pre = document.getElementById("pre-" + k);
       const cnt = document.getElementById("cnt-" + k);
       if (pre) pre.textContent = prompts[k];
-      if (cnt) cnt.textContent = k.endsWith("Ko") ? `${prompts[k].length.toLocaleString()}자` : `${prompts[k].length.toLocaleString()} chars`;
+      if (cnt) cnt.textContent = `${prompts[k].length.toLocaleString()}자`;
     });
 
     const p = presetOf(style, ss);
@@ -397,7 +416,7 @@
     const ratioSpec = style.controls.find((c) => c.key === "ratio");
     const ratio = (ratioSpec ? ratioSpec.options : window.MPS.RATIOS).find((r) => r.id === ss.c.ratio);
     if (ratio) {
-      $("#ratioNote").textContent = `${ratio.label} · ${ratio.note} · 이미지 프롬프트에는 "${ratio.en}" 기준으로 적혀 있습니다. 미드저니라면 끝에 --ar ${ratio.id} 를 붙이세요.`;
+      $("#ratioNote").textContent = `${ratio.label} · ${ratio.note} · 이미지 프롬프트에는 "${ratio.en}" 기준으로 적혀 있습니다. 미드저니처럼 비율을 옵션으로 받는 도구라면 끝에 --ar ${ratio.id} 를 붙이세요.`;
     }
 
     resetCopyButtons();
@@ -622,7 +641,7 @@
               <p class="lib-caption">${esc(item.caption || "")}</p>
               <p class="lib-meta">${esc(item.meta || "")}</p>
               <details class="lib-details">
-                <summary>프롬프트 4종 보기</summary>
+                <summary>프롬프트 네 가지 보기</summary>
                 <div class="lib-prompts">
                   <div><h4>🖼️ 이미지 · EN</h4><pre>${esc(item.prompts.imageEn)}</pre></div>
                   <div><h4>🖼️ 이미지 · KO</h4><pre>${esc(item.prompts.imageKo)}</pre></div>
@@ -632,7 +651,7 @@
               </details>
               <div class="lib-btns">
                 <button type="button" class="mini-btn" data-load="${esc(item.id)}">불러오기</button>
-                <button type="button" class="mini-btn" data-copy-item="${esc(item.id)}">4종 복사</button>
+                <button type="button" class="mini-btn" data-copy-item="${esc(item.id)}">네 가지 복사</button>
                 <button type="button" class="mini-btn danger" data-del="${esc(item.id)}">삭제</button>
               </div>
             </article>`;
@@ -640,7 +659,7 @@
           .join("")
       : `<div class="lib-empty">
           <p class="lib-empty-emoji" aria-hidden="true">🗂️</p>
-          <p>아직 비어 있습니다. 빌더에서 마음에 드는 조합을 만든 뒤 <b>보관함에 저장</b>을 눌러 주세요.</p>
+          <p>빌더에서 마음에 드는 조합을 만든 뒤 <b>보관함에 저장</b>을 눌러 주세요.</p>
         </div>`;
   }
 
@@ -875,7 +894,7 @@
 
     $("#copyAllBtn").addEventListener("click", async () => {
       const ok = await writeClipboard(allPromptsText());
-      toast(ok ? "프롬프트 4종을 한 번에 복사했습니다" : "복사가 막혔습니다. 각 카드의 복사를 눌러 주세요");
+      toast(ok ? "프롬프트 네 가지를 한 번에 복사했습니다" : "복사가 막혔습니다. 각 카드의 복사를 눌러 주세요");
     });
 
     $("#promptGrid").addEventListener("click", (e) => {
@@ -919,7 +938,7 @@
           item.prompts.motionKo
         ].join("\n");
         const ok = await writeClipboard(text);
-        toast(ok ? "4종을 복사했습니다" : "복사가 막혔습니다");
+        toast(ok ? "프롬프트 네 가지를 복사했습니다" : "복사가 막혔습니다");
       }
     });
 
@@ -971,6 +990,7 @@
   function init() {
     if (!STYLES.length) return;
     renderHeroStats();
+    renderMetaDescription();
     renderTabs();
     renderPromptCards();
     renderStyleIntro();
