@@ -227,10 +227,10 @@ code { font-family: var(--mono); font-size: .88em; background: rgba(36, 31, 25, 
 }
 .stylebar-inner {
   max-width: 1300px; margin: 0 auto; padding: 10px 24px;
-  display: flex; align-items: center; gap: 14px;
+  display: flex; align-items: flex-start; gap: 14px;
 }
 .stylebar-label {
-  margin: 0; font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+  margin: 12px 0 0; font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
   color: var(--ink-faint); flex: none; font-weight: 600;
 }
 /* 스타일이 늘어도 잘리지 않게 한 줄 가로 스크롤 대신 줄바꿈 그리드를 씁니다.
