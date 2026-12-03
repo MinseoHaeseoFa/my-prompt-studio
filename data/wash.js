@@ -63,15 +63,15 @@
     },
     afterRain: {
       label: "비 갠 뒤",
-      en: "the rain has just stopped: mirror puddles, dripping eaves, low warm sun breaking through",
-      ko: "비가 막 그친 순간 — 거울 같은 물웅덩이, 처마에서 떨어지는 물방울, 비껴드는 낮은 햇살",
+      en: "the rain has just stopped: mirror puddles, dripping ledges, low warm sun breaking through",
+      ko: "비가 막 그친 순간 — 거울 같은 물웅덩이, 가장자리에서 떨어지는 물방울, 비껴드는 낮은 햇살",
       short: "just after the rain",
-      shortKo: "비 갠 뒤의 거리"
+      shortKo: "비 갠 뒤"
     },
     snow: {
       label: "눈",
-      en: "quiet snowfall, flakes caught on the shoulders and in the hair, the street hushed and pale",
-      ko: "조용히 내리는 눈, 어깨와 머리카락에 앉은 눈송이, 소리 없이 옅어진 거리",
+      en: "quiet snowfall, flakes caught on the shoulders and in the hair, the scene hushed and pale",
+      ko: "조용히 내리는 눈, 어깨와 머리카락에 앉은 눈송이, 소리 없이 옅어진 풍경",
       short: "quiet snowfall",
       shortKo: "조용히 내리는 눈"
     },
@@ -235,14 +235,14 @@
     },
     full: {
       label: "전신 작게",
-      en: "a wide full-body shot with the figure small in the lower third and a great deal of wet street around them",
-      ko: "전신이 아래 1/3에 작게 놓이고 젖은 거리가 넓게 둘러싼 와이드 숏",
+      en: "a wide full-body shot with the figure small in the lower third and a great deal of wet ground around them",
+      ko: "전신이 아래 1/3에 작게 놓이고 젖은 바닥이 넓게 둘러싼 와이드 숏",
       short: "wide full-body shot"
     },
     back: {
       label: "뒷모습",
-      en: "a view from behind as the figure walks away, small against the wet street",
-      ko: "걸어가는 뒷모습 — 젖은 거리 위에 작게 남은",
+      en: "a view from behind as the figure walks away, small against the wet ground",
+      ko: "걸어가는 뒷모습 — 젖은 바닥 위에 작게 남은",
       short: "view from behind"
     }
   };
@@ -492,17 +492,18 @@
         const sceneEn = ctx.scene("en");
         const hasUmbrella = ctx.get("umbrella").id !== "none";
         const couple = ctx.get("subject").id === "couple";
+        const shotPairEn = couple ? shot.en.replace(/\bthe figure\b/g, "the two figures").replace(/\bwalks\b/g, "walk") : shot.en;
         const sceneBriefEn = couple
           ? H.cap(sceneEn).replace(/^The figure /, "The two figures ").replace(/\bpauses\b/, "pause").replace(/\bstands\b/, "stand").replace(/\bwalks\b/, "walk").replace(/\bsits\b/, "sit").replace(/\bturns\b/, "turn").replace(/\blooks\b/, "look")
           : H.cap(sceneEn);
 
         if (ctx.brief) {
           return [
-            `A traditional watercolor portrait on cold-pressed cotton paper, painted by hand: ${subj.en}, ${outfit.en}, ${couple && umb.pluralEn ? umb.pluralEn : umb.en}.`,
+            `A traditional watercolor portrait on cold-pressed cotton paper, painted by hand: ${subj.en}, ${couple ? "both in " + outfit.en : outfit.en}, ${couple && umb.pluralEn ? umb.pluralEn : umb.en}.`,
             `${H.cap(place.en)}. ${H.cap(weather.en)}.`,
             `Translucent wet-on-wet washes in three or four layers, pigment granulating at the edges, thin 0.5 mm pencil contours on the hair and face only, generous unpainted white paper at the top and bottom.`,
             `${H.cap(pal.en)}. ${H.cap(light.en)}.`,
-            `${H.cap(shot.en)}, ${ratio.en}.`,
+            `${H.cap(shotPairEn)}, ${ratio.en}.`,
             `${sceneBriefEn}.`,
             `Hand-painted watercolor only — no photograph, no 3D, no even filter, no text, no date, no watermark, no signature, no logo.`
           ].join(" ");
@@ -510,13 +511,13 @@
 
         return [
           `A traditional watercolor portrait painted by hand on a sheet of cold-pressed cotton watercolor paper — a picture, not a photograph filtered to look painted.`,
-          `Subject: ${subj.en}. ${H.cap(outfit.en)}. ${couple ? "Both figures keep natural, believable proportions and anatomy; their faces stay recognizable and calm, with a very faint smile and no beautifying or reshaping of the features." : "The figure keeps natural, believable proportions and anatomy; the face stays recognizable and calm, with a very faint smile and no beautifying or reshaping of the features."}`,
+          `Subject: ${subj.en}. ${H.cap(couple ? "both in " + outfit.en : outfit.en)}. ${couple ? "Both figures keep natural, believable proportions and anatomy; their faces stay recognizable and calm, with a very faint smile and no beautifying or reshaping of the features." : "The figure keeps natural, believable proportions and anatomy; the face stays recognizable and calm, with a very faint smile and no beautifying or reshaping of the features."}`,
           `Scene: ${place.en}. ${H.cap(weather.en)}. ${H.cap(couple && umb.pluralEn ? umb.pluralEn : umb.en)}.`,
           `Paper and paint: the surface is 300 g cold-pressed cotton paper whose tooth catches the pigment, so every wash carries a fine grain and small granulated specks settle where the water dried. Pigment is applied in three to six thin translucent layers, wet into wet, so colours meet in soft bleeding edges; where a wash dries, a darker line of pigment gathers at its border. Brush strokes are left visible and are never smoothed away.`,
           `Line: a single 0.5 mm graphite pencil draws only the hair strands, the face contour, the hands and the coat lapels — short broken strokes laid partly over the paint. The background is described by wash shapes alone, with almost no line.`,
           `Focus: the face and hands stay comparatively crisp while the buildings and trees behind lose their edges as if the colour were still wet. Distance is made by bleeding, not by photographic bokeh.`,
           `Colour and light: ${pal.en}. ${H.cap(light.en)}. Overall the value range stays low and gentle, with no neon, no pure black and no digital gradient.`,
-          `Space: ${shot.en}, ${ratio.en}. The paint fades out toward the lower and upper edges of the sheet, leaving unpainted white paper there; no border is drawn, no frame is added.`,
+          `Space: ${shotPairEn}, ${ratio.en}. The paint fades out toward the lower and upper edges of the sheet, leaving unpainted white paper there; no border is drawn, no frame is added.`,
           `Details worth having: ${hasUmbrella ? "a few drops falling from the umbrella rim" : "a few drops sliding from the coat sleeve"}, wet leaves shivering, the warm window light reflected in a puddle, the paper going paler toward the corners.`,
           `Scene direction: ${H.cap(H.stripDot(sceneEn)).replace(/^The figure /, couple ? "The two figures " : "The figure ").replace(/\bpauses\b/, couple ? "pause" : "pauses").replace(/\bstands\b/, couple ? "stand" : "stands").replace(/\bwalks\b/, couple ? "walk" : "walks").replace(/\bturns\b/, couple ? "turn" : "turns").replace(/\blooks\b/, couple ? "look" : "looks")}.`,
           `Mood: quiet, delicate and a little melancholic — a letter written on a rainy afternoon, held with both hands.`,
@@ -542,7 +543,7 @@
 
         if (ctx.brief) {
           return [
-            `콜드프레스 코튼 수채화지에 손으로 그린 전통 수채화 초상: ${subj.ko}, ${outfit.ko}, ${coupleKo && umb.pluralKo ? umb.pluralKo : umb.ko}.`,
+            `콜드프레스 코튼 수채화지에 손으로 그린 전통 수채화 초상: ${subj.ko}, ${coupleKo ? "두 사람 모두 " + outfit.ko : outfit.ko}, ${coupleKo && umb.pluralKo ? umb.pluralKo : umb.ko}.`,
             `${place.ko}. ${weather.ko}.`,
             `투명한 수채를 3~4겹 wet-on-wet으로, 가장자리에 물감 알갱이, 머리카락과 얼굴에만 가는 0.5mm 연필선, 위아래 가장자리에 칠하지 않은 흰 종이.`,
             `${pal.ko}. ${light.ko}.`,
@@ -554,7 +555,7 @@
 
         return [
           `콜드프레스 코튼 수채화지 위에 손으로 그린 전통 수채화 초상. 사진에 수채 필터를 씌운 것이 아니라, 실제로 그린 그림이어야 합니다.`,
-          `인물: ${subj.ko}. ${outfit.ko}. ${coupleKo ? "두 사람 모두 인체 비율과 해부를 자연스럽고 믿을 만하게 유지하고, 얼굴은 알아볼 수 있게 차분하게 — 아주 희미한 미소 한 점, 과도한 미화나 얼굴 재구성은 없습니다." : "인체 비율과 해부는 자연스럽고 믿을 만하게 유지하고, 얼굴은 알아볼 수 있게 차분하게 — 아주 희미한 미소 한 점, 과도한 미화나 얼굴 재구성은 없습니다."}`,
+          `인물: ${subj.ko}. ${coupleKo ? "두 사람 모두 " + outfit.ko : outfit.ko}. ${coupleKo ? "두 사람 모두 인체 비율과 해부를 자연스럽고 믿을 만하게 유지하고, 얼굴은 알아볼 수 있게 차분하게 — 아주 희미한 미소 한 점, 과도한 미화나 얼굴 재구성은 없습니다." : "인체 비율과 해부는 자연스럽고 믿을 만하게 유지하고, 얼굴은 알아볼 수 있게 차분하게 — 아주 희미한 미소 한 점, 과도한 미화나 얼굴 재구성은 없습니다."}`,
           `장면: ${place.ko}. ${weather.ko}. ${coupleKo && umb.pluralKo ? umb.pluralKo : umb.ko}.`,
           `종이와 물감: 300g 콜드프레스 코튼지의 요철이 물감을 머금어 모든 채색에 고운 알갱이가 깔리고, 물이 마른 자리에는 작은 침전물이 앉습니다. 물감은 3~6겹의 얇고 투명한 층으로, 젖은 상태에서 겹쳐 칠해 색이 만나는 곳은 부드럽게 번지고, 한 겹이 마르면 가장자리에 진한 물감 테두리가 남습니다. 붓이 지나간 자국은 지우지 않고 그대로 둡니다.`,
           `선: 0.5mm 연필 하나로 머리카락 결, 얼굴 윤곽, 손, 옷깃에만 짧게 끊어 긋습니다. 일부는 채색 위에 살짝 얹힙니다. 배경은 거의 선 없이 물감의 형태로만 설명합니다.`,
