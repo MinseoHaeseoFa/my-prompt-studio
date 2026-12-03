@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PicturePrompt Studio · live audit</title>
+<style>
+  body{font:14px/1.5 monospace;margin:0;padding:16px;background:#111;color:#eee}
+  h1{font-size:16px}
+  #out{white-space:pre-wrap;word-break:break-all}
+  iframe{position:fixed;left:-20000px;top:0;border:0}
+</style>
+</head>
+<body>
+<h1>PicturePrompt Studio · live audit</h1>
+<p id="status">running…</p>
+<pre id="out"></pre>
+<script>
+(async function () {
+  const sizes = [[1280, 800], [800, 900], [390, 844]];
+  const styleIds = ["linni","hsh","yuna","zen","mini","wash","poster","calli","wool"];
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const results = { pageErrors: [], sizes: [], finishedAt: new Date().toISOString() };
+  window.addEventListener("error", (e) => results.pageErrors.push(String(e.message || e.error)));
+  window.addEventListener("unhandledrejection", (e) => results.pageErrors.push(String(e.reason)));
+
+  async function ready(w, d) {
+    const t0 = Date.now();
+    while (Date.now() - t0 < 15000) {
+      const pre = d.querySelector("#pre-imageEn");
+      if (pre && pre.textContent.length > 80 && d.querySelectorAll("#styleTabs [data-style]").length === 9) return;
+      await wait(100);
+    }
+    throw new Error("app init timeout");
+  }
+
+  function measure(w, d) {
+    const de = d.documentElement;
+    const over = [];
+    d.querySelectorAll("body *").forEach((el) => {
+      const cs = d.defaultView.getComputedStyle(el);
+      if (cs.position === "fixed" || cs.display === "none" || cs.visibility === "hidden") return;
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.right > w.innerWidth + 1) {
+        over.push(`${el.tagName.toLowerCase()}.${String(el.className || "").split(" ")[0]} right=${Math.round(r.right)}`);
+      }
+    });
+    return {
+      innerWidth: w.innerWidth,
+      innerHeight: w.innerHeight,
+      scrollWidth: de.scrollWidth,
+      clientWidth: de.clientWidth,
+      bodyScrollWidth: d.body.scrollWidth,
+      overflowPx: de.scrollWidth - de.clientWidth,
+      overflowing: over.slice(0, 10),
+      overflowingCount: over.length
+    };
+  }
+
+  for (const [width, height] of sizes) {
+    const rec = { width, height, errors: [], styles: {} };
+    const f = document.createElement("iframe");
+    f.width = width;
+    f.height = height;
+    f.src = "../index.html?live-audit=" + width + "-" + Date.now();
+    document.body.appendChild(f);
+    try {
+      await new Promise((res, rej) => {
+        f.onload = res;
+        setTimeout(() => rej(new Error("iframe load timeout")), 20000);
+      });
+      const w = f.contentWindow, d = f.contentDocument;
+      w.addEventListener("error", (e) => rec.errors.push("error: " + String(e.message || e.error)));
+      w.addEventListener("unhandledrejection", (e) => rec.errors.push("rejection: " + String(e.reason)));
+      const origError = w.console.error.bind(w.console);
+      w.console.error = (...args) => { rec.errors.push("console.error: " + args.map(String).join(" ")); origError(...args); };
+      await ready(w, d);
+      rec.load = measure(w, d);
+      rec.title = d.title;
+      rec.styleCount = d.querySelectorAll("#styleTabs [data-style]").length;
+
+      for (const id of styleIds) {
+        const tab = d.querySelector(`[data-style="${id}"]`);
+        if (!tab) { rec.errors.push("missing tab " + id); continue; }
+        tab.click();
+        await wait(40);
+        const presets = Array.from(d.querySelectorAll("#presetGrid [data-preset]")).map((el) => el.dataset.preset);
+        const lens = ["imageEn","imageKo","motionEn","motionKo"].map((k) => (d.querySelector("#pre-" + k) || {}).textContent || "");
+        rec.styles[id] = {
+          presetCount: presets.length,
+          promptLengths: lens.map((s) => s.length),
+          emptyPrompt: lens.some((s) => s.trim().length < 40),
+          presetErrors: []
+        };
+        for (const pid of presets) {
+          const card = d.querySelector(`#presetGrid [data-preset="${pid}"]`);
+          if (!card) { rec.styles[id].presetErrors.push("missing preset " + pid); continue; }
+          card.click();
+          await wait(15);
+          const t = d.querySelector("#pre-imageEn").textContent || "";
+          if (t.trim().length < 40) rec.styles[id].presetErrors.push("empty prompt after " + pid);
+        }
+      }
+
+      /* 05. 미니어처 — 사람 없음 + 동반 동물 없음 + 크림 스튜디오 */
+      d.querySelector('[data-style="mini"]').click();
+      await wait(60);
+      d.querySelector('[data-preset="monday-leave"]').click();
+      await wait(60);
+      d.querySelector('[data-key="crowd"][data-val="empty"]').click();
+      d.querySelector('[data-key="companion"][data-val="none"]').click();
+      d.querySelector('[data-key="palette"][data-val="cream"]').click();
+      await wait(80);
+      const get = (k) => (d.querySelector("#pre-" + k) || {}).textContent || "";
+      rec.miniEmpty = {
+        imageEn: get("imageEn").slice(0, 900),
+        motionEn: get("motionEn").slice(0, 900),
+        imageKo: get("imageKo").slice(0, 700),
+        motionKo: get("motionKo").slice(0, 700),
+        crowdWordsEn: (get("imageEn") + " " + get("motionEn")).match(/\b(crowd|pedestrian|pedestrians|people)\b/gi) || [],
+        crowdWordsKo: (get("imageKo") + " " + get("motionKo")).match(/군중|행인|사람들/g) || []
+      };
+      /* 간결 모드 */
+      const brief = d.querySelector("#briefMode");
+      brief.click();
+      await wait(80);
+      rec.brief = {
+        imageEnLength: (d.querySelector("#pre-imageEn").textContent || "").length,
+        motionKoLength: (d.querySelector("#pre-motionKo").textContent || "").length
+      };
+      brief.click();
+      await wait(40);
+      rec.after = measure(w, d);
+      rec.promptCards = d.querySelectorAll(".prompt-card").length;
+    } catch (e) {
+      rec.errors.push("FATAL: " + String(e && e.message ? e.message : e));
+    }
+    f.remove();
+    results.sizes.push(rec);
+  }
+  window.__AUDIT_RESULTS = results;
+  document.getElementById("status").textContent = "done";
+  document.getElementById("out").textContent = JSON.stringify(results, null, 2);
+})();
+</script>
+</body>
+</html>
