@@ -687,10 +687,11 @@ main { display: block; }
   .hero h1 { font-size: 30px; }
   .hero-art { transform: none; max-width: 100%; }
   .stylebar-label { display: none; }
-  .tabs { gap: 6px; }
-  .tab { padding: 5px 11px 5px 5px; }
-  .tab-text b { font-size: 12.5px; }
-  .tab-num { width: 21px; height: 21px; font-size: 9.5px; }
+  /* 좁은 화면에서는 칩을 조금 줄여 9개가 3줄에 들어가게 (스타일 바가 화면을 덮지 않도록) */
+  .tabs { gap: 5px; }
+  .tab { padding: 4px 9px 4px 4px; gap: 6px; }
+  .tab-text b { font-size: 12px; }
+  .tab-num { width: 20px; height: 20px; font-size: 9px; }
   .facts { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .dna-grid { grid-template-columns: minmax(0, 1fr); }
   .preset-grid { grid-template-columns: minmax(0, 1fr); }
