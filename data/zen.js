@@ -245,8 +245,8 @@
       caption: "가을은 담장 밖에서 먼저 온다.",
       captions: ["가을은 담장 밖에서 먼저 온다.", "노란 잎이 길을 먼저 밝힌다.", "한 해가 여기서 노랗게 익는다."],
       scene: {
-        en: "two tall ginkgo trees at the left and right edges send their canopies out until they almost meet overhead, filling the upper half of the frame; a walker with a small dog crosses the leaf carpet below the palace wall",
-        ko: "좌우 가장자리의 큰 은행나무 두 그루가 수관을 뻗어 머리 위에서 거의 만나며 화면 위 절반을 채우고, 담장 아래 낙엽 카펫 위로 강아지를 데리고 걷는 사람이 지나갑니다"
+        en: "a calm, wide view with soft, even light and generous open paper",
+        ko: "부드럽고 고른 빛과 넉넉한 여백이 있는 조용하고 넓은 장면"
       },
       seed: { place: "palace", foliage: "ginkgo", figures: "dog", motion: "drift", air: "some", light: "afternoon", ratio: "9:16" }
     },
@@ -259,8 +259,8 @@
       caption: "꽃잎이 길을 대신 밟아 준다.",
       captions: ["꽃잎이 길을 대신 밟아 준다.", "봄은 골목 끝에서 먼저 피었다.", "돌 위에 내려앉은 분홍."],
       scene: {
-        en: "two cherry trees arch over a hanok alley, their blossom canopies meeting at the top of the frame while single petals drift down onto the paving stones; two figures walk away from the viewer side by side",
-        ko: "한옥 골목 위로 벚나무 두 그루가 아치를 만들며 수관이 화면 위에서 만나고, 꽃잎 한 장씩 돌바닥으로 내려앉습니다. 두 사람이 나란히 걸어갑니다"
+        en: "a quiet, narrow alley view with soft air and still stones",
+        ko: "부드러운 공기와 고요한 돌바닥이 있는 조용하고 좁은 골목 장면"
       },
       seed: { place: "hanok", foliage: "cherry", figures: "pair", motion: "walk", air: "many", light: "overcast", ratio: "9:16" }
     },
@@ -273,8 +273,8 @@
       caption: "붉은 잎이 강물보다 먼저 흐른다.",
       captions: ["붉은 잎이 강물보다 먼저 흐른다.", "난간을 따라 가을이 흐른다.", "강은 조용하고 잎은 시끄럽다."],
       scene: {
-        en: "two crimson maples lean over a riverside promenade, their canopies covering the upper half while red leaves fall past the iron railing; one walker follows a small dog along the water",
-        ko: "진홍 단풍나무 두 그루가 강변 산책로 위로 기울어 화면 위 절반을 덮고, 붉은 잎이 철제 난간 옆으로 떨어집니다. 강을 따라 사람 하나가 강아지를 데리고 걷습니다"
+        en: "a calm riverside view with open water and plenty of sky",
+        ko: "탁 트인 물과 넉넉한 하늘이 있는 조용한 강변 장면"
       },
       seed: { place: "riverside", foliage: "maple", figures: "dog", motion: "drift", air: "some", light: "dusk", ratio: "16:9" }
     },
@@ -287,8 +287,8 @@
       caption: "눈은 소리 없이 길을 새로 쓴다.",
       captions: ["눈은 소리 없이 길을 새로 쓴다.", "아직 아무도 밟지 않은 아침.", "가지마다 겨울이 앉았다."],
       scene: {
-        en: "snow rests in thin lines on the roof tiles and the bare branches above a hanok alley; an adult and a child walk hand in hand down the untouched lane while the snow keeps falling",
-        ko: "한옥 골목 위 기와와 앙상한 가지마다 눈이 얇게 앉아 있고, 아직 아무도 밟지 않은 길을 어른과 아이가 손을 잡고 걸어갑니다"
+        en: "a hushed alley view with cold, quiet light and untouched ground",
+        ko: "차갑고 고요한 빛과 아직 밟지 않은 바닥이 있는 숨죽인 골목 장면"
       },
       seed: { place: "hanok", foliage: "snow", figures: "family", motion: "walk", air: "many", light: "snowlight", ratio: "9:16" }
     },
@@ -301,8 +301,8 @@
       caption: "그늘의 길이가 여름의 길이다.",
       captions: ["그늘의 길이가 여름의 길이다.", "가로수가 하루를 시원하게 만든다.", "걷기만 해도 여름이 지나간다."],
       scene: {
-        en: "two rows of zelkova trees arch over a wide campus walkway, their green canopies closing at the top; students drift along the path, one pushing a bicycle, small patches of light on the stones",
-        ko: "넓은 캠퍼스 가로수길 위로 느티나무 두 줄이 아치를 만들며 초록 수관이 위에서 닫히고, 학생들이 길을 따라 흩어져 걷습니다. 한 사람은 자전거를 끌고, 돌바닥에는 작은 빛 조각"
+        en: "a bright, open walkway view with small patches of light on the stones",
+        ko: "돌바닥에 작은 빛 조각이 흩어진, 밝고 탁 트인 길 장면"
       },
       seed: { place: "campus", foliage: "green", figures: "solo", motion: "walk", air: "some", light: "afternoon", ratio: "9:16" }
     },
@@ -315,8 +315,8 @@
       caption: "해가 지면 선만 남는다.",
       captions: ["해가 지면 선만 남는다.", "등불 하나로 저녁이 시작된다.", "아무 일도 없는 마당이 제일 좋다."],
       scene: {
-        en: "an empty hanok courtyard at dusk, one paper lantern hanging under the eave, a single clay pot by the stone step and a bare branch reaching in from the right, no people at all",
-        ko: "해 질 무렵의 빈 한옥 마당. 처마 아래 종이 등불 하나, 돌계단 옆 질그릇 하나, 오른쪽에서 안으로 뻗은 앙상한 가지. 사람은 없습니다"
+        en: "a hushed courtyard view at dusk, everything settled and still",
+        ko: "해 질 무렵, 모든 것이 가라앉아 고요한 마당 장면"
       },
       seed: { place: "courtyard", foliage: "bare", figures: "none", motion: "still", air: "some", light: "dusk", ratio: "4:5" }
     },
@@ -532,7 +532,7 @@
       { key: "place", type: "chips", label: "장소 · 구조물", hideIn: ["craft-kitchen"], options: Object.entries(PLACES).map(([id, v]) => ({ id, label: v.label })) },
       { key: "foliage", type: "swatch", label: "잎 · 계절색", hideIn: ["craft-kitchen"], options: Object.entries(FOLIAGE).map(([id, v]) => ({ id, label: v.label, hex: v.hex })) },
       { key: "figures", type: "chips", label: "인물", hideIn: ["craft-kitchen"], options: Object.entries(FIGURES).map(([id, v]) => ({ id, label: v.label })) },
-      { key: "motion", type: "chips", label: "영상 움직임", options: Object.entries(MOTIONS).map(([id, v]) => ({ id, ...v })) },
+      { key: "motion", type: "chips", label: "영상 움직임", hideIn: ["craft-kitchen"], options: Object.entries(MOTIONS).map(([id, v]) => ({ id, ...v })) },
       { key: "air", type: "chips", label: "떨어지는 잎", hideIn: ["craft-kitchen"], options: Object.entries(AIRS).map(([id, v]) => ({ id, label: v.label })) },
       { key: "light", type: "chips", label: "빛", options: Object.entries(LIGHTS).map(([id, v]) => ({ id, label: v.label })) },
       { key: "ratio", type: "chips", label: "화면 비율", options: MPS.RATIOS }
@@ -573,9 +573,11 @@
         if (ctx.preset.bold) return BOLD.imageEn(ctx);
         const place = PLACES[ctx.get("place").id];
         const fol = FOLIAGE[ctx.get("foliage").id];
-        const fig = FIGURES[ctx.get("figures").id];
+        const figId = ctx.get("figures").id;
+        const fig = FIGURES[figId];
         const light = LIGHTS[ctx.get("light").id];
-        const air = AIRS[ctx.get("air").id];
+        const airId = ctx.get("air").id;
+        const air = AIRS[airId];
         const ratio = ctx.get("ratio");
         const customScene = ctx.text("scene").trim();
         const sceneEn = customScene || ctx.preset.scene.en;
@@ -589,7 +591,7 @@
               : `Two tall trees with ${fol.en} — ${fol.toneEn} — frame the left and right edges, canopies almost meeting overhead and filling the upper half.`,
             `Middle: ${place.en}.`,
             `Bottom third: ${fol.fallEn}.`,
-            `Figures: ${fig.en} — tiny (12–18% of frame height), drawn in the same hairline ink, flat clothing colour only.`,
+            figId === "none" ? `No figures at all: the path stays empty.` : `Figures: ${fig.en} — tiny (12–18% of frame height), drawn in the same hairline ink, flat clothing colour only.`,
             `Everything except leaves and clothes is empty line art: uniform 0.6–0.9 px black ink (#20201E), no fill, no shading, no hatching, no texture, no gradients, no cast shadows.`,
             `${H.cap(air.en)}. ${H.cap(light.en)}.`,
             `${H.cap(sceneEn)}.`,
@@ -605,13 +607,19 @@
             ? `Trees: ${fol.en}, drawn as clean hairline ink lines with hardly any hatching — only a few sparse vertical strokes for the bark. ${H.cap(fol.fallEn)}.`
             : `Trees: ${fol.en}, drawn as clean hairline ink lines with hardly any hatching — only a few sparse vertical strokes for the bark. The leaves are ${fol.toneEn}. ${H.cap(fol.fallEn)}. The canopy sits in dense, small, irregular clusters along the twigs, with clear gaps of ivory paper showing through, and the same leaf shape repeats everywhere.`,
           `Ground: the bottom third is the path, its paving stones or dirt drawn with a few regular straight lines only — no texture, no pebbles, no speckle. ${H.cap(fol.fallEn)}.`,
-          `Figures: ${fig.en}. They are small — 12 to 18% of the frame height — and drawn with exactly the same hairline ink as the architecture: a profile line, one dot or short stroke for the eye, no facial features, no shading. Their clothes carry one flat, muted colour each (navy, olive, charcoal, camel, dusty rose); skin and hair stay uncoloured, and the dog is white line art only.`,
+          figId === "none"
+            ? `Figures: ${fig.en} — the path, the set and the trees are left entirely to themselves, with no human or animal shape anywhere.`
+            : `Figures: ${fig.en}. They are small — 12 to 18% of the frame height — and drawn with exactly the same hairline ink as the architecture: a profile line, one dot or short stroke for the eye, no facial features, no shading. Their clothes carry one flat, muted colour each (navy, olive, charcoal, camel, dusty rose); skin and hair stay uncoloured, and ${figId === "dog" ? "the dog is white line art only" : "any animal is white line art only"}.`,
           `Line: one uniform stroke, 0.6–0.9 px at this scale, in near-black ink (#20201E), with no taper, no pressure change, no double strokes, no scribble. All curves are smooth and deliberate; every repeated element (wall blocks, roof tiles, railing bars, window frames) is drawn with the same measurement, the way a drafting pen would draw them.`,
-          `Colour: only two things are coloured — the foliage (${fol.toneEn}) and the tiny clothes. Everything else stays empty ivory and black line. Fills are flat and opaque; no watercolour bleed, no gradient, no highlight, no shadow, no cast shadow on the ground.`,
-          `Air: ${fillAir(air.en, fol.leafPl)}, each ${fol.leafEn} drawn as a single clean shape in its own colour, some sharp and some small, never overlapping into a blur.`,
+          fol.id === "bare"
+            ? `Colour: none at all — no tree, no clothing and no surface carries colour; the whole picture is ivory paper and black line. Fills are flat and opaque; no watercolour bleed, no gradient, no highlight, no shadow, no cast shadow on the ground.`
+            : `Colour: ${figId === "none" ? `only the foliage is coloured (${fol.toneEn})` : `only two things are coloured — the foliage (${fol.toneEn}) and the tiny clothes`}. Everything else stays empty ivory and black line. Fills are flat and opaque; no watercolour bleed, no gradient, no highlight, no shadow, no cast shadow on the ground.`,
+          airId === "none"
+            ? `Air: completely still — nothing falls, and no ${fol.leafEn} appears in the air.`
+            : `Air: ${ctx.get("foliage").id === "bare" ? "a few dry leaves lift from the path and drift down again" : fillAir(air.en, fol.leafPl)}, each ${fol.leafEn} drawn as a single clean shape in its own colour, some sharp and some small, never overlapping into a blur.`,
           `Light: ${light.en}.`,
           `Scene direction: ${H.cap(H.stripDot(sceneEn))}.`,
-          `Mood: hushed and gently nostalgic, like a page from a thin picture book about walking home in the last good week of a season. Nothing dramatic, nothing busy.`,
+          `Mood: hushed and gently nostalgic, like a page from a thin picture book about the last good week of a season. Nothing dramatic, nothing busy.`,
           `Output: a single still image, ${ratio.en}, high resolution, flat matte finish, 2D only.`,
           `Avoid: photography, 3D render, CGI, painterly brushwork, watercolour blooms, pencil hatching over large areas, thick outlines, outlines that vary in weight, gradients, textures, grain, lens blur, drop shadows, coloured faces, anime eyes, realistic anatomy, crowded composition, floating logos, frames or borders.`
         ].join("\n\n");
@@ -621,9 +629,11 @@
         if (ctx.preset.bold) return BOLD.imageKo(ctx);
         const place = PLACES[ctx.get("place").id];
         const fol = FOLIAGE[ctx.get("foliage").id];
-        const fig = FIGURES[ctx.get("figures").id];
+        const figId = ctx.get("figures").id;
+        const fig = FIGURES[figId];
         const light = LIGHTS[ctx.get("light").id];
-        const air = AIRS[ctx.get("air").id];
+        const airId = ctx.get("air").id;
+        const air = AIRS[airId];
         const ratio = ctx.get("ratio");
         const customScene = ctx.text("scene").trim();
         const sceneKo = customScene || ctx.preset.scene.ko;
@@ -637,7 +647,7 @@
               : `좌우 가장자리의 큰 나무 두 그루가 ${fol.ko}인 채 위에서 거의 만나 화면 위 절반을 채웁니다 — ${fol.toneKo} 색.`,
             `중간: ${place.ko}.`,
             `아래 1/3: ${fol.fallKo}.`,
-            `인물: ${fig.ko}. 화면 높이의 12~18%로 작게, 같은 먹선으로, 옷에만 플랫한 한 색.`,
+            figId === "none" ? `인물 없음: 길은 텅 비어 있습니다.` : `인물: ${fig.ko}. 화면 높이의 12~18%로 작게, 같은 먹선으로, 옷에만 플랫한 한 색.`,
             `잎과 옷을 뺀 모든 것은 채색 없는 선화입니다: 0.6~0.9px 균일 검은 먹선(#20201E), 면 채우기·명암·해칭·질감·그라데이션·바닥 그림자 없음.`,
             `${air.ko}. ${light.ko}.`,
             `${sceneKo}.`,
@@ -653,13 +663,19 @@
             ? `나무: ${fol.ko}. 깨끗한 먹선으로만 그리고 해칭은 거의 넣지 않습니다 — 껍질에 성긴 세로선 몇 개가 전부입니다. ${fol.fallKo}.`
             : `나무: ${fol.ko}. 깨끗한 먹선으로만 그리고 해칭은 거의 넣지 않습니다 — 껍질에 성긴 세로선 몇 개가 전부입니다. 잎은 ${fol.toneKo} 색. ${fol.fallKo}. 잎은 가지 끝을 따라 작고 불규칙한 무리로 촘촘히 앉고, 사이사이 아이보리 여백이 또렷하게 비치며, 같은 잎 모양이 화면 전체에서 반복됩니다.`,
           `바닥: 아래 1/3은 길입니다. 돌바닥이나 흙길을 규칙적인 직선 몇 개로만 나누고, 질감·자갈·점묘는 넣지 않습니다. ${fol.fallKo}.`,
-          `인물: ${fig.ko}. 화면 높이의 12~18%로 작게, 건물과 똑같은 먹선으로 그립니다. 옆선 하나와 눈을 나타내는 점 하나 또는 짧은 획이 전부이고, 코·입·눈썹은 없습니다. 옷에만 무채색 또는 저채도 한 색(네이비·올리브·차콜·카멜·더스티 로즈)을 플랫하게 넣고, 피부와 머리는 채색하지 않습니다. 강아지는 흰 선화로만.`,
+          figId === "none"
+            ? `인물: ${fig.ko} — 길과 세트와 나무만 남고, 사람도 동물도 어디에도 없습니다.`
+            : `인물: ${fig.ko}. 화면 높이의 12~18%로 작게, 건물과 똑같은 먹선으로 그립니다. 옆선 하나와 눈을 나타내는 점 하나 또는 짧은 획이 전부이고, 코·입·눈썹은 없습니다. 옷에만 무채색 또는 저채도 한 색(네이비·올리브·차콜·카멜·더스티 로즈)을 플랫하게 넣고, 피부와 머리는 채색하지 않습니다. ${figId === "dog" ? "강아지는 흰 선화로만." : "동물이 있다면 흰 선화로만."}`,
           `선: 한 가지 굵기 0.6~0.9px, 거의 검정인 먹색(#20201E). 끝이 가늘어지지 않고, 필압 변화도, 겹쳐 그은 선도, 낙서 같은 선도 없습니다. 모든 곡선은 매끄럽고 의도적이며, 반복되는 요소(담장 돌, 기와, 난간 살, 창틀)는 제도펜으로 그린 것처럼 같은 치수로 그립니다.`,
-          `색: 색이 있는 것은 두 가지뿐입니다 — 잎(${fol.toneKo})과 인물의 작은 옷. 나머지는 모두 아이보리 여백과 검은 선으로 남깁니다. 채색은 플랫하고 불투명하며, 수채 번짐·그라데이션·하이라이트·그림자·바닥에 드리운 그림자 모두 없습니다.`,
-          `공기: ${fillAir(air.ko, fol.leafKo)}. ${fol.leafKo} 하나하나를 깨끗한 모양 하나로 그리고, 어떤 것은 선명하고 어떤 것은 작게, 뭉개져 흐려지지 않게.`,
+          fol.id === "bare"
+            ? `색: 어디에도 색이 없습니다 — 나무도 옷도 표면도 색을 갖지 않고, 화면 전체가 아이보리 종이와 검은 선뿐입니다. 채색은 플랫하고 불투명하며, 수채 번짐·그라데이션·하이라이트·그림자·바닥에 드리운 그림자 모두 없습니다.`
+            : `색: ${figId === "none" ? `색이 있는 것은 잎(${fol.toneKo})뿐입니다` : `색이 있는 것은 두 가지뿐입니다 — 잎(${fol.toneKo})과 인물의 작은 옷`}. 나머지는 모두 아이보리 여백과 검은 선으로 남깁니다. 채색은 플랫하고 불투명하며, 수채 번짐·그라데이션·하이라이트·그림자·바닥에 드리운 그림자 모두 없습니다.`,
+          airId === "none"
+            ? `공기: 완전히 정지해 있습니다 — 떨어지는 것이 없고, 공중에 ${fol.leafKo}도 없습니다.`
+            : `공기: ${ctx.get("foliage").id === "bare" ? "마른 잎 몇 장이 길바닥에서 살짝 들렸다 다시 내려앉습니다" : fillAir(air.ko, fol.leafKo)}. ${fol.leafKo} 하나하나를 깨끗한 모양 하나로 그리고, 어떤 것은 선명하고 어떤 것은 작게, 뭉개져 흐려지지 않게.`,
           `빛: ${light.ko}.`,
           `장면 지시: ${H.stripDot(sceneKo)}.`,
-          `분위기: 숨을 죽인 듯 조용하고 조금은 그리운 — 한 계절의 마지막 좋은 주에 집으로 걸어가는 얇은 그림책 한 페이지 같은 느낌. 극적인 것도, 번잡한 것도 없습니다.`,
+          `분위기: 숨을 죽인 듯 조용하고 조금은 그리운 — 한 계절의 마지막 좋은 주를 담은 얇은 그림책 한 페이지 같은 느낌. 극적인 것도, 번잡한 것도 없습니다.`,
           `출력: 정지 이미지 한 장, ${ratio.ko}, 고해상도, 평면 무광, 2D만.`,
           `금지: 사진, 3D 렌더, CGI, 유화 붓터치, 수채 번짐, 넓은 면의 연필 해칭, 두꺼운 외곽선, 굵기가 변하는 선, 그라데이션, 질감, 그레인, 렌즈 블러, 드롭섀도, 채색된 얼굴, 애니메이션 눈, 사실적 해부, 빽빽한 구성, 떠 있는 로고, 액자·테두리.`
         ].join("\n\n");
@@ -669,28 +685,36 @@
         if (ctx.preset.bold) return BOLD.motionEn(ctx);
         const place = PLACES[ctx.get("place").id];
         const fol = FOLIAGE[ctx.get("foliage").id];
-        const fig = FIGURES[ctx.get("figures").id];
+        const figId = ctx.get("figures").id;
+        const fig = FIGURES[figId];
         const motion = ctx.get("motion");
-        const air = AIRS[ctx.get("air").id];
+        const airId = ctx.get("air").id;
+        const air = AIRS[airId];
         const ratio = ctx.get("ratio");
         const canopy = ctx.get("foliage").id === "bare" || ctx.get("foliage").id === "snow";
         const hasFigures = ctx.get("figures").id !== "none";
         const moves = hasFigures && (motion.id === "walk" || motion.id === "look");
 
-        const walkBlock = `Walk cycle: a real eight-phase cycle — contact, down, passing, up, then contact on the other foot. Each heel plants and holds for two frames before the weight rolls forward, the toe peels off last, and the up-and-down of the body is no more than 2 px. Arms counter-swing, the coat hem and hair lag one frame behind, and the feet never slide: the planted foot is locked to the ground for the whole stance. The small dog trots with a four-beat gait, two beats behind the walker's feet, its tail lifted and its paws touching down cleanly.`;
+        const dogLineEn = figId === "dog" ? " The small dog trots with a four-beat gait, two beats behind the walker's feet, its tail lifted and its paws touching down cleanly." : "";
 
-        const lookBlock = `Look-up beat: the walkers slow with three shorter steps, come to a stop with both feet together, and then their faces lift toward the canopy over about a second and a half. A single leaf falls past the lifted face, the shoulders settle, and they stay there breathing until the loop ends. The camera does not follow the movement up.`;
+        const walkBlock = `Walk cycle: a real eight-phase cycle — contact, down, passing, up, then contact on the other foot. Each heel plants and holds for two frames before the weight rolls forward, the toe peels off last, and the up-and-down of the body is no more than 2 px. Arms counter-swing, the coat hem and hair lag one frame behind, and the feet never slide: the planted foot is locked to the ground for the whole stance.${dogLineEn}`;
 
-        const stillBlock = `Held shot: nobody travels through the frame. The trees stay fixed, the architecture stays fixed, and the only things that move are the air and one or two far-off leaves letting go. The whole loop is one slow, quiet breath.`;
+        const lookBlock = `Look-up beat: the walkers slow with three shorter steps, come to a stop with both feet together, and then their faces lift toward the canopy over about a second and a half. ${airId === "none" ? "A slow shift of light passes the lifted face" : `A ${fol.leafEn} falls past the lifted face`}, the shoulders settle, and they stay there breathing until the loop ends. The camera does not follow the movement up.`;
+
+        const stillBlock = airId === "none"
+          ? `Held shot: nobody travels through the frame. The trees stay fixed and the architecture stays fixed, and the air itself is completely still. The whole loop is one slow, quiet breath.`
+          : `Held shot: nobody travels through the frame. The trees stay fixed, the architecture stays fixed, and the only things that move are the air and one or two far-off leaves letting go. The whole loop is one slow, quiet breath.`;
 
         if (ctx.brief) {
           return [
             `${ratio.en}, 24-second seamless loop, 24 fps, locked camera: the same ivory-paper hairline landscape, animated in 2D only.`,
             canopy
-              ? `The bare crowns sway 1–2 px on a slow cycle. ${H.cap(fillAir(air.en, fol.leafPl))}.`
-              : `The ${fol.leafPl} shiver in place (1–2 px, standing wave running from trunk to tip) and single ${fol.leafPl} are released and fall the full height of the frame, each with its own drift and slow spin; ${fillAir(air.en, fol.leafPl)}.`,
+              ? `The bare crowns sway 1–2 px on a slow cycle. ${airId === "none" ? "No leaf falls; the air is completely still." : "A few dry leaves lift from the path and drift down again."}`
+              : airId === "none"
+                ? `The ${fol.leafPl} shiver in place (1–2 px, standing wave running from trunk to tip), and no leaf falls — the air is completely still.`
+                : `The ${fol.leafPl} shiver in place (1–2 px, standing wave running from trunk to tip) and single ${fol.leafPl} are released and fall the full height of the frame, each with its own drift and slow spin; ${fillAir(air.en, fol.leafPl)}.`,
             moves
-              ? `Figures: ${fig.en} — real eight-phase walk, heel plants and holds, feet never slide, body bob ≤2 px, dog trots two beats behind.`
+              ? `Figures: ${fig.en} — real eight-phase walk, heel plants and holds, feet never slide, body bob ≤2 px${dogLineEn ? ", dog trots two beats behind" : ""}.`
               : `No walkers: the figures stay almost still, breathing only.`,
             `Everything else locked: no camera pan, zoom, push-in, parallax, shake, morph or parallax; the paper tone never changes.`,
             `First frame and last frame identical for an invisible loop. No text, no date, no watermark, no logo.`
@@ -700,13 +724,15 @@
         return [
           `Animate the still hairline illustration into a 24-second seamless loop at 24 fps — flat 2D line art on ivory paper, moving only as much as a sheet of paper and a light breeze would allow.`,
           `Camera: completely locked. No pan, no tilt, no zoom, no push-in, no parallax, no handheld shake, no rack focus, no morphing, no cross-dissolve. The frame keeps exactly the same size, crop and position from the first second to the last.`,
-          `Canopy: ${canopy ? fol.en + ". " : fol.en + ", " + fol.toneEn + ". "}The crown sways as one soft mass — 1–2 px of lateral drift with a wave that travels slowly from the trunk out to the tips, about one full sway every eight seconds — while individual ${fol.leafPl} shiver by about 1 px on their own, slightly out of phase. No leaf shape changes and no cluster reshapes.`,
-          `Falling: ${fillAir(air.en, fol.leafPl)}. Each one starts at a different height, drifts sideways with a slow lateral wobble, turns at no more than 30 degrees per second, and lands or leaves the frame without a bounce. The density stays higher at the top of the frame and thins toward the ground.`,
+          `Canopy: ${canopy ? fol.en + ". " : fol.en + ", " + fol.toneEn + ". "}The crown sways as one soft mass — 1–2 px of lateral drift with a wave that travels slowly from the trunk out to the tips, about one full sway every eight seconds${fol.id === "bare" ? "." : ` — while individual ${fol.leafPl} shiver by about 1 px on their own, slightly out of phase. No leaf shape changes and no cluster reshapes.`}`,
+          airId === "none"
+            ? `Falling: none — the air stays completely still, and no leaf or petal leaves its twig or the ground.`
+            : `Falling: ${ctx.get("foliage").id === "bare" ? "a few dry leaves lift from the path and drift down again" : fillAir(air.en, fol.leafPl)}. Each one starts at a different height, drifts sideways with a slow lateral wobble, turns at no more than 30 degrees per second, and lands or leaves the frame without a bounce. The density stays higher at the top of the frame and thins toward the ground.`,
           moves ? walkBlock : stillBlock,
           motion.id === "look" && hasFigures ? lookBlock : "",
           `Architecture and ground: ${place.en} — ${place.propEn} — stay perfectly still, with no shimmer and no line boil beyond half a pixel. The ink lines may breathe by a fraction of a pixel, like a drawing held in the hand, which is the only sign of the hand behind it.`,
-          `Colour: the foliage and the tiny clothing colours never flicker, brighten or shift hue. The ivory paper (#FBF6EA) holds exactly the same value in every frame, like a sheet lying on a table.`,
-          `Loop: the action is built so that ${moves ? "twenty complete gait cycles and " : ""}a whole number of leaf drifts fit inside 24 seconds; the last frame is identical to the first, so the cut is invisible. No fade, no title card, no logo, no sound.`,
+          `Colour: ${figId === "none" ? "the foliage colour" : "the foliage and the tiny clothing colours"} never flicker, brighten or shift hue. The ivory paper (#FBF6EA) holds exactly the same value in every frame, like a sheet lying on a table.`,
+          `Loop: the action is built so that ${moves ? "twenty complete gait cycles and " : ""}${airId === "none" ? "a whole number of canopy sways" : "a whole number of leaf drifts"} fit inside 24 seconds; the last frame is identical to the first, so the cut is invisible. No fade, no title card, no logo, no sound.`,
           `Guardrails: keep it flat and matte; no 3D, no lighting change, no shadows moving, no motion blur, no speed ramps, no scene change, no new characters, no added text.`
         ].filter(Boolean).join("\n\n");
       },
@@ -715,28 +741,36 @@
         if (ctx.preset.bold) return BOLD.motionKo(ctx);
         const place = PLACES[ctx.get("place").id];
         const fol = FOLIAGE[ctx.get("foliage").id];
-        const fig = FIGURES[ctx.get("figures").id];
+        const figId = ctx.get("figures").id;
+        const fig = FIGURES[figId];
         const motion = ctx.get("motion");
-        const air = AIRS[ctx.get("air").id];
+        const airId = ctx.get("air").id;
+        const air = AIRS[airId];
         const ratio = ctx.get("ratio");
         const canopy = ctx.get("foliage").id === "bare" || ctx.get("foliage").id === "snow";
         const hasFigures = ctx.get("figures").id !== "none";
         const moves = hasFigures && (motion.id === "walk" || motion.id === "look");
 
-        const walkBlock = `보행: 진짜 8동작 사이클 — contact, down, passing, up, 그리고 반대발 contact. 뒤꿈치가 땅에 닿으면 두 프레임을 그대로 붙어 있다가 무게가 앞으로 넘어가고, 발끝이 마지막에 떨어집니다. 몸의 상하 흔들림은 2px을 넘지 않고, 팔은 반대로 흔들리며, 코트 자락과 머리카락은 한 프레임 늦게 따라옵니다. 발은 절대 미끄러지지 않습니다 — 디딘 발은 딛는 동안 땅에 고정됩니다. 작은 강아지는 네 박자 걸음으로 사람 발보다 두 박자 뒤에서 걷고, 꼬리는 세운 채 발바닥이 또렷하게 닿습니다.`;
+        const dogLineKo = figId === "dog" ? " 작은 강아지는 네 박자 걸음으로 사람 발보다 두 박자 뒤에서 걷고, 꼬리는 세운 채 발바닥이 또렷하게 닿습니다." : "";
 
-        const lookBlock = `올려다보는 순간: 걷던 인물이 세 걸음을 짧게 디뎌 속도를 줄이고 두 발을 모은 뒤, 약 1.5초에 걸쳐 얼굴을 수관 쪽으로 듭니다. 잎 한 장이 올려다보는 얼굴 옆을 지나 떨어지고, 어깨가 가라앉은 뒤 루프가 끝날 때까지 그대로 서 있습니다. 카메라는 그 움직임을 따라 올라가지 않습니다.`;
+        const walkBlock = `보행: 진짜 8동작 사이클 — contact, down, passing, up, 그리고 반대발 contact. 뒤꿈치가 땅에 닿으면 두 프레임을 그대로 붙어 있다가 무게가 앞으로 넘어가고, 발끝이 마지막에 떨어집니다. 몸의 상하 흔들림은 2px을 넘지 않고, 팔은 반대로 흔들리며, 코트 자락과 머리카락은 한 프레임 늦게 따라옵니다. 발은 절대 미끄러지지 않습니다 — 디딘 발은 딛는 동안 땅에 고정됩니다.${dogLineKo}`;
 
-        const stillBlock = `머무는 화면: 화면을 가로지르는 사람은 없습니다. 나무와 구조물은 그대로 있고, 공기와 멀리서 하나둘 떨어지는 잎만 움직입니다. 루프 전체가 아주 느린 숨 한 번입니다.`;
+        const lookBlock = `올려다보는 순간: 걷던 인물이 세 걸음을 짧게 디뎌 속도를 줄이고 두 발을 모은 뒤, 약 1.5초에 걸쳐 얼굴을 수관 쪽으로 듭니다. ${airId === "none" ? "느린 빛의 이동이 올려다보는 얼굴 옆을 지나가고" : "잎 한 장이 올려다보는 얼굴 옆을 지나 떨어지고"}, 어깨가 가라앉은 뒤 루프가 끝날 때까지 그대로 서 있습니다. 카메라는 그 움직임을 따라 올라가지 않습니다.`;
+
+        const stillBlock = airId === "none"
+          ? `머무는 화면: 화면을 가로지르는 사람은 없습니다. 나무와 구조물은 그대로 있고, 공기마저 완전히 멈춰 있습니다. 루프 전체가 아주 느린 숨 한 번입니다.`
+          : `머무는 화면: 화면을 가로지르는 사람은 없습니다. 나무와 구조물은 그대로 있고, 공기와 멀리서 하나둘 떨어지는 잎만 움직입니다. 루프 전체가 아주 느린 숨 한 번입니다.`;
 
         if (ctx.brief) {
           return [
             `${ratio.ko}, 24초 무한 반복, 24fps, 카메라 완전 고정: 같은 아이보리 종이 먹선 풍경을 2D로만 움직입니다.`,
             canopy
-              ? `앙상한 가지가 느린 주기로 1~2px 흔들립니다. ${fillAir(air.ko, fol.leafKo)}.`
-              : `${fol.leafKo}이 제자리에서 1~2px 떨리고(줄기에서 끝으로 흐르는 파동), 한 장씩 떨어져 화면 끝까지 내려오며 각자 옆으로 흔들리며 천천히 돕니다. ${fillAir(air.ko, fol.leafKo)}.`,
+              ? `앙상한 가지가 느린 주기로 1~2px 흔들립니다. ${airId === "none" ? "떨어지는 잎은 없고 공기는 완전히 정지해 있습니다." : "마른 잎 몇 장이 길바닥에서 살짝 들렸다 다시 내려앉습니다."}`
+              : airId === "none"
+                ? `${fol.leafKo}이 제자리에서 1~2px 떨리고(줄기에서 끝으로 흐르는 파동), 떨어지는 잎은 없이 공기가 완전히 정지해 있습니다.`
+                : `${fol.leafKo}이 제자리에서 1~2px 떨리고(줄기에서 끝으로 흐르는 파동), 한 장씩 떨어져 화면 끝까지 내려오며 각자 옆으로 흔들리며 천천히 돕니다. ${fillAir(air.ko, fol.leafKo)}.`,
             moves
-              ? `인물: ${fig.short} — 진짜 8동작 보행, 뒤꿈치가 딛고 버티며 발이 미끄러지지 않음, 몸 흔들림 2px 이내, 강아지는 두 박자 뒤에서 종종걸음.`
+              ? `인물: ${fig.short} — 진짜 8동작 보행, 뒤꿈치가 딛고 버티며 발이 미끄러지지 않음, 몸 흔들림 2px 이내${dogLineKo ? ", 강아지는 두 박자 뒤에서 종종걸음" : ""}.`
               : `지나가는 사람 없이 인물은 거의 정지, 숨만.`,
             `나머지는 완전 고정: 팬·줌·푸시인·시차·흔들림·모핑 없음, 종이 톤도 변하지 않음.`,
             `첫 프레임과 마지막 프레임이 같아 반복이 보이지 않습니다. 글자·날짜·워터마크·로고 없음.`
@@ -746,13 +780,15 @@
         return [
           `정지 라인 아트 일러스트를 24초 무한 반복 영상으로 만듭니다. 24fps, 아이보리 종이 위 평면 2D 선화이며, 종이 한 장과 약한 바람이 허락하는 만큼만 움직입니다.`,
           `카메라: 완전 고정. 팬·틸트·줌·푸시인·시차 이동·핸드헬드 흔들림·포커스 이동·모핑·디졸브 모두 없음. 첫 초와 마지막 초의 화면 크기·구도·위치가 정확히 같습니다.`,
-          `수관: ${canopy ? fol.ko + ". " : fol.ko + ", " + fol.toneKo + " 색. "}수관 전체가 하나의 부드러운 덩어리로 흔들립니다 — 좌우 1~2px, 줄기에서 끝으로 천천히 흐르는 파동이 약 8초에 한 번. 그 위에서 잎 하나하나가 서로 조금씩 어긋난 위상으로 1px씩 떨립니다. 잎 모양이 바뀌거나 무리 자체가 변형되지는 않습니다.`,
-          `낙하: ${fillAir(air.ko, fol.leafKo)}. 각각 시작 높이가 다르고, 옆으로 느리게 흔들리며, 회전은 초당 30도를 넘지 않고, 튀지 않은 채 바닥에 닿거나 화면 밖으로 나갑니다. 밀도는 화면 위쪽이 높고 아래로 갈수록 성깁니다.`,
+          `수관: ${canopy ? fol.ko + ". " : fol.ko + ", " + fol.toneKo + " 색. "}수관 전체가 하나의 부드러운 덩어리로 흔들립니다 — 좌우 1~2px, 줄기에서 끝으로 천천히 흐르는 파동이 약 8초에 한 번${fol.id === "bare" ? "." : ". 그 위에서 잎 하나하나가 서로 조금씩 어긋난 위상으로 1px씩 떨립니다. 잎 모양이 바뀌거나 무리 자체가 변형되지는 않습니다."}`,
+          airId === "none"
+            ? `낙하: 없음 — 공기가 완전히 멈춰 있고, 어느 잎도 가지나 바닥에서 떠나지 않습니다.`
+            : `낙하: ${ctx.get("foliage").id === "bare" ? "마른 잎 몇 장이 길바닥에서 살짝 들렸다 다시 내려앉습니다" : fillAir(air.ko, fol.leafKo)}. 각각 시작 높이가 다르고, 옆으로 느리게 흔들리며, 회전은 초당 30도를 넘지 않고, 튀지 않은 채 바닥에 닿거나 화면 밖으로 나갑니다. 밀도는 화면 위쪽이 높고 아래로 갈수록 성깁니다.`,
           moves ? walkBlock : stillBlock,
           motion.id === "look" && hasFigures ? lookBlock : "",
           `구조물과 바닥: ${place.ko} — ${place.propKo2} — 은 완전히 정지해 있고, 반 픽셀을 넘는 선 떨림이나 일렁임은 없습니다. 다만 손에 든 그림처럼 선이 아주 미세하게 숨 쉬는 정도는 허용합니다.`,
-          `색: 잎과 인물의 작은 옷 색은 깜빡이거나 밝아지거나 색상이 변하지 않습니다. 아이보리 종이(#FBF6EA)는 탁자 위에 놓인 종이처럼 모든 프레임에서 정확히 같은 밝기를 유지합니다.`,
-          `루프: 24초 안에 ${moves ? "보행 사이클 20회와 " : ""}정수 개의 낙하 주기와 수관 흔들림 주기가 들어가도록 구성해, 마지막 프레임이 첫 프레임과 완전히 같습니다. 끊김이 보이지 않으며 페이드·타이틀 카드·로고·소리는 없습니다.`,
+          `색: ${figId === "none" ? "잎의 색" : "잎과 인물의 작은 옷 색"}은 깜빡이거나 밝아지거나 색상이 변하지 않습니다. 아이보리 종이(#FBF6EA)는 탁자 위에 놓인 종이처럼 모든 프레임에서 정확히 같은 밝기를 유지합니다.`,
+          `루프: 24초 안에 ${moves ? "보행 사이클 20회와 " : ""}${airId === "none" ? "정수 개의 수관 흔들림 주기" : "정수 개의 낙하 주기와 수관 흔들림 주기"}가 들어가도록 구성해, 마지막 프레임이 첫 프레임과 완전히 같습니다. 끊김이 보이지 않으며 페이드·타이틀 카드·로고·소리는 없습니다.`,
           `가드레일: 평면과 무광 유지. 3D·조명 변화·그림자 이동·모션 블러·속도 램프·장면 전환·새 인물·글자 추가는 모두 금지합니다.`
         ].filter(Boolean).join("\n\n");
       }

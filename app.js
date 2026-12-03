@@ -31,8 +31,10 @@
 
   /* 스타일이 자기 가드를 정의하면 그것을 씁니다. 캘리그라피(08 CALLI)는 문구와
      낙관의 작가명이 곧 작품이라 '서명 금지' 기본 가드로는 의도한 글씨까지 막힙니다. */
-  function guardText(prompt, lang, style) {
-    const guard = (style && style.textGuard && style.textGuard[lang]) || TEXT_GUARD[lang];
+  function guardText(prompt, lang, style, ctx) {
+    let guard = style && style.textGuard && style.textGuard[lang];
+    if (typeof guard === "function") guard = guard(ctx);
+    guard = guard || TEXT_GUARD[lang];
     if (!prompt) return "";
     if (prompt.indexOf(guard) !== -1) return prompt;
     return prompt.replace(/\s+$/, "") + "\n\n" + guard;
@@ -106,6 +108,15 @@
       key === "scene" ? ss.scene : key === "caption" ? ss.caption : typeof ss.c[key] === "string" ? ss.c[key] : "";
     const preset = presetOf(style, ss);
     const scene = (lang) => (ss.scene.trim() ? ss.scene.trim() : preset.scene ? preset.scene[lang] : "");
+    /* 현재 선택이 프리셋의 원래 조합에서 벗어났는지 — 프리셋 설명문(장면·비트)을
+       그대로 쓸지, 선택지에서 다시 만들지 판단할 때 씁니다. */
+    const changed = (keys) =>
+      (keys || []).some((key) => {
+        const cur = ss.c[key];
+        const seed = (preset.seed || {})[key];
+        if (Array.isArray(cur) || Array.isArray(seed)) return JSON.stringify(cur || []) !== JSON.stringify(seed || []);
+        return String(cur == null ? "" : cur) !== String(seed == null ? "" : seed);
+      });
 
     return {
       st: ss,
@@ -118,7 +129,8 @@
       scene,
       pick: H.pick,
       cap: H.cap,
-      stripDot: H.stripDot
+      stripDot: H.stripDot,
+      changed
     };
   }
 
@@ -383,10 +395,10 @@
     const ctx = makeCtx(style, ss);
     try {
       prompts = {
-        imageEn: guardText(style.build.imageEn(ctx), "en", style),
-        imageKo: guardText(style.build.imageKo(ctx), "ko", style),
-        motionEn: guardText(style.build.motionEn(ctx), "en", style),
-        motionKo: guardText(style.build.motionKo(ctx), "ko", style)
+        imageEn: guardText(style.build.imageEn(ctx), "en", style, ctx),
+        imageKo: guardText(style.build.imageKo(ctx), "ko", style, ctx),
+        motionEn: guardText(style.build.motionEn(ctx), "en", style, ctx),
+        motionKo: guardText(style.build.motionKo(ctx), "ko", style, ctx)
       };
     } catch (err) {
       console.warn("prompt build failed", err);

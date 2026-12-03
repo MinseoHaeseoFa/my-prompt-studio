@@ -175,16 +175,16 @@
         ko: "붓펜으로 쓴 생활 손글씨 — 따뜻하고 조금 둥글며 힘이 가볍고, 격식 있는 서예보다 사람의 손끝에 가까운"
       },
       props: {
-        en: "in the lower third, one grey onggi jar drawn in loose ink outline over a faint grey wash, with five soft yellow petals resting on its belly",
-        ko: "아래 3분의 1에, 옅은 회색 수채 위에 먹선 윤곽으로 느슨하게 그린 회색 항아리 하나, 그 배 위에 노란 꽃잎 다섯 장"
+        en: "in the lower third, one grey onggi jar drawn in loose ink outline over a faint grey wash, with five soft petals resting on its belly",
+        ko: "아래 3분의 1에, 옅은 회색 수채 위에 먹선 윤곽으로 느슨하게 그린 회색 항아리 하나, 그 배 위에 부드러운 꽃잎 다섯 장"
       },
       finish: {
         en: "a flat overhead photograph, soft daylight from the left, the shadow just a shade darker than the paper",
         ko: "위에서 내려다본 평면 사진, 왼쪽에서 드는 부드러운 낮빛, 그림자는 종이보다 한 톤만 진한"
       },
       scene: {
-        en: "the phrase fills the upper half in a calm hand and the jar holds the lower third, a wide quiet margin around everything",
-        ko: "문구가 위 절반을 차분하게 채우고 항아리가 아래 3분의 1을 잡으며, 사방에 넓고 조용한 여백"
+        en: "the writing sits calmly on the card with a wide, quiet margin around it",
+        ko: "문구가 카드 위에 차분히 앉고 사방에 넓고 조용한 여백이 있습니다"
       },
       seed: { captionMode: "scatter", ink: "black", accent: "yellow", layout: "top", seal: "square", sealPos: "end", motion: "breathe", ratio: "4:5" }
     },
@@ -217,8 +217,8 @@
         ko: "지면이 아주 조금 비뚤어진 고해상도 스캔, 먹이 섬유를 따라 살짝 번진"
       },
       scene: {
-        en: "the lines drift in the middle of the sheet, one character or two set larger, the last stroke of the last line pulled out into a long thin sweep that leaves the frame",
-        ko: "문구가 지면 가운데에서 조금씩 흐르고 한두 글자가 크게, 마지막 줄의 마지막 획은 길고 가는 선으로 화면 밖까지 뽑혀 나가는"
+        en: "the lines drift slightly, one character or two set larger, the last stroke of the last line pulled out into a long thin sweep that leaves the frame",
+        ko: "글줄이 조금씩 흐르고 한두 글자가 크게, 마지막 줄의 마지막 획이 길고 가는 선으로 화면 밖까지 뽑혀 나갑니다"
       },
       seed: { captionMode: "scatter", ink: "black", accent: "none", layout: "center", seal: "square", sealPos: "end", motion: "light", ratio: "4:5" }
     },
@@ -251,8 +251,8 @@
         ko: "정면에서 부드러운 낮빛으로 촬영해 먹 아래로 천의 직조가 비치는"
       },
       scene: {
-        en: "the characters gather into a dense square mass slightly right of centre, the first line smaller, the middle lines enormous, the last line settling back to a middle size — a solid block of writing with wide margins around it",
-        ko: "글자가 중앙에서 조금 오른쪽에 빽빽한 사각 덩어리로 모이고, 첫 줄은 작게, 가운데 줄은 크게, 끝 줄은 다시 중간 크기로 내려앉은 단단한 글씨 덩어리와 그 둘레의 넓은 여백"
+        en: "the characters gather into one dense mass, the first line smaller, the middle lines enormous, the last line settling back to a middle size",
+        ko: "글자가 하나의 빽빽한 덩어리로 모이고, 첫 줄은 작게, 가운데 줄은 크게, 끝 줄은 다시 중간 크기로 내려앉습니다"
       },
       seed: { captionMode: "block", ink: "black", accent: "none", layout: "center", seal: "square", sealPos: "bl", motion: "still", ratio: "4:5" }
     },
@@ -285,8 +285,8 @@
         ko: "따뜻한 오후 빛의 위에서 내려다본 플랫레이 사진, 소품 쪽은 얕은 심도, 실제 질감과 실제 종이 그림자"
       },
       scene: {
-        en: "the torn sheet holds the centre of the frame, the writing filling its middle in tidy rows",
-        ko: "찢긴 종이가 화면 가운데를 잡고, 그 안쪽 가운데를 단정한 줄로 채운 글씨"
+        en: "the writing fills the torn sheet in tidy rows",
+        ko: "찢긴 종이 위를 단정한 줄로 채운 글씨"
       },
       seed: { captionMode: "block", ink: "black", accent: "none", layout: "center", seal: "square", sealPos: "end", motion: "still", ratio: "4:5" }
     },
@@ -315,8 +315,8 @@
         ko: "고대비 흑백 필름 사진, 고운 입자, 흰색은 종이처럼 순백으로 날아가고 회색 기운이 없는"
       },
       scene: {
-        en: "a mostly empty white frame with the few characters large at the centre",
-        ko: "거의 비어 있는 흰 화면 가운데에 큰 글자 몇 자"
+        en: "the few characters sit large and alone in the empty white",
+        ko: "큰 글자 몇 자가 빈 흰 화면에 홀로 놓여 있습니다"
       },
       seed: { captionMode: "one", ink: "black", accent: "none", layout: "center", seal: "square", sealPos: "end", motion: "brush", ratio: "9:16" }
     },
@@ -349,8 +349,8 @@
         ko: "실제 수채를 종이째 스캔한 듯, 수채 가장자리가 마르며 조금 진해지고 종이의 따뜻함이 배어 있는"
       },
       scene: {
-        en: "the lettering sits in the upper third, wide margins around it, and the sunset sea fills the lower half, the horizon a little above the middle",
-        ko: "문구가 위 3분의 1에 앉고 그 둘레는 넓게 비어 있으며, 아래 절반은 노을 바다가 채우며 수평선은 가운데보다 조금 위인"
+        en: "a loose painted sea lies across the surface, the horizon a little above the middle",
+        ko: "느슨하게 그린 바다가 화면을 가로지르고 수평선은 가운데보다 조금 위입니다"
       },
       seed: { captionMode: "block", ink: "black", accent: "peach", layout: "top", seal: "square", sealPos: "end", motion: "light", ratio: "4:5" }
     },
@@ -383,8 +383,8 @@
         ko: "붓 질감이 보이는 부드러운 디지털 회화, 밝은 작은 입자로 내리는 눈, 사진 입자 없이"
       },
       scene: {
-        en: "a pink and lilac dusk sky occupies the upper two thirds, the lettering floats in its middle, and the snowfield with the car and the two figures fills the bottom third",
-        ko: "분홍과 라일락 노을 하늘이 위 2/3를 차지하고 그 가운데에 문구가 떠 있으며, 자동차와 두 사람이 있는 설원이 아래 1/3을 채우는"
+        en: "a pink and lilac dusk sky fills most of the frame, with a snowfield below",
+        ko: "분홍과 라일락 노을 하늘이 화면 대부분을 채우고, 아래로 설원이 이어집니다"
       },
       seed: { captionMode: "block", ink: "black", accent: "none", layout: "center", seal: "square", sealPos: "end", motion: "drift", ratio: "9:16" }
     },
@@ -417,8 +417,8 @@
         ko: "정면 스캔, 지면이 화면을 가장자리까지 채우고 비스듬한 빛에 섬유와 낮은 물결이 보이는"
       },
       scene: {
-        en: "the characters gather into a small four-line block at the centre, the first line small, the middle lines large, the last settling — enormous margin on every side",
-        ko: "글자가 가운데에 작은 네 줄 덩어리로 모이고 첫 줄은 작게, 가운데 줄은 크게, 끝 줄은 다시 내려앉으며 사방에 아주 넓은 여백"
+        en: "the characters gather into a small four-line block, the first line small, the middle lines large, the last settling",
+        ko: "글자가 작은 네 줄 덩어리로 모이고 첫 줄은 작게, 가운데 줄은 크게, 끝 줄은 다시 내려앉습니다"
       },
       seed: { captionMode: "block", ink: "black", accent: "none", layout: "center", seal: "square", sealPos: "br", motion: "breathe", ratio: "4:5" }
     },
@@ -451,8 +451,8 @@
         ko: "따뜻한 늦은 오후 빛의 위에서 내려다본 사진, 태그는 선명하고 배경은 부드럽게 흐려지는 실제 심도"
       },
       scene: {
-        en: "the tag sits square in the middle of the frame holding a four-line block of writing",
-        ko: "태그가 화면 가운데에 반듯하게 놓여 네 줄 글씨를 담고"
+        en: "the tag holds a four-line block of writing",
+        ko: "태그가 네 줄 글씨를 담고 있습니다"
       },
       seed: { captionMode: "block", ink: "sepia", accent: "yellow", layout: "center", seal: "square", sealPos: "end", motion: "still", ratio: "4:5" }
     },
@@ -485,8 +485,8 @@
         ko: "고른 낮빛 아래 위에서 촬영해 천의 결과 먹의 옅은 윤기가 보이는"
       },
       scene: {
-        en: "the writing runs down the middle as a loose column, opening with smaller characters and closing on one large word, and the seal sits alone at the bottom right",
-        ko: "글씨가 가운데를 세로로 따라 느슨하게 내려가며 처음은 작게, 끝은 큰 한 단어로 맺고, 오른쪽 아래에 낙관만 놓인"
+        en: "the writing forms a loose column, opening with smaller characters and closing on one large word",
+        ko: "글씨가 느슨한 세로 한 줄을 이루며 처음은 작게, 끝은 큰 한 단어로 맺습니다"
       },
       seed: { captionMode: "vertical", ink: "black", accent: "none", layout: "center", seal: "square", sealPos: "br", motion: "breathe", ratio: "4:5" }
     }
@@ -609,10 +609,15 @@
        가드('서명 금지')를 그대로 쓰면 의도한 글씨까지 막습니다. 이 스타일만
        '문구 + 낙관 작가명'을 허용하고 그 밖의 글자를 금하는 전용 가드를 씁니다. */
     textGuard: {
-      en:
-        "Text rule for this piece: the only writing in the frame is the calligraphy phrase given above and the artist name carved into the red seal. Add no other words, no Latin caption, no date, no number, no logo, no watermark, no signature outside the seal, and no @ username or social media handle.",
-      ko:
-        "글자 규칙: 화면 안의 글자는 위에서 지정한 캘리그라피 문구와, 붉은 낙관에 새긴 작가명뿐입니다. 그 밖의 다른 글자·영문 캡션·날짜·숫자·로고·워터마크·낙관 밖의 서명·@ 계정명은 넣지 않습니다."
+      /* 낙관을 빼면 작가명도 사라지므로, 가드 문구도 낙관 유무에 맞춰 씁니다. */
+      en: (ctx) =>
+        ctx.get("seal").id === "none"
+          ? "Text rule for this piece: the only writing in the frame is the calligraphy phrase given above. There is no seal, so add no artist name, no other words, no Latin caption, no date, no number, no logo, no watermark, no signature, and no @ username or social media handle."
+          : "Text rule for this piece: the only writing in the frame is the calligraphy phrase given above and the artist name carved into the red seal. Add no other words, no Latin caption, no date, no number, no logo, no watermark, no signature outside the seal, and no @ username or social media handle.",
+      ko: (ctx) =>
+        ctx.get("seal").id === "none"
+          ? "글자 규칙: 화면 안의 글자는 위에서 지정한 캘리그라피 문구뿐입니다. 낙관이 없으므로 작가명도 넣지 않고, 그 밖의 다른 글자·영문 캡션·날짜·숫자·로고·워터마크·서명·@ 계정명은 넣지 않습니다."
+          : "글자 규칙: 화면 안의 글자는 위에서 지정한 캘리그라피 문구와, 붉은 낙관에 새긴 작가명뿐입니다. 그 밖의 다른 글자·영문 캡션·날짜·숫자·로고·워터마크·낙관 밖의 서명·@ 계정명은 넣지 않습니다."
     },
 
     /* ---------------- 프롬프트 빌더 ---------------- */
@@ -620,7 +625,8 @@
       imageEn(ctx) {
         const p = ctx.preset;
         const ink = INKS[ctx.get("ink").id];
-        const accent = ACCENTS[ctx.get("accent").id];
+        const accentId = ctx.get("accent").id;
+        const accent = ACCENTS[accentId];
         const lines = ctx.get("captionMode");
         const layout = LAYOUTS[ctx.get("layout").id];
         const sealOpt = ctx.get("seal");
@@ -637,7 +643,7 @@
             : `Seal: ${seal.en(artist)}, ${sealPos.en}. It is the only signature in the piece.`;
 
         const accentLine =
-          accent.id === "none"
+          accentId === "none"
             ? "Colour: none beyond the ink — no coloured prop, no tint on the paper."
             : `Colour: ${accent.en}. Keep it to that one small area; everything else is ink and the paper's own tone.`;
 
@@ -651,7 +657,7 @@
             p.props.en ? `Props: ${p.props.en}.` : "",
             `${accentLine}`,
             `${sealLine}`,
-            `${sceneEn ? sceneEn + ". " : ""}${p.finish.en}.`
+            `${sceneEn ? H.cap(sceneEn) + ". " : ""}${H.cap(p.finish.en)}.`
           ]
             .filter(Boolean)
             .join(" ");
@@ -677,7 +683,8 @@
       imageKo(ctx) {
         const p = ctx.preset;
         const ink = INKS[ctx.get("ink").id];
-        const accent = ACCENTS[ctx.get("accent").id];
+        const accentId = ctx.get("accent").id;
+        const accent = ACCENTS[accentId];
         const lines = ctx.get("captionMode");
         const layout = LAYOUTS[ctx.get("layout").id];
         const sealOpt = ctx.get("seal");
@@ -694,7 +701,7 @@
             : `낙관: ${seal.ko(artist)}, ${sealPos.ko} 찍습니다. 이 작품의 서명은 이 낙관 하나뿐입니다.`;
 
         const accentLine =
-          accent.id === "none"
+          accentId === "none"
             ? "색: 먹 말고는 더하지 않습니다. 색을 띤 소품도, 종이에 깔린 색조도 없습니다."
             : `색: ${accent.ko}. 그 작은 면적 하나에만 머물고, 나머지는 먹과 종이 본래의 빛입니다.`;
 
@@ -736,13 +743,14 @@
         const motion = ctx.get("motion");
         const ratio = ctx.get("ratio");
         const phrase = clean(ctx.text("caption")) || p.caption;
+        const sealOn = ctx.get("seal").id !== "none";
 
         if (ctx.brief) {
           return [
             `6-second seamless loop, 24 fps, ${ratio.en}, the same calligraphy piece animated in place.`,
             `${H.cap(motion.en)}.`,
             `The paper, the ink and every character stay identical from first frame to last; nothing re-flows or re-writes. First and last frame identical, no fade, no sound.`,
-            `Only the phrase "${phrase}" and the red seal are lettering; no other text, no watermark.`
+            sealOn ? `Only the phrase "${phrase}" and the red seal are lettering; no other text, no watermark.` : `Only the phrase "${phrase}" is lettering; there is no seal and no other text, no watermark.`
           ].join(" ");
         }
 
@@ -757,7 +765,7 @@
           brushMotion,
           `Stability: the paper, its fibre and its shadow hold still; the ink's edges do not boil, bloom or crawl between frames, and no character shifts position or changes shape.`,
           `Colour: ink density and paper tone stay constant — no brightness pulse, no colour shift, no vignette breathing.`,
-          `Text: the only writing in frame is the phrase "${phrase}" and the artist name inside the red seal; no other words appear at any point in the loop.`,
+          sealOn ? `Text: the only writing in frame is the phrase "${phrase}" and the artist name inside the red seal; no other words appear at any point in the loop.` : `Text: the only writing in frame is the phrase "${phrase}"; there is no seal or artist name, and no other words appear at any point in the loop.`,
           `Loop: last frame identical to the first, restart invisible. No fade in or out, no title card, no logo, no sound, no speed ramp, no added elements.`
         ]
           .filter(Boolean)
@@ -769,13 +777,14 @@
         const motion = ctx.get("motion");
         const ratio = ctx.get("ratio");
         const phrase = clean(ctx.text("caption")) || p.caption;
+        const sealOnKo = ctx.get("seal").id !== "none";
 
         if (ctx.brief) {
           return [
             `${ratio.ko}, 6초 무한 반복, 24fps. 같은 캘리그라피 작품을 그 자리에서 움직입니다.`,
             `${H.cap(motion.ko)}.`,
             `종이·먹·모든 글자는 첫 프레임과 마지막 프레임이 같고, 글씨가 다시 쓰이거나 흐트러지지 않습니다. 첫 프레임과 마지막 프레임 동일, 페이드·소리 없음.`,
-            `글자는 "${phrase}"와 붉은 낙관의 작가명뿐, 그 밖의 텍스트·워터마크는 없습니다.`
+            sealOnKo ? `글자는 "${phrase}"와 붉은 낙관의 작가명뿐, 그 밖의 텍스트·워터마크는 없습니다.` : `글자는 "${phrase}"뿐이고, 낙관도 작가명도 없으며 그 밖의 텍스트·워터마크도 없습니다.`
           ].join(" ");
         }
 
@@ -790,7 +799,7 @@
           brushMotion,
           `고정: 종이와 섬유, 그림자는 멈춰 있고, 먹의 가장자리가 프레임마다 끓거나 번지거나 기어가지 않습니다. 어떤 글자도 위치가 바뀌거나 형태가 변하지 않습니다.`,
           `색: 먹의 농도와 종이의 빛이 일정합니다 — 밝기가 맥동하지 않고, 색이 변하지 않으며, 비네팅이 숨 쉬지 않습니다.`,
-          `글자: 화면 안의 글자는 "${phrase}"와 붉은 낙관 속 작가명뿐이며, 반복 재생 중에 다른 글자가 나타나지 않습니다.`,
+          sealOnKo ? `글자: 화면 안의 글자는 "${phrase}"와 붉은 낙관 속 작가명뿐이며, 반복 재생 중에 다른 글자가 나타나지 않습니다.` : `글자: 화면 안의 글자는 "${phrase}"뿐이고 낙관도 작가명도 없으며, 반복 재생 중에 다른 글자가 나타나지 않습니다.`,
           `루프: 마지막 프레임이 첫 프레임과 같고 반복이 보이지 않습니다. 페이드 인·아웃, 타이틀 카드, 로고, 소리, 속도 램프, 새 요소는 없습니다.`
         ]
           .filter(Boolean)

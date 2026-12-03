@@ -27,8 +27,8 @@
     },
     child: {
       label: "아이",
-      en: "a child of about six, small and round-cheeked, one hand holding the umbrella handle with both fists",
-      ko: "둥근 볼의 여섯 살쯤 아이, 양손으로 우산 손잡이를 꼭 쥐고",
+      en: "a child of about six, small and round-cheeked, hands small and loosely mittened",
+      ko: "둥근 볼의 여섯 살쯤 아이, 작은 손에 느슨한 벙어리장갑을 낀",
       short: "a child"
     },
     elder: {
@@ -39,8 +39,8 @@
     },
     couple: {
       label: "두 사람",
-      en: "two people walking shoulder to shoulder under one umbrella, one slightly taller, their steps matching",
-      ko: "우산 하나 아래 어깨를 맞대고 걷는 두 사람, 한쪽이 조금 크고 걸음이 맞는",
+      en: "two people standing shoulder to shoulder, one slightly taller, their postures matching",
+      ko: "어깨를 맞대고 서 있는 두 사람, 한쪽이 조금 크고 자세가 닮은",
       short: "two people under one umbrella"
     }
   };
@@ -56,8 +56,8 @@
     },
     downpour: {
       label: "쏟아지는 비",
-      en: "heavy rain falling in long slanted streaks, water sheeting off the umbrella in a film",
-      ko: "길게 비스듬히 쏟아지는 장대비, 우산에서 물이 막처럼 흘러내림",
+      en: "heavy rain falling in long slanted streaks, water sheeting off every surface in a film",
+      ko: "길게 비스듬히 쏟아지는 장대비, 모든 표면에서 물이 막처럼 흘러내림",
       short: "heavy rain",
       shortKo: "쏟아지는 장대비"
     },
@@ -213,6 +213,8 @@
       label: "우산 없이",
       en: "no umbrella — the figure stands bareheaded in the weather, hands in pockets, collar up",
       ko: "우산 없이 — 두 손을 주머니에 넣고 깃을 세운 채 날씨를 그대로 맞는",
+      pluralEn: "no umbrella — both figures stand bareheaded in the weather, hands in pockets, collars up",
+      pluralKo: "우산 없이 — 두 사람 모두 두 손을 주머니에 넣고 깃을 세운 채 날씨를 그대로 맞습니다",
       short: "no umbrella"
     }
   };
@@ -239,8 +241,8 @@
     },
     back: {
       label: "뒷모습",
-      en: "a view from behind as the figure walks away, the umbrella a small shape against the wet street",
-      ko: "걸어가는 뒷모습 — 우산이 젖은 거리 위 작은 형태로 남은",
+      en: "a view from behind as the figure walks away, small against the wet street",
+      ko: "걸어가는 뒷모습 — 젖은 거리 위에 작게 남은",
       short: "view from behind"
     }
   };
@@ -270,8 +272,8 @@
   /* ---------- 영상 움직임 ---------- */
   const MOTIONS = {
     rain: {
-      label: "빗줄기만",
-      note: "사람은 정지, 비와 연기만 흐름",
+      label: "날씨만",
+      note: "사람은 정지, 비·눈·안개만 흐름",
       en: "the figure holds almost still and only the rain moves — threads sliding down, drops landing, one puddle breathing",
       ko: "인물은 거의 정지해 있고 비만 움직입니다 — 빗줄기가 흘러내리고, 물방울이 떨어지고, 물웅덩이가 숨을 쉬듯 흔들립니다"
     },
@@ -306,8 +308,8 @@
       caption: "비 오는 날은 수채화가 잘 어울린다.",
       captions: ["비 오는 날은 수채화가 잘 어울린다.", "빗방울이 글씨보다 먼저 말을 건다.", "젖은 골목에 불빛이 번진다."],
       scene: {
-        en: "the subject stands under a clear umbrella on wet cobblestones, pausing mid-step and turning the head slightly toward something out of frame, a calm faint smile, warm flower-shop light bleeding across the wet ground",
-        ko: "인물이 투명 우산을 들고 젖은 돌바닥 위에서 걸음을 멈춘 채 화면 밖을 살짝 돌아봅니다. 편안하고 차분한, 아주 희미한 미소. 꽃집의 따뜻한 불빛이 젖은 바닥으로 길게 번집니다"
+        en: "the figure pauses mid-step and turns the head slightly toward something out of frame, a calm faint smile, one hand relaxed at the side",
+        ko: "인물이 걸음을 멈추고 화면 밖을 살짝 돌아봅니다. 편안하고 차분한 아주 희미한 미소, 한 손은 옆에 편안히"
       },
       seed: { subject: "woman", weather: "drizzle", place: "alley", palette: "cool", outfit: "trench", umbrella: "clear", shot: "medium", light: "overcast", motion: "turn", ratio: "4:5" }
     },
@@ -320,8 +322,8 @@
       caption: "꽃은 늘 지나가는 사람을 붙잡는다.",
       captions: ["꽃은 늘 지나가는 사람을 붙잡는다.", "오늘은 꽃을 사 가는 날.", "유리창 안쪽이 조금 더 따뜻하다."],
       scene: {
-        en: "the subject pauses in front of a small flower shop in soft afternoon light, one hand in a pocket, the shop's warm glow behind the glass and damp pavement reflecting it",
-        ko: "인물이 부드러운 오후 빛 속 작은 꽃집 앞에 멈춰 섭니다. 한 손은 주머니에, 유리 뒤로는 따뜻한 불빛, 젖은 바닥이 그 빛을 되비춥니다"
+        en: "the figure pauses, one hand in a pocket, shoulders relaxed and weight on one leg",
+        ko: "인물이 한 손을 주머니에 넣고 어깨를 편 채 한쪽 다리에 무게를 두고 멈춰 섭니다"
       },
       seed: { subject: "man", weather: "afterRain", place: "alley", palette: "warm", outfit: "knit", umbrella: "folded", shot: "medium", light: "lowSun", motion: "still", ratio: "4:5" }
     },
@@ -334,8 +336,8 @@
       caption: "담장을 따라 걸으면 비도 느려진다.",
       captions: ["담장을 따라 걸으면 비도 느려진다.", "등불 하나가 길을 대신 밝힌다.", "젖은 기와가 더 검게 빛난다."],
       scene: {
-        en: "an elderly subject walks slowly along a low tiled hanok wall in fine rain, a small navy umbrella held low, a paper lantern glowing under the eave",
-        ko: "어르신이 가는 비 속에서 낮은 기와 담장을 따라 천천히 걷습니다. 작은 남색 우산을 낮게 들고, 처마 아래 종이 등불이 은은하게 빛납니다"
+        en: "the figure walks slowly, shoulders slightly forward, one hand held low at the side",
+        ko: "인물이 어깨를 조금 앞으로 내밀고 한 손을 낮게 둔 채 천천히 걷습니다"
       },
       seed: { subject: "elder", weather: "drizzle", place: "hanok", palette: "green", outfit: "quilt", umbrella: "navy", shot: "medium", light: "overcast", motion: "walk", ratio: "4:5" }
     },
@@ -348,8 +350,8 @@
       caption: "비가 그치면 세상이 두 겹이 된다.",
       captions: ["비가 그치면 세상이 두 겹이 된다.", "웅덩이마다 하늘이 하나씩.", "장화가 젖는 건 상관없다."],
       scene: {
-        en: "right after the rain a child stands with both feet in a wide puddle, arms out, a tiny paper boat floating beside the boots, low warm sun breaking through",
-        ko: "비가 막 그친 뒤, 아이가 넓은 물웅덩이에 두 발을 담그고 두 팔을 벌리고 섭니다. 장화 옆으로 작은 종이배가 떠 있고, 구름 사이로 낮은 햇살이 비껴듭니다"
+        en: "the figure stands with both feet planted and arms out, weight settled, quietly delighted",
+        ko: "인물이 두 발을 단단히 딛고 두 팔을 벌린 채, 조용히 기뻐하는 모습으로 서 있습니다"
       },
       seed: { subject: "child", weather: "afterRain", place: "courtyard", palette: "cool", outfit: "raincoat", umbrella: "none", shot: "full", light: "lowSun", motion: "still", ratio: "4:5" }
     },
@@ -362,8 +364,8 @@
       caption: "눈은 소리 없이 사람을 작게 만든다.",
       captions: ["눈은 소리 없이 사람을 작게 만든다.", "어깨에 눈이 앉아도 모른 척.", "희고 조용한 하루."],
       scene: {
-        en: "snow falls steadily in a narrow alley while the subject walks with the collar up, flakes gathering on the shoulders and hair, warm window light behind frosted glass",
-        ko: "좁은 골목에 눈이 꾸준히 내리고, 인물은 깃을 세운 채 걷습니다. 어깨와 머리카락에 눈송이가 앉고, 흐린 유리 뒤로 따뜻한 창문 빛"
+        en: "the figure walks with the collar up and shoulders drawn in against the cold",
+        ko: "인물이 깃을 세우고 추위에 어깨를 움츠린 채 걷습니다"
       },
       seed: { subject: "woman", weather: "snow", place: "alley", palette: "rose", outfit: "longcoat", umbrella: "none", shot: "medium", light: "overcast", motion: "walk", ratio: "4:5" }
     },
@@ -376,8 +378,8 @@
       caption: "비 오는 밤엔 불빛만 남는다.",
       captions: ["비 오는 밤엔 불빛만 남는다.", "우산을 접고 잠깐 하늘을 본다.", "집에 가는 길이 제일 길다."],
       scene: {
-        en: "at night under a single cast-iron lamp the subject stands with a folded umbrella, looking up into the rain, warm amber light pooling on the wet pavement while the rest of the street cools to indigo",
-        ko: "밤, 가로등 하나 아래에서 인물이 접은 우산을 들고 비를 올려다봅니다. 젖은 바닥에는 따뜻한 호박빛이 고이고, 나머지 거리는 남색으로 식어 있습니다"
+        en: "the figure stands still and looks up, hands relaxed at the sides, shoulders settled",
+        ko: "인물이 두 손을 편안히 내린 채 멈춰 서서 위를 올려다봅니다"
       },
       seed: { subject: "man", weather: "drizzle", place: "riverside", palette: "warm", outfit: "longcoat", umbrella: "folded", shot: "medium", light: "lamp", motion: "still", ratio: "4:5" }
     }
@@ -488,32 +490,37 @@
         const light = LIGHTS[ctx.get("light").id];
         const ratio = ctx.get("ratio");
         const sceneEn = ctx.scene("en");
+        const hasUmbrella = ctx.get("umbrella").id !== "none";
+        const couple = ctx.get("subject").id === "couple";
+        const sceneBriefEn = couple
+          ? H.cap(sceneEn).replace(/^The figure /, "The two figures ").replace(/\bpauses\b/, "pause").replace(/\bstands\b/, "stand").replace(/\bwalks\b/, "walk").replace(/\bsits\b/, "sit").replace(/\bturns\b/, "turn").replace(/\blooks\b/, "look")
+          : H.cap(sceneEn);
 
         if (ctx.brief) {
           return [
-            `A traditional watercolor portrait on cold-pressed cotton paper, painted by hand: ${subj.en}, ${outfit.en}, ${umb.en}.`,
-            `${H.cap(weather.en)} in ${place.en}.`,
+            `A traditional watercolor portrait on cold-pressed cotton paper, painted by hand: ${subj.en}, ${outfit.en}, ${couple && umb.pluralEn ? umb.pluralEn : umb.en}.`,
+            `${H.cap(place.en)}. ${H.cap(weather.en)}.`,
             `Translucent wet-on-wet washes in three or four layers, pigment granulating at the edges, thin 0.5 mm pencil contours on the hair and face only, generous unpainted white paper at the top and bottom.`,
             `${H.cap(pal.en)}. ${H.cap(light.en)}.`,
             `${H.cap(shot.en)}, ${ratio.en}.`,
-            `${H.cap(sceneEn)}.`,
+            `${sceneBriefEn}.`,
             `Hand-painted watercolor only — no photograph, no 3D, no even filter, no text, no date, no watermark, no signature, no logo.`
           ].join(" ");
         }
 
         return [
           `A traditional watercolor portrait painted by hand on a sheet of cold-pressed cotton watercolor paper — a picture, not a photograph filtered to look painted.`,
-          `Subject: ${subj.en}. ${H.cap(outfit.en)}. The figure keeps natural, believable proportions and anatomy; the face stays recognizable and calm, with a very faint smile and no beautifying or reshaping of the features.`,
-          `Scene: ${place.en}. ${H.cap(weather.en)}. ${H.cap(umb.en)}.`,
+          `Subject: ${subj.en}. ${H.cap(outfit.en)}. ${couple ? "Both figures keep natural, believable proportions and anatomy; their faces stay recognizable and calm, with a very faint smile and no beautifying or reshaping of the features." : "The figure keeps natural, believable proportions and anatomy; the face stays recognizable and calm, with a very faint smile and no beautifying or reshaping of the features."}`,
+          `Scene: ${place.en}. ${H.cap(weather.en)}. ${H.cap(couple && umb.pluralEn ? umb.pluralEn : umb.en)}.`,
           `Paper and paint: the surface is 300 g cold-pressed cotton paper whose tooth catches the pigment, so every wash carries a fine grain and small granulated specks settle where the water dried. Pigment is applied in three to six thin translucent layers, wet into wet, so colours meet in soft bleeding edges; where a wash dries, a darker line of pigment gathers at its border. Brush strokes are left visible and are never smoothed away.`,
           `Line: a single 0.5 mm graphite pencil draws only the hair strands, the face contour, the hands and the coat lapels — short broken strokes laid partly over the paint. The background is described by wash shapes alone, with almost no line.`,
           `Focus: the face and hands stay comparatively crisp while the buildings and trees behind lose their edges as if the colour were still wet. Distance is made by bleeding, not by photographic bokeh.`,
           `Colour and light: ${pal.en}. ${H.cap(light.en)}. Overall the value range stays low and gentle, with no neon, no pure black and no digital gradient.`,
           `Space: ${shot.en}, ${ratio.en}. The paint fades out toward the lower and upper edges of the sheet, leaving unpainted white paper there; no border is drawn, no frame is added.`,
-          `Details worth having: a few drops falling from the umbrella rim, wet leaves shivering, the warm window light reflected in a puddle, the paper going paler toward the corners.`,
-          `Scene direction: ${H.cap(H.stripDot(sceneEn))}.`,
+          `Details worth having: ${hasUmbrella ? "a few drops falling from the umbrella rim" : "a few drops sliding from the coat sleeve"}, wet leaves shivering, the warm window light reflected in a puddle, the paper going paler toward the corners.`,
+          `Scene direction: ${H.cap(H.stripDot(sceneEn)).replace(/^The figure /, couple ? "The two figures " : "The figure ").replace(/\bpauses\b/, couple ? "pause" : "pauses").replace(/\bstands\b/, couple ? "stand" : "stands").replace(/\bwalks\b/, couple ? "walk" : "walks").replace(/\bturns\b/, couple ? "turn" : "turns").replace(/\blooks\b/, couple ? "look" : "looks")}.`,
           `Mood: quiet, delicate and a little melancholic — a letter written on a rainy afternoon, held with both hands.`,
-          `Output: one finished watercolor painting, ${ratio.en}, high resolution, single person, natural paper texture, matte finish.`,
+          `Output: one finished watercolor painting, ${ratio.en}, high resolution, ${couple ? "two figures" : "single person"}, natural paper texture, matte finish.`,
           `Avoid: photographic skin texture, 3D render, CGI, anime or cel shading, flat digital watercolor filter, uniform blur, neon or oversaturated colour, hard edges, distorted face, duplicated figures, impossible umbrella structure, malformed fingers, meaningless lettering, decorative clutter, and any date, signature, watermark, logo or @ handle.`
         ].join("\n\n");
       },
@@ -529,32 +536,35 @@
         const light = LIGHTS[ctx.get("light").id];
         const ratio = ctx.get("ratio");
         const sceneKo = ctx.scene("ko");
+        const hasUmbrellaKo = ctx.get("umbrella").id !== "none";
+        const coupleKo = ctx.get("subject").id === "couple";
+        const sceneBriefKo = coupleKo ? sceneKo.replace(/^인물이 /, "두 사람이 ") : sceneKo;
 
         if (ctx.brief) {
           return [
-            `콜드프레스 코튼 수채화지에 손으로 그린 전통 수채화 초상: ${subj.ko}, ${outfit.ko}, ${umb.ko}.`,
+            `콜드프레스 코튼 수채화지에 손으로 그린 전통 수채화 초상: ${subj.ko}, ${outfit.ko}, ${coupleKo && umb.pluralKo ? umb.pluralKo : umb.ko}.`,
             `${place.ko}. ${weather.ko}.`,
             `투명한 수채를 3~4겹 wet-on-wet으로, 가장자리에 물감 알갱이, 머리카락과 얼굴에만 가는 0.5mm 연필선, 위아래 가장자리에 칠하지 않은 흰 종이.`,
             `${pal.ko}. ${light.ko}.`,
             `${shot.ko}, ${ratio.ko}.`,
-            `${sceneKo}.`,
+            `${sceneBriefKo}.`,
             `손으로 그린 수채화만 — 사진·3D·균일 필터 금지. 글자·날짜·워터마크·서명·로고 금지.`
           ].join(" ");
         }
 
         return [
           `콜드프레스 코튼 수채화지 위에 손으로 그린 전통 수채화 초상. 사진에 수채 필터를 씌운 것이 아니라, 실제로 그린 그림이어야 합니다.`,
-          `인물: ${subj.ko}. ${outfit.ko}. 인체 비율과 해부는 자연스럽고 믿을 만하게 유지하고, 얼굴은 알아볼 수 있게 차분하게 — 아주 희미한 미소 한 점, 과도한 미화나 얼굴 재구성은 없습니다.`,
-          `장면: ${place.ko}. ${weather.ko}. ${umb.ko}.`,
+          `인물: ${subj.ko}. ${outfit.ko}. ${coupleKo ? "두 사람 모두 인체 비율과 해부를 자연스럽고 믿을 만하게 유지하고, 얼굴은 알아볼 수 있게 차분하게 — 아주 희미한 미소 한 점, 과도한 미화나 얼굴 재구성은 없습니다." : "인체 비율과 해부는 자연스럽고 믿을 만하게 유지하고, 얼굴은 알아볼 수 있게 차분하게 — 아주 희미한 미소 한 점, 과도한 미화나 얼굴 재구성은 없습니다."}`,
+          `장면: ${place.ko}. ${weather.ko}. ${coupleKo && umb.pluralKo ? umb.pluralKo : umb.ko}.`,
           `종이와 물감: 300g 콜드프레스 코튼지의 요철이 물감을 머금어 모든 채색에 고운 알갱이가 깔리고, 물이 마른 자리에는 작은 침전물이 앉습니다. 물감은 3~6겹의 얇고 투명한 층으로, 젖은 상태에서 겹쳐 칠해 색이 만나는 곳은 부드럽게 번지고, 한 겹이 마르면 가장자리에 진한 물감 테두리가 남습니다. 붓이 지나간 자국은 지우지 않고 그대로 둡니다.`,
           `선: 0.5mm 연필 하나로 머리카락 결, 얼굴 윤곽, 손, 옷깃에만 짧게 끊어 긋습니다. 일부는 채색 위에 살짝 얹힙니다. 배경은 거의 선 없이 물감의 형태로만 설명합니다.`,
           `초점: 얼굴과 손은 비교적 선명하게, 뒤쪽 건물과 나무는 색이 아직 젖어 있는 것처럼 경계를 잃습니다. 거리는 사진식 보케로가 아니라 번짐으로 만듭니다.`,
           `색과 빛: ${pal.ko}. ${light.ko}. 전체 명암 대비는 낮고 부드럽게, 형광색도 순수 검정도 디지털 그라데이션도 없습니다.`,
           `화면: ${shot.ko}, ${ratio.ko}. 물감은 종이 아래쪽과 위쪽 가장자리로 갈수록 옅어져 칠하지 않은 흰 종이가 남습니다. 테두리를 긋거나 액자를 넣지 않습니다.`,
-          `있으면 좋은 디테일: 우산 가장자리에서 떨어지는 물방울 몇 개, 바람에 흔들리는 젖은 나뭇잎, 물웅덩이에 비치는 따뜻한 창문 빛, 모서리로 갈수록 옅어지는 채색.`,
-          `장면 지시: ${H.stripDot(sceneKo)}.`,
+          `있으면 좋은 디테일: ${hasUmbrellaKo ? "우산 가장자리에서 떨어지는 물방울 몇 개" : "코트 소매에서 흘러내리는 물방울 몇 개"}, 바람에 흔들리는 젖은 나뭇잎, 물웅덩이에 비치는 따뜻한 창문 빛, 모서리로 갈수록 옅어지는 채색.`,
+          `장면 지시: ${H.stripDot(sceneBriefKo)}.`,
           `분위기: 조용하고 섬세하며 조금은 쓸쓸한 — 비 오는 오후에 써 내려간 편지를 두 손으로 받쳐 든 듯한 느낌.`,
-          `출력: 완성된 수채화 한 장, ${ratio.ko}, 고해상도, 단일 인물, 자연스러운 종이 질감, 무광 마감.`,
+          `출력: 완성된 수채화 한 장, ${ratio.ko}, 고해상도, ${coupleKo ? "두 사람" : "단일 인물"}, 자연스러운 종이 질감, 무광 마감.`,
           `금지: 사진 같은 피부 질감, 3D 렌더, CGI, 애니메이션·셀 채색, 평면적인 디지털 수채 필터, 균일한 블러, 형광·과채도, 딱딱한 경계, 얼굴 왜곡, 인물 중복, 불가능한 우산 구조, 어색한 손가락, 의미 없는 글자, 과한 장식, 모든 날짜·서명·워터마크·로고·@ 계정명.`
         ].join("\n\n");
       },
@@ -565,6 +575,20 @@
         const motion = ctx.get("motion");
         const ratio = ctx.get("ratio");
         const hasUmbrella = ctx.get("umbrella").id !== "none";
+        const wId = ctx.get("weather").id;
+        const wet = wId === "drizzle" || wId === "downpour";
+        const snowing = wId === "snow";
+        const justAfter = wId === "afterRain";
+        const foggy = wId === "fog";
+        const onlyWeatherEn = wet ? "Rain only: the figure holds almost still while the rain moves around them." : snowing ? "Snow only: the figure holds almost still while the snow drifts around them." : justAfter ? "Drips only: the figure holds almost still while water still drips from the eaves and surfaces." : "Fog only: the figure holds almost still while the fog drifts slowly around them.";
+        const weatherMoveEn = wet
+          ? `The rain streaks drift downward at a steady rate with slight variation, drops land on ${hasUmbrella ? "the umbrella" : "the coat and the wet ground"} and burst into two or three tiny specks, puddles ripple in widening rings once every few seconds.`
+          : snowing
+            ? "Snowflakes drift down steadily, settling on the shoulders and hair and on the ground; a few flakes melt where they touch the wet coat, and puddles ripple once in a while."
+            : justAfter
+              ? `No rain falls. Drips slip from ledges and surfaces${hasUmbrella ? " and from the umbrella rim" : ""}, puddles ripple in widening rings once every few seconds, and the wet surfaces hold a low, even sheen.`
+              : "Fog banks drift slowly across the scene, thickening and thinning; nothing falls from the sky, and droplets bead on hair, coat and stone.";
+        const dropEn = hasUmbrella ? "a single drop gathering under the umbrella rim and falling" : "a single drop sliding from the coat sleeve and falling";
 
         const walkBlock = `Walk: a slow, even six-phase cycle — the heel lands and stays planted through the stance, the toe peels off last, the body rises and falls no more than 1.5 px. The coat hem and the scarf lag one frame behind, the hair moves only a little, and the feet never slide on the wet stones.`;
 
@@ -578,8 +602,8 @@
               : motion.id === "turn"
                 ? `The figure slows, stops and turns the head back over the shoulder.`
                 : motion.id === "still"
-                  ? `The figure holds still, breathing once; one drop falls from the umbrella rim.`
-                  : `The figure almost holds still; only the rain moves.`,
+                  ? `The figure holds still, breathing once; ${dropEn}.`
+                  : onlyWeatherEn,
             `${H.cap(weather.short)} throughout, wet paint bleeding and settling on the paper, brush texture fixed.`,
             `First and last frame identical, no morphing, no digital cross-fade, no text, no watermark.`
           ].join(" ");
@@ -588,11 +612,11 @@
         return [
           `Animate the still watercolor into a 6-second seamless loop at 24 fps — traditional hand-painted 2D animation, painted on the same sheet of cotton paper, never a digital warp of a photograph.`,
           `Camera: completely locked. No pan, no zoom, no parallax, no push-in, no focus pull, no morphing.`,
-          motion.id === "walk" ? walkBlock : motion.id === "turn" ? walkBlock + " " + turnBlock : motion.id === "still" ? `Stillness: the figure stands, and the only movement is one slow breath — the chest and shoulders rise about 1 px over three seconds — plus a single drop gathering under the umbrella rim and falling.` : `Rain only: the figure holds almost still while the weather moves around them.`,
-          `Weather: ${weather.en}. The rain streaks drift downward at a steady rate with slight variation, drops land on the umbrella and burst into two or three tiny specks, puddles ripple in widening rings once every few seconds. The motion is soft and continuous, like paint running on wet paper.`,
+          motion.id === "walk" ? walkBlock : motion.id === "turn" ? walkBlock + " " + turnBlock : motion.id === "still" ? `Stillness: the figure stands, and the only movement is one slow breath — the chest and shoulders rise about 1 px over three seconds — plus ${dropEn}.` : onlyWeatherEn,
+          `Weather: ${weather.en}. ${weatherMoveEn} The motion is soft and continuous, like paint running on wet paper.`,
           `Paint behaviour: where colours meet, edges bleed outward by one or two pixels and settle back, as if water were still moving in the paper. Granulation specks stay fixed. Brush strokes never slide or deform, and the pencil lines do not wobble.`,
           `Light and colour: the palette stays exactly as painted; no flicker, no brightening, no digital glow, no lighting change.`,
-          `Loop: the rain cycle, the puddle ripples and the figure's movement are timed to whole numbers inside six seconds, so the last frame is identical to the first and the loop restarts invisibly. No fade, no title card, no logo, no sound.`,
+          `Loop: the falling weather, the puddle ripples and the figure's movement are timed to whole numbers inside six seconds, so the last frame is identical to the first and the loop restarts invisibly. No fade, no title card, no logo, no sound.`,
           `Guardrails: keep the paper texture and the unpainted white margins locked; no 3D, no morphing, no cross-dissolve, no added characters, no camera shake, no text of any kind.`
         ].join("\n\n");
       },
@@ -603,6 +627,20 @@
         const motion = ctx.get("motion");
         const ratio = ctx.get("ratio");
         const hasUmbrella = ctx.get("umbrella").id !== "none";
+        const wIdKo = ctx.get("weather").id;
+        const wetKo = wIdKo === "drizzle" || wIdKo === "downpour";
+        const snowKo = wIdKo === "snow";
+        const afterKo = wIdKo === "afterRain";
+        const fogKo = wIdKo === "fog";
+        const onlyWeatherKo = wetKo ? "비만: 인물은 거의 정지해 있고 비가 그 주위를 움직입니다." : snowKo ? "눈만: 인물은 거의 정지해 있고 눈이 그 주위를 흩날립니다." : afterKo ? "물방울만: 인물은 거의 정지해 있고 처마와 표면에서 아직 물이 떨어집니다." : "안개만: 인물은 거의 정지해 있고 안개가 천천히 주위를 흐릅니다.";
+        const weatherMoveKo = wetKo
+          ? `빗줄기는 일정한 속도로 조금씩 흔들리며 내려오고, ${hasUmbrella ? "우산에 닿은 물방울" : "코트와 젖은 바닥에 닿은 물방울"}은 두세 개의 작은 점으로 터지며, 물웅덩이는 몇 초에 한 번 동심원으로 번집니다.`
+          : snowKo
+            ? "눈송이가 꾸준히 내려 어깨와 머리카락, 바닥에 앉고, 젖은 코트에 닿은 몇 송이는 녹으며, 물웅덩이는 이따금 파문이 집니다."
+            : afterKo
+              ? `비는 내리지 않습니다. 가장자리와 표면${hasUmbrella ? ", 우산 끝" : ""}에서 물방울이 미끄러져 떨어지고, 물웅덩이는 몇 초에 한 번 동심원으로 번지며, 젖은 표면은 낮고 고른 윤기를 머금습니다.`
+              : "안개 덩어리가 화면을 천천히 지나며 짙어졌다 옅어집니다. 하늘에서는 아무것도 떨어지지 않고, 머리카락과 코트, 돌 위에 물방울이 맺힙니다.";
+        const dropKo = hasUmbrella ? "우산 끝에 맺힌 물방울 하나가 떨어지는 것" : "코트 소매에서 물방울 하나가 미끄러져 떨어지는 것";
 
         const walkBlock = `보행: 느리고 고른 6동작 사이클 — 뒤꿈치가 땅에 닿으면 딛는 동안 그대로 붙어 있고 발끝이 마지막에 떨어집니다. 몸의 상하 흔들림은 1.5px을 넘지 않으며, 코트 자락과 스카프는 한 프레임 늦게 따라오고 머리카락은 조금만 흔들립니다. 젖은 돌 위에서 발이 미끄러지지 않습니다.`;
 
@@ -616,8 +654,8 @@
               : motion.id === "turn"
                 ? `인물이 속도를 줄여 멈추고 어깨 너머로 고개를 돌립니다.`
                 : motion.id === "still"
-                  ? `인물은 서 있고 숨 한 번, 우산 끝에서 물방울 하나가 떨어집니다.`
-                  : `인물은 거의 정지, 비만 움직입니다.`,
+                  ? `인물은 서 있고 숨 한 번, ${dropKo}뿐입니다.`
+                  : onlyWeatherKo,
             `${weather.shortKo}${H.josa(weather.shortKo, "이", "가")} 계속되고, 젖은 물감이 종이 위에서 번지고 가라앉습니다. 붓 질감은 고정.`,
             `첫 프레임과 마지막 프레임 동일, 모핑·디지털 디졸브·글자·워터마크 금지.`
           ].join(" ");
@@ -626,11 +664,11 @@
         return [
           `정지 수채화를 6초 무한 반복 영상으로 만듭니다. 24fps, 같은 코튼지 위에 그린 전통 2D 손그림 애니메이션이며, 사진을 디지털로 비트는 방식은 금지입니다.`,
           `카메라: 완전 고정. 팬·줌·시차 이동·푸시인·포커스 이동·모핑 모두 없습니다.`,
-          motion.id === "walk" ? walkBlock : motion.id === "turn" ? walkBlock + " " + turnBlock : motion.id === "still" ? `정지: 인물은 서 있고, 움직임은 3초에 걸쳐 가슴과 어깨가 1px 오르는 느린 숨 한 번, 그리고 우산 끝에 맺힌 물방울 하나가 떨어지는 것뿐입니다.` : `비만: 인물은 거의 정지해 있고 날씨가 그 주위를 움직입니다.`,
-          `날씨: ${weather.ko}. 빗줄기는 일정한 속도로 조금씩 흔들리며 내려오고, 우산에 닿은 물방울은 두세 개의 작은 점으로 터지며, 물웅덩이는 몇 초에 한 번 동심원으로 번집니다. 움직임은 젖은 종이 위로 물감이 흐르는 것처럼 부드럽고 연속적입니다.`,
+          motion.id === "walk" ? walkBlock : motion.id === "turn" ? walkBlock + " " + turnBlock : motion.id === "still" ? `정지: 인물은 서 있고, 움직임은 3초에 걸쳐 가슴과 어깨가 1px 오르는 느린 숨 한 번, 그리고 ${dropKo}뿐입니다.` : onlyWeatherKo,
+          `날씨: ${weather.ko}. ${weatherMoveKo} 움직임은 젖은 종이 위로 물감이 흐르는 것처럼 부드럽고 연속적입니다.`,
           `물감의 거동: 색이 만나는 곳은 1~2px 바깥으로 번졌다가 다시 가라앉습니다. 마치 종이 속에서 물이 아직 움직이는 것처럼. 알갱이는 고정되고, 붓 자국은 미끄러지거나 변형되지 않으며 연필선은 떨리지 않습니다.`,
           `빛과 색: 팔레트는 그려진 그대로 유지됩니다. 깜빡임·밝아짐·디지털 글로우·조명 변화 없음.`,
-          `루프: 빗줄기 주기, 물웅덩이 파문, 인물의 움직임이 6초 안에 정수로 들어가 마지막 프레임이 첫 프레임과 같습니다. 페이드·타이틀 카드·로고·소리는 없습니다.`,
+          `루프: 내리는 날씨의 주기, 물웅덩이 파문, 인물의 움직임이 6초 안에 정수로 들어가 마지막 프레임이 첫 프레임과 같습니다. 페이드·타이틀 카드·로고·소리는 없습니다.`,
           `가드레일: 종이 질감과 칠하지 않은 흰 여백을 고정하고, 3D·모핑·디졸브·새 인물·카메라 흔들림·모든 글자 추가를 금지합니다.`
         ].join("\n\n");
       }

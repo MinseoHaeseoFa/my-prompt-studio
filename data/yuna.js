@@ -82,8 +82,8 @@
       thumb: "yuna/notebook.jpg",
       caption: "오늘 하루 중 제일 안 아까웠던 시간은 언제야?",
       scene: {
-        en: "sits cross-legged on the floor writing in an open notebook, pencil in hand, thinking",
-        ko: "바닥에 책상다리를 하고 앉아 공책에 뭔가를 적다가 생각에 잠긴 모습"
+        en: "sits cross-legged on the floor, leaning forward, thinking",
+        ko: "바닥에 책상다리를 하고 앉아 몸을 조금 숙인 채 생각에 잠긴 모습"
       },
       beats: {
         en: ["staring at a blank page, pencil hovering", "writes one line, then crosses it out", "stops, looks up, small proud smile", "closes the notebook with both hands"],
@@ -98,8 +98,8 @@
       thumb: "yuna/mug-idle.jpg",
       caption: "아무 생각 없이 있는 것도 생각을 쓰는 일이다.",
       scene: {
-        en: "slouches while holding a big mug with both hands, steam curling up, staring into nothing",
-        ko: "어깨를 축 늘어뜨리고 두 손으로 큰 머그잔을 감싼 채 김을 바라보며 멍때리는 모습"
+        en: "slouches with loose shoulders, staring into nothing",
+        ko: "어깨를 축 늘어뜨린 채 허공을 바라보며 멍때리는 모습"
       },
       beats: {
         en: ["picks up the mug and blows on it", "stares at nothing, one blink", "the mug is empty and still being held", "sets it down and sighs"],
@@ -114,8 +114,8 @@
       thumb: "yuna/bed-2pm.jpg",
       caption: "낮잠은 인생의 절반이다.",
       scene: {
-        en: "lies buried under a pastel blanket, only the head and two little hands above the edge, eyes closed",
-        ko: "파스텔 이불 속에 파묻혀 이불 끝 위로 머리와 두 손만 내놓고 눈을 감고 누운 모습"
+        en: "lies low and curled up, only the head and two little hands above the surface",
+        ko: "낮게 몸을 말고 누워 머리와 두 손만 위로 내놓은 모습"
       },
       beats: {
         en: ["an alarm rings and a hand slaps it off", "pulls the blanket over the head", "one eye opens under the blanket", "gives up and lies still, content"],
@@ -130,8 +130,8 @@
       thumb: "yuna/late-night.jpg",
       caption: "밤 11시의 라면은 왜 이렇게 맛있을까.",
       scene: {
-        en: "sits cross-legged at a low table at night eating instant noodles, cheeks puffed, a small lamp glowing behind",
-        ko: "밤에 낮은 상 앞에 책상다리로 앉아 볼이 빵빵하게 라면을 먹고, 뒤로 작은 스탠드가 켜져 있는 모습"
+        en: "sits cross-legged at a low table at night, leaning in, a small lamp glowing behind",
+        ko: "밤, 낮은 상 앞에 책상다리로 앉아 몸을 조금 숙이고, 뒤로 작은 스탠드가 켜져 있는 모습"
       },
       beats: {
         en: ["checks the clock: 11 p.m.", "the pot is already boiling", "slurps with puffed cheeks", "leans back, empty pot, satisfied"],
@@ -146,8 +146,8 @@
       thumb: "yuna/commute-seat.jpg",
       caption: "오늘도 나는 그 자리를 남에게 양보했다.",
       scene: {
-        en: "stands on a subway train holding a strap, one empty seat visible behind them, eyes closed",
-        ko: "지하철 손잡이를 잡고 서 있고, 뒤로 빈자리 하나가 보이며, 눈을 감고 있는 모습"
+        en: "stands on a moving train, one empty seat visible behind them",
+        ko: "움직이는 지하철 안에 서 있고, 뒤로 빈자리 하나가 보이는 모습"
       },
       beats: {
         en: ["the doors open, everyone looks up", "one seat is empty, they step toward it", "someone else sits down first", "they stand there with a tiny smile"],
@@ -162,8 +162,8 @@
       thumb: "yuna/monday-bed.jpg",
       caption: "월요일 아침엔 나도 나를 잘 모르겠다.",
       scene: {
-        en: "sits up in bed with hair sticking out in two strands, eyes half-open, one sock on",
-        ko: "침대에서 일어나 앉았는데 머리카락이 두 갈래로 삐죽 서고, 눈은 반쯤 감겼고, 양말은 한 짝만 신은 모습"
+        en: "sits up in bed with hair sticking out in two strands, one sock on",
+        ko: "침대에서 일어나 앉았는데 머리카락이 두 갈래로 삐죽 서고, 양말은 한 짝만 신은 모습"
       },
       beats: {
         en: ["the alarm rings, a hand reaches out blindly", "sits up with hair standing", "hunts for the other sock", "leaves the house with mismatched socks"],
@@ -258,6 +258,7 @@
       imageEn(ctx) {
         const fmt = ctx.get("format");
         const emo = ctx.get("emotion");
+        const propId = ctx.get("prop").id;
         const prop = ctx.get("prop");
         const comp = ctx.get("companion");
         const outfit = ctx.get("outfit");
@@ -266,22 +267,27 @@
         const cap = ctx.text("caption").trim().replace(/\.+$/, "");
         const capMode = ctx.get("captionMode").id;
         const n = fmt.panels;
+        const propsChanged = ctx.changed(["prop", "emotion", "companion"]);
+        const beatEn = (k) =>
+          propsChanged
+            ? Array.from({ length: k }, (_, i) => (i === 0 ? `${i + 1}) ${H.cap(H.stripDot(ctx.scene("en")))}.` : `${i + 1}) the same character and prop, the moment carried one step further — pose and expression change only.`)).join(" ")
+            : ctx.pick(ctx.preset.beats.en, k).map((b, i) => `${i + 1}) ${H.stripDot(b)}.`).join(" ");
 
         const capLine =
           capMode === "none" || !cap
             ? `Lettering: none at all. Keep the drawing free of text.`
             : capMode === "balloon"
-            ? `Lettering: the Korean line "${cap}" sits inside one simple rounded speech balloon with a short tail, hand-lettered in a soft, rounded Korean handwriting, 4% of the frame height, black-brown ink, no other text.`
+            ? `Lettering: the Korean line "${cap}" sits inside one simple rounded speech balloon with a short tail${n ? " in the final panel" : ""}, hand-lettered in a soft, rounded Korean handwriting, 4% of the frame height, black-brown ink, no other text.`
             : capMode === "canvas"
             ? `Lettering: the Korean line "${cap}" is hand-lettered inside the top of the background in a soft rounded Korean handwriting, small, slightly uneven, with generous space around it. No other text.`
             : `Lettering: the Korean line "${cap}" is hand-lettered in the empty margin below the drawing, in a soft rounded Korean handwriting, small and slightly uneven. No other text.`;
 
         if (ctx.brief) {
           return [
-            `Flat 2D Korean insta-toon illustration, ${ratio.en}, ${bg.en} background, no gradient or texture.`,
-            `Cute chibi character: oversized round head (head:body 1:1.1), two dot eyes, no nose, tiny mouth, two hair strands on the crown, ${emo.en}.`,
+            `Flat 2D Korean insta-toon illustration, ${ratio.en}, ${bg.en} background, no gradient or texture.` + (n ? ` ${H.cap(fmt.en)}.` : ""),
+            `Cute chibi character: oversized round head (head:body 1:1.1), two hair strands on the crown, ${emo.en}.`,
             `Even rounded dark-brown outline (#4A3728) 3–4px, flat pastel fills, no shading, no highlights. ${H.cap(outfit.en)}.`,
-            `${H.cap(ctx.scene("en"))}. ${H.cap(prop.en)}.`,
+            n ? `Panel beats: ${beatEn(n)}` : `${H.cap(ctx.scene("en"))}. ${H.cap(prop.en)}.`,
             comp.en ? `In one corner, ${comp.en}.` : "",
             cap && capMode !== "none" ? `Hand-lettered Korean line "${cap}" ${capMode === "balloon" ? "in a speech balloon" : capMode === "canvas" ? "inside the background" : "below the drawing"}.` : "No lettering.",
             `Warm, quietly funny everyday mood. No 3D, no shading, no anime eyes, no extra text.`
@@ -290,7 +296,7 @@
 
         const panelsLine = n
           ? `Format: ${fmt.en}. Every panel uses the identical character, outline weight and flat palette; only the pose, prop state and expression change. Panel beats: ` +
-            ctx.pick(ctx.preset.beats.en, n).map((b, i) => `${i + 1}) ${b}.`).join(" ") +
+            beatEn(n) +
             ` Keep the gutters clean background colour — no panel borders unless a single hairline is needed.`
           : `Format: ${fmt.en}, one drawing that carries the whole joke.`;
 
@@ -299,8 +305,8 @@
           panelsLine,
           `Background: ${bg.en}, one perfectly even flat tone filling the whole frame. No gradient, no paper texture, no floor line, no wallpaper, no shadow on the wall, no background objects unless the joke needs one.`,
           `Character: a chibi figure whose head is a large perfect circle and whose body is a rounded blob of almost the same height (head : body ≈ 1 : 1.1). No neck, short rounded limbs, mitten hands with no fingers, tiny feet. Ears as small half-circles. Two thin hair strands stand straight up from the crown and curve slightly, like tiny antennae; the rest of the hair is one rounded mass.`,
-          `Face: ${emo.en}. Eyes are small solid dots, the nose is omitted entirely, the mouth is a single short stroke. No eyebrows, no blush, no eyelashes, no sparkle.`,
-          `Line: an even, rounded dark-brown outline (#4A3728) about 3–4 px thick at this scale, with rounded joins and no taper, no sketchy double strokes, no pen texture. Interior lines (clothing seams, blanket folds) are the same brown but thinner.`,
+          `Face: ${emo.en}. The nose is omitted entirely, and the eyes and mouth keep the simple shape the expression above describes. No eyebrows, no blush, no eyelashes, no sparkle.`,
+          `Line: an even, rounded dark-brown outline (#4A3728) about 3–4 px thick at this scale, with rounded joins and no taper, no sketchy double strokes, no pen texture. Interior lines (clothing seams and soft folds) are the same brown but thinner.`,
           `Colour: flat pastel fills only, two to four colours per image, low saturation and warm. ${H.cap(outfit.en)}. Skin is a warm off-white (#FCF4EA). Absolutely no shading, no highlight, no gradient, no texture, no drop shadow.`,
           `Pose and prop: ${H.cap(ctx.scene("en"))}. ${H.cap(prop.en)}.`,
           comp.en
@@ -317,6 +323,7 @@
       imageKo(ctx) {
         const fmt = ctx.get("format");
         const emo = ctx.get("emotion");
+        const propId = ctx.get("prop").id;
         const prop = ctx.get("prop");
         const comp = ctx.get("companion");
         const outfit = ctx.get("outfit");
@@ -325,22 +332,27 @@
         const cap = ctx.text("caption").trim().replace(/\.+$/, "");
         const capMode = ctx.get("captionMode").id;
         const n = fmt.panels;
+        const propsChangedKo = ctx.changed(["prop", "emotion", "companion"]);
+        const beatKo = (k) =>
+          propsChangedKo
+            ? Array.from({ length: k }, (_, i) => (i === 0 ? `${i + 1}) ${H.stripDot(ctx.scene("ko"))}.` : `${i + 1}) 같은 인물과 소품으로, 자세와 표정만 한 걸음씩 이어집니다.`)).join(" ")
+            : ctx.pick(ctx.preset.beats.ko, k).map((b, i) => `${i + 1}) ${H.stripDot(b)}.`).join(" ");
 
         const capLine =
           capMode === "none" || !cap
             ? `글씨: 전혀 넣지 않습니다. 그림은 글자 없이 깨끗하게.`
             : capMode === "balloon"
-            ? `글씨: 한국어 한 줄 "${cap}"${H.josa(cap, "을", "를")} 짧은 꼬리가 달린 둥근 말풍선 하나에 손글씨로 넣습니다. 둥글고 부드러운 한글 손글씨, 크기는 화면 높이의 4% 정도, 먹갈색. 다른 글자는 없습니다.`
+            ? `글씨: 한국어 한 줄 "${cap}"${H.josa(cap, "을", "를")} 짧은 꼬리가 달린 둥근 말풍선 하나에${n ? " 마지막 칸에서" : ""} 손글씨로 넣습니다. 둥글고 부드러운 한글 손글씨, 크기는 화면 높이의 4% 정도, 먹갈색. 다른 글자는 없습니다.`
             : capMode === "canvas"
             ? `글씨: 한국어 한 줄 "${cap}"${H.josa(cap, "을", "를")} 배경 위쪽 빈 공간에 둥글고 부드러운 한글 손글씨로 넣습니다. 작고 살짝 삐뚤하게, 주변에 여백을 넉넉히. 다른 글자는 없습니다.`
             : `글씨: 한국어 한 줄 "${cap}"${H.josa(cap, "을", "를")} 그림 아래 빈 여백에 둥글고 부드러운 한글 손글씨로 넣습니다. 작고 살짝 삐뚤하게. 다른 글자는 없습니다.`;
 
         if (ctx.brief) {
           return [
-            `플랫 2D 한국 인스타툰 일러스트, ${ratio.ko}, ${bg.ko} 단색 배경, 그라데이션·질감 없음.`,
-            `큰 동그란 머리(머리:몸 = 1:1.1)의 데포르메 캐릭터, 점 눈 두 개, 코 없음, 짧은 입 하나, 정수리 머리카락 두 가닥, ${emo.ko}.`,
+            `플랫 2D 한국 인스타툰 일러스트, ${ratio.ko}, ${bg.ko} 단색 배경, 그라데이션·질감 없음.` + (n ? ` ${fmt.ko}.` : ""),
+            `큰 동그란 머리(머리:몸 = 1:1.1)의 데포르메 캐릭터, 정수리 머리카락 두 가닥, ${emo.ko}.`,
             `진갈색(#4A3728) 둥근 외곽선 3~4px, 플랫 파스텔 채색, 명암·하이라이트 없음. ${outfit.ko}.`,
-            `${ctx.scene("ko")}. ${prop.ko}.`,
+            n ? `칸별 연출: ${beatKo(n)}` : `${ctx.scene("ko")}. ${prop.ko}.`,
             comp.ko ? `한쪽 구석에 ${comp.ko}.` : "",
             cap && capMode !== "none" ? `손글씨 한 줄 "${cap}" ${capMode === "balloon" ? "말풍선 안에" : capMode === "canvas" ? "배경 위쪽에" : "그림 아래에"}.` : "글자 없음.",
             `포근하고 조용히 웃긴 일상 공감 톤. 3D·명암·애니메이션 눈·여분 글자 금지.`
@@ -349,7 +361,7 @@
 
         const panelsLine = n
           ? `형식: ${fmt.ko}. 모든 칸이 똑같은 캐릭터, 같은 외곽선 굵기, 같은 플랫 팔레트를 씁니다. 자세·소품 상태·표정만 바뀝니다. 칸별 연출: ` +
-            ctx.pick(ctx.preset.beats.ko, n).map((b, i) => `${i + 1}) ${b}.`).join(" ") +
+            beatKo(n) +
             ` 칸 사이는 배경색 그대로의 깨끗한 여백으로 나누고, 꼭 필요할 때만 아주 얇은 경계선 하나를 씁니다.`
           : `형식: ${fmt.ko}. 한 장 안에서 상황과 표정으로 이야기를 끝냅니다.`;
 
@@ -358,8 +370,8 @@
           panelsLine,
           `배경: ${bg.ko} 단색 한 색이 화면 전체를 고르게 채웁니다. 그라데이션 없음, 종이 질감 없음, 바닥선 없음, 벽지 무늬 없음, 벽 그림자 없음, 이야기에 꼭 필요한 경우가 아니면 배경 사물도 없습니다.`,
           `캐릭터: 머리가 큰 정원 하나이고 몸은 그와 거의 같은 높이의 둥근 덩어리인 데포르메(머리:몸 ≈ 1:1.1). 목은 없고 팔다리는 짧고 통통, 손은 손가락 없이 벙어리장갑처럼, 발은 아주 작습니다. 귀는 작은 반원. 정수리에서 가는 머리카락 두 가닥이 안테나처럼 곧게 서서 살짝 휘고, 나머지 머리는 둥근 덩어리 하나입니다.`,
-          `얼굴: ${emo.ko}. 눈은 작고 꽉 찬 점 두 개, 코는 완전히 생략, 입은 짧은 선 하나. 눈썹·볼터치·속눈썹·반짝임은 없습니다.`,
-          `선: 진한 갈색(#4A3728)의 일정하고 둥근 외곽선 3~4px. 모서리는 둥글게, 굵기 변화 없음, 겹쳐 그은 스케치선 없음, 펜 질감 없음. 옷 솔기나 이불 주름 같은 내부선은 같은 갈색의 더 얇은 선으로.`,
+          `얼굴: ${emo.ko}. 코는 완전히 생략하고, 눈과 입은 위 표정이 말한 단순한 모양을 그대로 따릅니다. 눈썹·볼터치·속눈썹·반짝임은 없습니다.`,
+          `선: 진한 갈색(#4A3728)의 일정하고 둥근 외곽선 3~4px. 모서리는 둥글게, 굵기 변화 없음, 겹쳐 그은 스케치선 없음, 펜 질감 없음. 옷 솔기나 부드러운 주름 같은 내부선은 같은 갈색의 더 얇은 선으로.`,
           `채색: 플랫 파스텔만, 한 장에 2~4색, 낮은 채도에 따뜻한 쪽. ${outfit.ko}. 피부는 따뜻한 미색(#FCF4EA). 명암·하이라이트·그라데이션·질감·그림자는 전혀 없습니다.`,
           `자세와 소품: ${ctx.scene("ko")}. ${prop.ko}.`,
           comp.ko
@@ -376,13 +388,14 @@
       motionEn(ctx) {
         const fmt = ctx.get("format");
         const emo = ctx.get("emotion");
+        const propId = ctx.get("prop").id;
         const prop = ctx.get("prop");
         const comp = ctx.get("companion");
         const bg = ctx.get("bg");
         const ratio = ctx.get("ratio");
         const n = fmt.panels;
         const propMotion =
-          prop.id === "mug"
+          propId === "mug"
             ? "two thin curls of steam rise and dissolve on a 3-second cycle"
             : prop.id === "notebook"
             ? "the pencil tip taps the page twice, leaving no mark"
@@ -417,12 +430,13 @@
 
       motionKo(ctx) {
         const fmt = ctx.get("format");
+        const propId = ctx.get("prop").id;
         const prop = ctx.get("prop");
         const comp = ctx.get("companion");
         const bg = ctx.get("bg");
         const n = fmt.panels;
         const propMotion =
-          prop.id === "mug"
+          propId === "mug"
             ? "가는 김 두 줄기가 3초 주기로 올라왔다 사라집니다"
             : prop.id === "notebook"
             ? "연필 끝이 종이를 두 번 톡톡 치지만 자국은 남기지 않습니다"

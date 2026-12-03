@@ -72,7 +72,7 @@
       ko: "커튼 없이 위쪽을 순백 종이로 비워 둔",
       petalEn: "petal",
       petalPl: "petals",
-      petalKo: "꽃잎 한 장",
+      petalKo: "꽃잎",
       washEn: "no colour at all",
       washKo: "색 없이 순백"
     }
@@ -83,31 +83,35 @@
       label: "소녀",
       en: "a little girl in a knee-length dress with her hair tied in a small bun",
       ko: "무릎 길이 원피스를 입고 머리를 조그맣게 묶은 여자아이",
-      height: "about 20% of the canvas height"
+      height: "about 20% of the canvas height",
+      short: "girl"
     },
     boy: {
       label: "소년",
       en: "a little boy in shorts and a duffle coat with a short bowl cut",
       ko: "반바지에 더플 코트를 입고 짧은 보브 머리를 한 남자아이",
-      height: "about 20% of the canvas height"
+      height: "about 20% of the canvas height",
+      short: "boy"
     },
     adult: {
       label: "어른",
       en: "a young woman in a long coat with her hair loose",
       ko: "긴 코트를 입고 머리를 푼 젊은 여성",
-      height: "about 30% of the canvas height"
+      height: "about 30% of the canvas height",
+      short: "young woman"
     },
     kids: {
       label: "아이 둘",
       en: "two children holding hands, one a little shorter, both in padded coats",
       ko: "손을 잡은 아이 둘, 한 아이가 조금 작고 둘 다 패딩 점퍼를 입음",
-      height: "about 20% of the canvas height"
+      height: "about 20% of the canvas height",
+      short: "two children"
     }
   };
 
   const COMPANIONS = {
-    puppy: { label: "강아지", en: "a small white puppy trotting beside her", ko: "옆에서 종종걸음치는 작은 흰 강아지" },
-    cat: { label: "고양이", en: "a slim grey cat walking with its tail up", ko: "꼬리를 세우고 함께 걷는 가느다란 회색 고양이" },
+    puppy: { label: "강아지", nameEn: "puppy", nameKo: "강아지", en: "a small white puppy trotting beside the figure", ko: "옆에서 종종걸음치는 작은 흰 강아지" },
+    cat: { label: "고양이", nameEn: "cat", nameKo: "고양이", en: "a slim grey cat walking with its tail up", ko: "꼬리를 세우고 함께 걷는 가느다란 회색 고양이" },
     none: { label: "없음", en: "", ko: "" }
   };
 
@@ -160,8 +164,8 @@
       thumbPos: "center 70%",
       caption: "가을이 나를 불러 세웠다.",
       scene: {
-        en: "she has stopped on the maple path and turned her head over her shoulder toward the viewer, a small smile, one hand still holding the hem of her dress",
-        ko: "단풍길에서 걸음을 멈추고 어깨 너머로 이쪽을 돌아보며 작게 웃는 모습, 한 손은 아직 원피스 자락을 잡고 있다"
+        en: "they have stopped and turned back toward the viewer over one shoulder, a small smile, one hand resting at the side",
+        ko: "인물이 걸음을 멈추고 어깨 너머로 이쪽을 돌아보며 작게 웃습니다. 한 손은 옆에 자연스럽게 내려져 있습니다"
       },
       seed: { motion: "turn", curtain: "maple", cast: "girl", companion: "puppy", ground: "leaf", palette: "auto", ratio: "9:16", light: "morning", particle: "some" }
     },
@@ -173,8 +177,8 @@
       thumbPos: "center 78%",
       caption: "고개를 들면 계절이 온다.",
       scene: {
-        en: "she walks along the path in three-quarter back view, chin lifted toward the canopy, the puppy at her side",
-        ko: "커튼 쪽으로 턱을 살짝 들고 뒤에서 비스듬히 보이는 각도로 걷는 모습, 옆에 강아지"
+        en: "they walk along the path in three-quarter back view, chin slightly lifted, calm and unhurried",
+        ko: "인물이 뒤에서 비스듬히 보이는 각도로, 턱을 살짝 든 채 조용하고 느긋하게 걷습니다"
       },
       seed: { motion: "walk", curtain: "maple", cast: "girl", companion: "puppy", ground: "leaf", palette: "auto", ratio: "9:16", light: "morning", particle: "many" }
     },
@@ -186,8 +190,8 @@
       thumbPos: "center 82%",
       caption: "꽃잎이 눈처럼 내리는 길.",
       scene: {
-        en: "she walks to the right in side profile, one petal caught in her hair, the puppy trotting beside her",
-        ko: "오른쪽으로 옆모습을 보이며 걷고, 머리카락에 꽃잎 하나가 앉은 모습, 옆에서 걷는 강아지"
+        en: "they walk to the right in side profile, shoulders relaxed and step even",
+        ko: "인물이 오른쪽으로 옆모습을 보이며 어깨를 편안히 내리고 고른 걸음으로 걷습니다"
       },
       seed: { motion: "walk", curtain: "cherry", cast: "girl", companion: "puppy", ground: "dirt", palette: "auto", ratio: "9:16", light: "overcast", particle: "many" }
     },
@@ -199,8 +203,8 @@
       thumbPos: "center 82%",
       caption: "노란 잎이 발밑에서 소리 낸다.",
       scene: {
-        en: "she walks to the left in side profile wearing a duffle coat, the puppy beside her, dry leaves under their feet",
-        ko: "더플 코트를 입고 왼쪽으로 옆모습으로 걷고, 옆에 강아지, 발밑에는 마른 잎"
+        en: "they walk to the left in side profile, hands relaxed and step even",
+        ko: "인물이 왼쪽으로 옆모습을 보이며 두 손을 편안히 두고 고른 걸음으로 걷습니다"
       },
       seed: { motion: "walk", curtain: "ginkgo", cast: "boy", companion: "puppy", ground: "leaf", palette: "auto", ratio: "9:16", light: "overcast", particle: "some" }
     },
@@ -212,8 +216,8 @@
       thumbPos: "center 82%",
       caption: "첫눈은 늘 고개를 들게 한다.",
       scene: {
-        en: "two children stand hand in hand seen from behind, faces tilted up, a puppy sitting beside them, snow settling on their shoulders",
-        ko: "아이 둘이 손을 잡고 뒤에서 보이는 모습으로 서서 얼굴을 들어 올리고, 옆에 강아지가 앉아 있고, 어깨에 눈이 앉는다"
+        en: "they stand hand in hand seen from behind, faces tilted up, perfectly still",
+        ko: "인물들이 손을 잡고 뒤에서 보이는 모습으로 서서 얼굴을 들어 올린 채 가만히 있습니다"
       },
       seed: { motion: "lookup", curtain: "snow", cast: "kids", companion: "puppy", ground: "snow", palette: "snow", ratio: "9:16", light: "snow", particle: "many" }
     },
@@ -225,8 +229,8 @@
       thumbPos: "center 82%",
       caption: "보랏빛 그늘 아래로 걸어간다.",
       scene: {
-        en: "she walks to the right from behind in a light summer dress, one hand brushing the hanging clusters, the puppy at her heels",
-        ko: "가벼운 여름 원피스를 입고 오른쪽으로 뒷모습을 보이며 걷고, 한 손이 매달린 꽃송이를 스치고, 발치에 강아지"
+        en: "they walk to the right from behind, one hand lifted as if brushing past something",
+        ko: "인물이 오른쪽으로 뒷모습을 보이며 걷고, 한 손을 무언가를 스치듯 살짝 들어 올립니다"
       },
       seed: { motion: "walk", curtain: "wisteria", cast: "girl", companion: "puppy", ground: "gravel", palette: "auto", ratio: "9:16", light: "overcast", particle: "some" }
     }
@@ -342,29 +346,38 @@
         const paletteEn = pal.id === "auto" ? "the curtain's own colour" : palData.en;
         const paletteHex = pal.id === "auto" ? curData.hex : palData.hex;
         const tend = cur.id === "none" ? 0 : 32;
+        const hasCurtain = cur.id !== "none";
+        const hasAir = part.id !== "none";
 
         if (ctx.brief) {
           return [
             `Korean picture-book illustration, ${ratio.en}, pure white background (55–70% empty).`,
-            tend ? `Top ${tend}%: ${curData.en} in loose wet-on-wet watercolour, ${curData.washEn}, edges bleeding into white; ${partData.en} of single ${curData.petalPl}.` : `No canopy, all white.`,
-            `Bottom: ${castData.en} (${castData.height}) on one thin hand-drawn ground line, ${compData.en ? compData.en + ", " : ""}drawn in fine black ink (0.5–0.8 px), no colour on the figures. ${H.cap(groundData.en)}.`,
-            `Colour only in the canopy: ${paletteEn} (${paletteHex}). ${lightData.en}.`,
+            tend ? `Top ${tend}%: ${curData.en} in loose wet-on-wet watercolour, ${curData.washEn}, edges bleeding into white; ${hasAir ? `single ${curData.petalPl} drift down, never more than ten` : "no petals fall"}.` : `No canopy, all white.`,
+            `Bottom: ${castData.en} (${castData.height}) on one thin hand-drawn ground line${compData.en ? ", " + compData.en : ""}, drawn in fine black ink (0.5–0.8 px), no colour on the figures. ${H.cap(groundData.en)}.`,
+            hasCurtain ? `Colour only in the canopy: ${paletteEn} (${paletteHex}).` : `No watercolour at all: white paper and black ink only.`,
+            `${H.cap(lightData.en)}.`,
             `No text, no frame, no 3D, no gradients, no saturated colour on the figures.`
           ].join(" ");
         }
 
         return [
-          `A quiet Korean picture-book illustration built in two layers: loose watercolour above, bare ink line below, with a great deal of untouched white paper between them.`,
-          `Canvas: pure white (#FFFFFF), ${ratio.en}, no paper texture, no vignette, no border. The empty white space is the main subject — it must occupy 55–70% of the frame.`,
           cur.id === "none"
-            ? `Upper band: left completely empty. Only a faint hint of the season in the light, nothing drawn.`
+            ? `A quiet Korean picture-book illustration: a bare ink line drawing on pure white paper, with a great deal of untouched white space around it.`
+            : `A quiet Korean picture-book illustration built in two layers: loose watercolour above, bare ink line below, with a great deal of untouched white paper between them.`,
+          `Canvas: pure white (#FFFFFF), ${ratio.en}, no paper texture, no vignette, no border. The empty white space is the main subject — it must occupy 55–70% of the frame.`,
+          !hasCurtain
+            ? `Upper band: left completely empty — pure white paper from edge to edge, with only a faint warmth in the light.`
             : `Upper band (top ${tend}%): ${curData.en}, painted wet-on-wet with visible bleed and soft, irregular edges that dissolve into the white page — ${curData.washEn}. Clusters hang at uneven lengths, some reaching lower than others, a few small gaps of white showing through the canopy. Colour lives only here.`,
-          `Air: ${H.cap(partData.en)} — single ${curData.petalPl}, each 3–12 px, at different depths, some sharp and some blurred, falling slowly through the empty middle. Never more than ten.`,
-          `Lower band: a single thin hand-drawn ground line at about 88% of the height with ${groundData.en}. Standing on it, ${castData.en} (${castData.height}), ${compData.en ? compData.en + "," : ""} seen in three-quarter view. ${H.cap(ctx.scene("en"))}.`,
+          !hasAir
+            ? `Air: completely still — nothing falls, and the empty white middle stays untouched.`
+            : `Air: single ${curData.petalPl}, each 3–12 px, at different depths, some sharp and some blurred, falling slowly through the empty middle. Never more than ten.`,
+          `Lower band: a single thin hand-drawn ground line at about 88% of the height with ${groundData.en}. Standing on it, ${castData.en} (${castData.height})${compData.en ? ", " + compData.en : ""}, seen in three-quarter view. ${H.cap(ctx.scene("en"))}.`,
           `Figure rendering: a fine black ink line drawing only — 0.5–0.8 px, slightly uneven pressure, hair drawn as a few flowing strokes, clothing folds suggested with the faintest graphite shading. No colour, no fill, no outlines thicker than a pencil. Faces are built from a profile line, one eye stroke, a small nose and a single mouth curve.`,
-          `Palette: white paper, black ink, and one watercolour family in the canopy — ${paletteEn} (${paletteHex}). The figure never receives colour, not even on the cheeks.`,
-          `Light: ${lightData.en}. No cast shadows on the ground; the figure's feet touch the line with two or three tiny shadow strokes.`,
-          `Composition: symmetrical enough to feel calm, but the figure stands slightly off-centre (about 40% from the left) with more white space on the side they walk toward.`,
+          hasCurtain
+            ? `Palette: white paper, black ink, and one watercolour family in the canopy — ${paletteEn} (${paletteHex}). The figures never receive colour, not even on the cheeks.`
+            : `Palette: white paper and black ink only. No watercolour anywhere, and the figure never receives colour, not even on the cheeks.`,
+          `Light: ${lightData.en}. No cast shadows on the ground; the figures' feet touch the line with two or three tiny shadow strokes.`,
+          `Composition: symmetrical enough to feel calm, but the figures stand slightly off-centre (about 40% from the left) with more white space on the side they walk toward.`,
           `Mood: tender, unhurried, a little nostalgic — the feeling of a children's book page that lets you breathe.`,
           `Output: one still image, ${ratio.en}, high resolution, flat matte finish.`,
           `No text, no letters, no watermark, no signature, no frame, no border. Avoid 3D, gradients, glossy surfaces, saturated colour on the figures, busy backgrounds, extra props, realistic anatomy, anime eyes, harsh shadows.`
@@ -390,27 +403,36 @@
         const paletteKo = pal.id === "auto" ? "커튼의 색 그대로" : palData.ko;
         const paletteHex = pal.id === "auto" ? curData.hex : palData.hex;
         const tend = cur.id === "none" ? 0 : 32;
+        const hasCurtainKo = cur.id !== "none";
+        const hasAirKo = part.id !== "none";
 
         if (ctx.brief) {
           return [
             `한국 동화 삽화, ${ratio.ko}, 순백 배경(여백 55~70%).`,
-            tend ? `상단 ${tend}%는 ${curData.ko}. 젖은 수채로 번지고 가장자리가 흰 종이로 사라짐. ${partData.ko}.` : `커튼 없이 전부 흰 여백.`,
-            `하단에는 가는 지면선 하나 위에 ${castData.ko}(${castData.height}), ${compData.ko ? compData.ko + ", " : ""}0.5~0.8px 검은 잉크 선화로만, 인물에는 색 없음. ${groundData.ko}.`,
-            `색은 커튼에만: ${paletteKo}(${paletteHex}). ${lightData.ko}.`,
+            tend ? `상단 ${tend}%는 ${curData.ko}. 젖은 수채로 번지고 가장자리가 흰 종이로 사라짐. ${hasAirKo ? `${curData.petalKo}이 조금씩 내려옴.` : `떨어지는 것은 없음.`}` : `커튼 없이 전부 흰 여백.`,
+            `하단에는 가는 지면선 하나 위에 ${castData.ko}(화면 높이의 ${castData.height === "about 20% of the canvas height" ? "약 20%" : castData.height === "about 30% of the canvas height" ? "약 30%" : "약 20%"})${compData.ko ? ", " + compData.ko : ""}, 0.5~0.8px 검은 잉크 선화로만, 인물에는 색 없음. ${groundData.ko}.`,
+            hasCurtainKo ? `색은 커튼에만: ${paletteKo}(${paletteHex}).` : `수채 없이 흰 종이와 검은 잉크만.`,
+            `${lightData.ko}.`,
             `글자·액자·3D·그라데이션 금지, 인물 채색 금지.`
           ].join(" ");
         }
 
         return [
-          `조용한 한국 동화 삽화. 위에는 수채, 아래에는 잉크 선, 그 사이는 아무것도 그리지 않은 흰 종이 — 두 겹으로만 이루어진 그림입니다.`,
-          `캔버스: 순백(#FFFFFF), ${ratio.ko}. 종이 질감 없음, 비네팅 없음, 테두리 없음. 비어 있는 흰 공간이 이 그림의 주인공이며 화면의 55~70%를 차지해야 합니다.`,
           cur.id === "none"
-            ? `상단: 완전히 비워 둡니다. 계절은 빛으로만 아주 옅게 암시합니다.`
+            ? `조용한 한국 동화 삽화. 순백 종이 위에 잉크 선만으로 그린 그림 한 겹이며, 사방에 아무것도 그리지 않은 흰 여백이 넓습니다.`
+            : `조용한 한국 동화 삽화. 위에는 수채, 아래에는 잉크 선, 그 사이는 아무것도 그리지 않은 흰 종이 — 두 겹으로만 이루어진 그림입니다.`,
+          `캔버스: 순백(#FFFFFF), ${ratio.ko}. 종이 질감 없음, 비네팅 없음, 테두리 없음. 비어 있는 흰 공간이 이 그림의 주인공이며 화면의 55~70%를 차지해야 합니다.`,
+          !hasCurtainKo
+            ? `상단: 가장자리까지 완전히 비워 둡니다. 순백 종이에 아주 옅은 빛의 온기만 있습니다.`
             : `상단 밴드(위에서 ${tend}%): ${curData.ko}. 젖은 수채(wet-on-wet)로 그려 물이 번진 자국과 불규칙한 경계가 흰 종이로 스며들 듯 사라집니다 — ${curData.washKo} 색. 송이는 길이가 제각각이라 일부는 더 낮게 처지고, 드문드문 흰 틈이 보입니다. 색은 오직 이곳에만 있습니다.`,
-          `공기: ${partData.ko} — ${curData.petalKo} 한 장 한 장이 3~12px, 앞뒤 깊이가 달라 어떤 것은 선명하고 어떤 것은 흐릿하며 흰 여백을 천천히 가로질러 내려옵니다. 열 개를 넘지 않습니다.`,
-          `하단: 화면 높이 약 88% 지점에 가는 손그림 수평선 하나, 그 위에 ${groundData.ko}. 그 선 위에 ${castData.ko}(화면 높이의 ${castData.height === "about 20% of the canvas height" ? "약 20%" : castData.height === "about 30% of the canvas height" ? "약 30%" : "약 20%"}), ${compData.ko ? compData.ko + ", " : ""}비스듬한 각도로 서 있습니다. ${ctx.scene("ko")}.`,
+          !hasAirKo
+            ? `공기: 완전히 정지해 있습니다. 떨어지는 것도 흐르는 것도 없이 빈 흰 여백이 그대로 남습니다.`
+            : `공기: ${curData.petalKo} 한 장 한 장이 3~12px, 앞뒤 깊이가 달라 어떤 것은 선명하고 어떤 것은 흐릿하며 흰 여백을 천천히 가로질러 내려옵니다. 열 개를 넘지 않습니다.`,
+          `하단: 화면 높이 약 88% 지점에 가는 손그림 수평선 하나, 그 위에 ${groundData.ko}. 그 선 위에 ${castData.ko}(화면 높이의 ${castData.height === "about 20% of the canvas height" ? "약 20%" : castData.height === "about 30% of the canvas height" ? "약 30%" : "약 20%"})${compData.ko ? ", " + compData.ko : ""}, 비스듬한 각도로 서 있습니다. ${ctx.scene("ko")}.`,
           `인물 묘사: 검은 잉크 선화만 — 0.5~0.8px, 압력이 조금씩 다른 가는 펜선. 머리카락은 흐르는 몇 획, 옷 주름은 아주 옅은 연필 음영으로만. 채색 없음, 면 채우기 없음, 연필보다 굵은 외곽선 없음. 얼굴은 옆선 하나, 눈 한 획, 작은 코, 입꼬리 한 획으로 만듭니다.`,
-          `팔레트: 흰 종이, 검은 잉크, 그리고 커튼의 한 가지 수채 색 — ${paletteKo}(${paletteHex}). 인물에는 볼조차 색을 넣지 않습니다.`,
+          hasCurtainKo
+            ? `팔레트: 흰 종이, 검은 잉크, 그리고 커튼의 한 가지 수채 색 — ${paletteKo}(${paletteHex}). 인물에는 볼조차 색을 넣지 않습니다.`
+            : `팔레트: 흰 종이와 검은 잉크뿐입니다. 수채는 어디에도 없고, 인물에는 볼조차 색을 넣지 않습니다.`,
           `빛: ${lightData.ko}. 지면에 진 그림자는 없고, 발이 선 자리에 짧은 그림자 획 두세 개만.`,
           `구도: 고요하게 느껴질 만큼 균형 잡혀 있되, 인물은 정중앙에서 살짝 벗어나(왼쪽에서 약 40% 지점) 걸어가는 쪽에 더 많은 흰 여백을 남깁니다.`,
           `분위기: 다정하고 서두르지 않으며 조금은 그리운 — 아이 그림책 한 페이지처럼 숨을 쉬게 하는 느낌.`,
@@ -434,47 +456,54 @@
         const partData = PARTICLES[part.id];
         const isWalk = motion.id === "walk" || motion.id === "turn" || motion.id === "lookup";
 
-        const walkBlock = `Forward tracking (the core of the shot): the character stays at the same point on screen while the ground scrolls past from right to left beneath the feet. The path itself (${groundData.en}), its pebbles, grass tufts and fallen leaves all slide past at 8–10 px per frame in a 9:16 frame. Build it in three layers with different speeds — blades of grass nearest the camera fastest, mid-ground path and leaves at 60%, distant ground marks at 30% — so the forward motion has depth. ${cur.id === "none" ? "" : `The watercolour canopy drifts only 2–3 px sideways and sways gently, like parallax against the moving ground.`}
+        const subject = "they";
+        const hasCanopy = cur.id !== "none";
+        const hasAir = part.id !== "none";
+        const companionName = comp.id === "none" ? "" : compData.nameEn;
 
-Gait: a genuine 8-phase walk cycle, never a slide — contact, down, passing, up, contact (opposite leg), down, passing, up. Eight to ten frames per phase at 30 fps, arms counter-swinging, shoulders rotating 3°, the head bobbing no more than 2 px, hair and dress hem trailing one frame behind the body. Feet plant firmly; the heel lands first and the toe peels off last.`;
+        const walkBlock = `Forward tracking (the core of the shot): the character stays at the same point on screen while the ground scrolls past from right to left beneath the feet. The path itself (${groundData.en}), its pebbles, grass tufts and fallen leaves all slide past at 8–10 px per frame in a ${ratio.id} frame. Build it in three layers with different speeds — blades of grass nearest the camera fastest, mid-ground path and leaves at 60%, distant ground marks at 30% — so the forward motion has depth. ${hasCanopy ? "The watercolour canopy drifts only 2–3 px sideways and sways gently, like parallax against the moving ground." : ""}
+
+Gait: a genuine 8-phase walk cycle, never a slide — contact, down, passing, up, contact (opposite leg), down, passing, up. Eight to ten frames per phase at 30 fps, arms counter-swinging, shoulders rotating 3°, the head bobbing no more than 2 px, hair and coat hem trailing one frame behind the body. Feet plant firmly; the heel lands first and the toe peels off last.`;
 
         const turnBlock = `Timeline (15 seconds, 30 fps):
 
-0.0–6.0 s — she is already walking, three-quarter back view, the ground sliding right to left at full speed. ${compData.en ? H.cap(compData.en) + " keeps pace, two beats behind her feet." : ""}
+0.0–6.0 s — ${subject} are already walking, three-quarter back view, the ground sliding right to left at full speed.${companionName ? ` The ${companionName} keeps pace, two beats behind their feet.` : ""}
 
-6.0–8.0 s — she slows down: three shorter steps, the last one a half-step. The ground scroll decelerates with her and stops exactly as her foot plants; a single leaf settles on the path.
+6.0–8.0 s — ${subject} slows: three shorter steps, the last one a half-step. The ground scroll decelerates with them and stops exactly as the foot plants.
 
-8.0–9.5 s — she plants both feet together, her torso rotates 60–70° toward camera while her head stays a moment longer, then follows two frames later — the tiny delay is what makes it feel human. Hair, hem and the hanging sleeve swing through the turn and settle.
+8.0–9.5 s — ${subject} plant both feet together, the torso rotates 60–70° toward camera while the head stays a moment longer, then follows two frames later — the tiny delay is what makes it feel human. Hair, hem and the loose sleeve swing through the turn and settle.
 
-9.5–11.5 s — she lifts her chin, her eyes find the lens, and the corners of her mouth curve into a small, shy smile. One slow blink at the end of the movement.
+9.5–11.5 s — ${subject} lift the chin, the eyes find the lens, and the corners of the mouth curve into a small, shy smile. One slow blink at the end of the movement.
 
-11.5–15.0 s — hold. Only breathing, one petal crossing the frame, the canopy swaying and ${compData.en ? "the puppy looking up at her, then to camera, tail wagging twice" : "her sleeve settling"}. No zoom, no push-in.`;
+11.5–15.0 s — hold. Only breathing${hasAir ? `, one ${curData.petalEn} crossing the frame` : ""}${hasCanopy ? ", the canopy swaying" : ""} and ${companionName ? `the ${companionName} looking up at them, then to camera, tail wagging twice` : "the sleeve settling"}. No zoom, no push-in.`;
 
-        const lookupBlock = `Timeline (15 seconds, 30 fps): 0–6 s walking with the ground panning right to left; 6–8 s she stops, feet together, the ground scroll easing to stillness; 8–10 s her chin tilts up toward the canopy, her eyes follow one falling ${curData.petalEn}, the corners of her mouth lift; 10–15 s hold — breathing, canopy sway, particles drifting down around her upturned face. The camera never moves except for a 1–2 px settle when she stops.`;
+        const lookupBlock = `Timeline (15 seconds, 30 fps): 0–6 s walking with the ground panning right to left; 6–8 s ${subject} stops, feet together, the ground scroll easing to stillness; 8–10 s the chin tilts up ${hasCanopy ? "toward the canopy" : "toward the open white"}, the eyes follow ${hasAir ? `one falling ${curData.petalEn}` : "a slow shift of light"}, the corners of the mouth lift; 10–15 s hold — breathing${hasCanopy ? ", canopy sway" : ""}${hasAir ? ", particles drifting down around the upturned face" : ", the white staying perfectly still"}. The camera never moves except for a 1–2 px settle when they stop.`;
 
-        const stillBlock = `This is a held portrait, not a walk. The camera is locked and the ground never scrolls. For 8 seconds the character simply stands there in three-quarter view: one breath (shoulders rise 1–2 px and settle), one blink, a small shift of weight, ${compData.en ? "the puppy's ear twitching and tail wagging once" : "the sleeve moving faintly"}. The canopy sways slowly, one or two ${curData.petalEn}s drift down. Nothing else moves; the loop is seamless.`;
+        const stillBlock = `This is a held portrait, not a walk. The camera is locked and the ground never scrolls. For 8 seconds the character simply stands there in three-quarter view: one breath (shoulders rise 1–2 px and settle), one blink, a small shift of weight, ${companionName ? `the ${companionName}'s ear twitching and tail wagging once` : "the sleeve moving faintly"}. ${hasCanopy ? "The canopy sways slowly" : "The upper band stays pure white"}${hasAir ? `, one or two ${curData.petalPl} drifting down` : ""}. Nothing else moves; the loop is seamless.`;
 
         if (ctx.brief) {
           return [
-            `${ratio.en}, 15 s, 30 fps, 2D animation: watercolour canopy on pure white above, black ink ${castData.label.toLowerCase()} below.`,
+            `${ratio.en}, 15 s, 30 fps, 2D animation: ${hasCanopy ? "watercolour canopy on pure white above" : "pure white upper band"}, black ink ${castData.short} below.`,
             isWalk
               ? `Ground pans right-to-left at 8–10 px/frame in three parallax layers, character stays fixed in frame; true 8-phase walk cycle, arms counter-swinging, head bob ≤2 px.`
               : `Camera locked, no ground movement, only breath and blink.`,
             motion.id === "turn"
-              ? `0–6 s walk, 6–8 s slow to a stop, 8–9.5 s torso turns 60–70° to camera with the head two frames late, 9.5–11.5 s eyes find the lens and a small smile forms, 11.5–15 s hold with breathing, one petal and a tail wag.`
+              ? `0–6 s walk, 6–8 s slow to a stop, 8–9.5 s torso turns 60–70° to camera with the head two frames late, 9.5–11.5 s eyes find the lens and a small smile forms, 11.5–15 s hold with breathing${hasAir ? ", one petal" : ""}${companionName ? " and a tail wag" : ""}.`
               : motion.id === "lookup"
-              ? `Walk 0–6 s, stop 6–8 s, look up into the canopy 8–10 s following one falling ${curData.petalEn}, hold to 15 s.`
+              ? `Walk 0–6 s, stop 6–8 s, look up into ${hasCanopy ? "the canopy" : "the open white"} 8–10 s following ${hasAir ? `one falling ${curData.petalEn}` : "a slow shift of light"}, hold to 15 s.`
               : motion.id === "walk"
-              ? `Continuous walk for the full 15 s, never stopping; ${partData.en}.`
+              ? `Continuous walk for the full 15 s, never stopping; ${hasAir ? `a few ${curData.petalPl} drifting down` : "the air completely still"}.`
               : `Still portrait, subtle breathing only, seamless 8 s loop.`,
-            `Canopy sways 2–3 px for parallax, ${partData.en} falling; no zoom, no shake, no morphing, no text, no 3D, no colour on the figure.`
+            `${hasCanopy ? "Canopy sways 2–3 px for parallax" : "Upper band stays pure white"}${hasAir ? `, ${partData.en} falling` : ""}; no zoom, no shake, no morphing, no text, no 3D, no colour on the figure.`
           ].join(" ");
         }
 
         return [
-          `A 15-second ${ratio.en} animation at 30 fps, drawn in exactly the same two-layer style as the still: loose watercolour canopy on pure white above, a black ink line drawing of ${castData.en} below, and a large field of untouched white between them. Only these elements exist — no background scenery, no text, no logos.`,
+          `A 15-second ${ratio.en} animation at 30 fps, drawn in exactly the same two-layer style as the still: ${cur.id === "none" ? "a pure white upper band" : "loose watercolour canopy on pure white above"}, a black ink line drawing of ${castData.en} below, and a large field of untouched white between them. Only these elements exist — no background scenery, no text, no logos.`,
           `Camera: locked at the child's eye level, no zoom, no roll, no handheld shake, no rack focus. Its only allowance is a 1–2 px settle at the moment the character stops.`,
-          `Canopy: ${curData.en}. It sways very slowly (2–3 px of lateral drift over several seconds), a few clusters lifting and settling as if in a light breeze, while its lower edge keeps dissolving into the white page. ${H.cap(partData.en)} — each ${curData.petalEn} falls at 1–3 px per frame with its own lateral drift and slow rotation, and is recycled at the top of the frame so the air is never empty.`,
+          hasCanopy
+            ? `Canopy: ${curData.en}. It sways very slowly (2–3 px of lateral drift over several seconds), a few clusters lifting and settling as if in a light breeze, while its lower edge keeps dissolving into the white page. ${hasAir ? `${H.cap(partData.en)} — each ${curData.petalEn} falls at 1–3 px per frame with its own lateral drift and slow rotation, and is recycled at the top of the frame so the air is never empty.` : "Nothing falls; the air stays completely still."}`
+            : `Canopy: none — the upper band stays as pure white paper from edge to edge. ${hasAir ? `${part.id === "many" ? "A steady drift of loose" : "A few loose"} ${curData.petalPl} crosses the white from beyond the frame, each falling at 1–3 px per frame with a slow rotation.` : "Nothing falls and nothing sways; the white stays completely still."}`,
           isWalk ? walkBlock : "",
           motion.id === "turn" ? turnBlock : motion.id === "lookup" ? lookupBlock : motion.id === "still" ? stillBlock : `Continuous walk: the shot never stops, the ground scrolls for the full 15 seconds at a constant pace, the character's stride stays even, and the loop can be cut anywhere because the pose repeats every cycle.`,
           `Character motion detail: breathing continues underneath the walk (a 1 px rise at the chest), blinking every 3–4 seconds, and the mouth stays soft. The ink lines may boil by no more than one pixel — enough to feel hand-drawn, never enough to wobble the figure.`,
@@ -498,46 +527,52 @@ Gait: a genuine 8-phase walk cycle, never a slide — contact, down, passing, up
         const partData = PARTICLES[part.id];
         const isWalk = motion.id === "walk" || motion.id === "turn" || motion.id === "lookup";
 
-        const walkBlock = `전진 트래킹(이 영상의 핵심): 인물은 화면의 같은 자리에 머물고, 지면과 발밑의 풀·자갈이 오른쪽에서 왼쪽으로 흘러갑니다. 지면은 ${groundData.ko}입니다. 그 위의 자갈, 풀 포기, 떨어진 잎이 9:16 기준 프레임당 8~10px 속도로 미끄러집니다. 카메라에 가까운 풀은 가장 빠르게, 중간의 길과 낙엽은 60%, 먼 지면 표시는 30% 속도로 세 겹을 만들어 깊이를 줍니다. ${cur.id === "none" ? "" : `수채 커튼은 좌우로 2~3px만 흔들리며, 움직이는 지면과 반대로 미세한 시차를 만듭니다.`}
+        const hasCanopyKo = cur.id !== "none";
+        const hasAirKo = part.id !== "none";
+        const companionKo = comp.id === "none" ? "" : compData.nameKo;
 
-보행: 미끄러지지 않는 진짜 8동작 걷기 — contact, down, passing, up, 반대발 contact, down, passing, up. 30fps에서 동작당 8~10프레임, 팔은 몸과 반대로 흔들리고 어깨는 3도 회전, 머리는 위아래 2px 이내로만 흔들립니다. 머리카락과 치맛자락은 몸보다 한 프레임 늦게 따라옵니다. 발은 뒤꿈치부터 딛고 발끝이 마지막에 떨어집니다.`;
+        const walkBlock = `전진 트래킹(이 영상의 핵심): 인물은 화면의 같은 자리에 머물고, 지면과 발밑의 풀·자갈이 오른쪽에서 왼쪽으로 흘러갑니다. 지면은 ${groundData.ko}입니다. 그 위의 자갈, 풀 포기, 떨어진 잎이 ${ratio.id} 기준 프레임당 8~10px 속도로 미끄러집니다. 카메라에 가까운 풀은 가장 빠르게, 중간의 길과 낙엽은 60%, 먼 지면 표시는 30% 속도로 세 겹을 만들어 깊이를 줍니다. ${hasCanopyKo ? `수채 커튼은 좌우로 2~3px만 흔들리며, 움직이는 지면과 반대로 미세한 시차를 만듭니다.` : ""}
+
+보행: 미끄러지지 않는 진짜 8동작 걷기 — contact, down, passing, up, 반대발 contact, down, passing, up. 30fps에서 동작당 8~10프레임, 팔은 몸과 반대로 흔들리고 어깨는 3도 회전, 머리는 위아래 2px 이내로만 흔들립니다. 머리카락과 코트 자락은 몸보다 한 프레임 늦게 따라옵니다. 발은 뒤꿈치부터 딛고 발끝이 마지막에 떨어집니다.`;
 
         const turnBlock = `타임라인(15초, 30fps):
 
-0.0~6.0초 — 이미 걷고 있는 상태. 뒤에서 비스듬히 본 각도, 지면이 최고 속도로 오른쪽에서 왼쪽으로 흐릅니다. ${compData.ko ? compData.ko + "가 발보다 두 박자 늦게 따라 걸어옵니다." : ""}
+0.0~6.0초 — 이미 걷고 있는 상태. 뒤에서 비스듬히 본 각도, 지면이 최고 속도로 오른쪽에서 왼쪽으로 흐릅니다.${companionKo ? ` ${companionKo}가 발보다 두 박자 늦게 따라 걸어옵니다.` : ""}
 
-6.0~8.0초 — 속도를 줄입니다. 세 걸음을 짧게, 마지막은 반걸음. 지면 스크롤도 함께 느려지다가 발이 땅에 닿는 순간 정확히 멈추고, 낙엽 한 장이 길 위에 내려앉습니다.
+6.0~8.0초 — 속도를 줄입니다. 세 걸음을 짧게, 마지막은 반걸음. 지면 스크롤도 함께 느려지다가 발이 땅에 닿는 순간 정확히 멈춥니다.
 
-8.0~9.5초 — 두 발을 나란히 모으고 몸통이 카메라 쪽으로 60~70도 돌아갑니다. 고개는 몸보다 두 프레임 늦게 따라오는데, 이 작은 지연이 사람처럼 보이게 합니다. 머리카락과 치맛자락, 소매가 회전을 따라 휘었다가 가라앉습니다.
+8.0~9.5초 — 두 발을 나란히 모으고 몸통이 카메라 쪽으로 60~70도 돌아갑니다. 고개는 몸보다 두 프레임 늦게 따라오는데, 이 작은 지연이 사람처럼 보이게 합니다. 머리카락과 옷자락, 소매가 회전을 따라 휘었다가 가라앉습니다.
 
 9.5~11.5초 — 턱을 살짝 들어 눈이 렌즈를 찾고, 입꼬리가 작고 수줍게 올라갑니다. 동작 끝에 느린 눈 깜빡임 한 번.
 
-11.5~15.0초 — 정지. 숨쉬기, 화면을 가로지르는 꽃잎 하나, 커튼의 흔들림, ${compData.ko ? "강아지가 그녀를 올려다보다가 카메라를 보고 꼬리를 두 번 젓는 것" : "소매가 가라앉는 것"}뿐입니다. 줌인도 푸시인도 없습니다.`;
+11.5~15.0초 — 정지. 숨쉬기${hasAirKo ? `, 화면을 가로지르는 ${curData.petalKo} 하나` : ""}${hasCanopyKo ? ", 커튼의 흔들림" : ""}${companionKo ? `, ${companionKo}가 인물을 올려다보다가 카메라를 보고 꼬리를 두 번 젓는 것` : ", 소매가 가라앉는 것"}뿐입니다. 줌인도 푸시인도 없습니다.`;
 
-        const lookupBlock = `타임라인(15초, 30fps): 0~6초 지면이 흐르는 가운데 걷기, 6~8초 두 발을 모으고 멈추며 지면 스크롤이 정지, 8~10초 턱을 커튼 쪽으로 들어 올리고 떨어지는 ${curData.petalKo} 하나를 눈으로 따라가며 입꼬리가 올라감, 10~15초 정지 — 숨쉬기, 커튼의 흔들림, 올려다보는 얼굴 주위로 내려오는 입자뿐. 멈출 때 1~2px 가라앉는 것 외에 카메라는 움직이지 않습니다.`;
+        const lookupBlock = `타임라인(15초, 30fps): 0~6초 지면이 흐르는 가운데 걷기, 6~8초 두 발을 모으고 멈추며 지면 스크롤이 정지, 8~10초 턱을 ${hasCanopyKo ? "커튼 쪽으로" : "열린 흰 여백 쪽으로"} 들어 올리고 ${hasAirKo ? `떨어지는 ${curData.petalKo} 하나` : "아주 느린 빛의 이동"}을 눈으로 따라가며 입꼬리가 올라감, 10~15초 정지 — 숨쉬기${hasCanopyKo ? ", 커튼의 흔들림" : ""}${hasAirKo ? ", 올려다보는 얼굴 주위로 내려오는 입자" : ", 완전히 멈춘 흰 여백"}뿐. 멈출 때 1~2px 가라앉는 것 외에 카메라는 움직이지 않습니다.`;
 
-        const stillBlock = `이것은 걷는 영상이 아니라 머무는 인물화입니다. 카메라는 고정되고 지면은 흐르지 않습니다. 8초 동안 인물은 비스듬한 각도로 서서 숨을 한 번 쉬고(어깨가 1~2px 올라갔다 내려옴) 눈을 한 번 깜빡이며 무게 중심을 아주 조금 옮깁니다. ${compData.ko ? "강아지는 귀를 한 번 씻고 꼬리를 한 번 젓습니다." : "소매가 아주 조금 움직입니다."} 커튼이 천천히 흔들리고 ${curData.petalKo} 한두 장이 내려옵니다. 그 밖에는 아무것도 움직이지 않으며 반복이 매끄럽습니다.`;
+        const stillBlock = `이것은 걷는 영상이 아니라 머무는 인물화입니다. 카메라는 고정되고 지면은 흐르지 않습니다. 8초 동안 인물은 비스듬한 각도로 서서 숨을 한 번 쉬고(어깨가 1~2px 올라갔다 내려옴) 눈을 한 번 깜빡이며 무게 중심을 아주 조금 옮깁니다. ${companionKo ? `${companionKo}는 귀를 한 번 씻고 꼬리를 한 번 젓습니다.` : "소매가 아주 조금 움직입니다."} ${hasCanopyKo ? "커튼이 천천히 흔들리고" : "위쪽은 순백으로 멈춰 있고"}${hasAirKo ? ` ${curData.petalKo} 한두 장이 내려옵니다.` : " 떨어지는 것은 없습니다."} 그 밖에는 아무것도 움직이지 않으며 반복이 매끄럽습니다.`;
 
         if (ctx.brief) {
           return [
-            `${ratio.ko}, 15초, 30fps, 2D 애니메이션: 위는 순백 위 수채 커튼, 아래는 흑백 잉크 ${castData.ko}.`,
+            `${ratio.ko}, 15초, 30fps, 2D 애니메이션: ${hasCanopyKo ? "위는 순백 위 수채 커튼" : "위는 순백 여백"}, 아래는 흑백 잉크 ${castData.ko}.`,
             isWalk ? `지면이 프레임당 8~10px로 오른쪽→왼쪽 흐름(3중 시차), 인물은 화면 고정, 진짜 8동작 보행, 팔 반대 흔들림, 머리 흔들림 2px 이내.` : `카메라 고정, 지면 이동 없음, 숨과 깜빡임만.`,
             motion.id === "turn"
-              ? `0~6초 걷기, 6~8초 감속 정지, 8~9.5초 몸통 60~70도 회전(고개 2프레임 지연), 9.5~11.5초 눈 맞춤과 작은 미소, 11.5~15초 숨쉬기·꽃잎 하나·꼬리 두 번.`
+              ? `0~6초 걷기, 6~8초 감속 정지, 8~9.5초 몸통 60~70도 회전(고개 2프레임 지연), 9.5~11.5초 눈 맞춤과 작은 미소, 11.5~15초 숨쉬기${hasAirKo ? "·꽃잎 하나" : ""}${companionKo ? "·꼬리 두 번" : ""}.`
               : motion.id === "lookup"
-              ? `0~6초 걷기, 6~8초 정지, 8~10초 커튼 올려다보며 ${curData.petalKo} 하나 추적, 15초까지 유지.`
+              ? `0~6초 걷기, 6~8초 정지, 8~10초 ${hasCanopyKo ? "커튼" : "열린 흰 여백"} 올려다보며 ${hasAirKo ? `${curData.petalKo} 하나` : "느린 빛의 이동"} 추적, 15초까지 유지.`
               : motion.id === "walk"
-              ? `15초 내내 멈추지 않고 걷기, ${partData.ko}.`
+              ? `15초 내내 멈추지 않고 걷기, ${hasAirKo ? `${curData.petalKo}이 조금씩 내려옴` : "공기는 완전히 정지"}.`
               : `정지 인물화, 미세한 숨쉬기만, 8초 매끄러운 루프.`
             ,
-            `커튼은 시차를 위해 2~3px 흔들리고 ${partData.ko}가 내려옴. 줌·흔들림·모핑·글자·3D·인물 채색 금지.`
+            `${hasCanopyKo ? "커튼은 시차를 위해 2~3px 흔들리고" : "위쪽은 순백으로 고정되고"}${hasAirKo ? ` ${partData.ko}가 내려옴` : " 떨어지는 것은 없음"}. 줌·흔들림·모핑·글자·3D·인물 채색 금지.`
           ].join(" ");
         }
 
         return [
-          `정지 이미지와 똑같은 두 겹 스타일로 만든 15초 세로 ${ratio.ko} 애니메이션, 30fps. 위에는 순백 위에 번지는 수채 커튼, 아래에는 검은 잉크 선화의 ${castData.ko}, 그 사이는 아무것도 그리지 않은 흰 공간입니다. 배경 풍경·글자·로고는 없습니다.`,
+          `정지 이미지와 똑같은 두 겹 스타일로 만든 15초 세로 ${ratio.ko} 애니메이션, 30fps. ${cur.id === "none" ? "위는 순백 여백" : "위에는 순백 위에 번지는 수채 커튼"}, 아래에는 검은 잉크 선화의 ${castData.ko}, 그 사이는 아무것도 그리지 않은 흰 공간입니다. 배경 풍경·글자·로고는 없습니다.`,
           `카메라: 아이 눈높이에 고정. 줌·롤·핸드헬드 흔들림·포커스 이동 없음. 인물이 멈추는 순간 1~2px 가라앉는 것만 허용합니다.`,
-          `커튼: ${curData.ko}. 몇 초에 걸쳐 좌우로 2~3px만 흔들리고, 송이 몇 개가 바람에 살짝 들렸다 내려오며, 아래 가장자리는 계속 흰 종이로 사라집니다. ${partData.ko} — ${curData.petalKo}은 각자 프레임당 1~3px로, 제각기 옆으로 흔들리며 천천히 회전하다 화면 위에서 다시 나타나 공기가 비지 않게 합니다.`,
+          hasCanopyKo
+            ? `커튼: ${curData.ko}. 몇 초에 걸쳐 좌우로 2~3px만 흔들리고, 송이 몇 개가 바람에 살짝 들렸다 내려오며, 아래 가장자리는 계속 흰 종이로 사라집니다. ${hasAirKo ? `${partData.ko} — ${curData.petalKo}은 각자 프레임당 1~3px로, 제각기 옆으로 흔들리며 천천히 회전하다 화면 위에서 다시 나타나 공기가 비지 않게 합니다.` : "떨어지는 것은 없고 공기는 완전히 정지해 있습니다."}`
+            : `커튼: 없음 — 위쪽은 가장자리까지 순백 종이로 남습니다. ${hasAirKo ? `화면 밖에서 들어온 ${curData.petalKo} ${part.id === "many" ? "여러 장" : "몇 장"}이 흰 여백을 가로질러 프레임당 1~3px로 천천히 회전하며 내려옵니다.` : "떨어지는 것도 흔들리는 것도 없이 흰 여백이 완전히 정지해 있습니다."}`,
           isWalk ? walkBlock : "",
           motion.id === "turn" ? turnBlock : motion.id === "lookup" ? lookupBlock : motion.id === "still" ? stillBlock : `끊김 없는 걷기: 15초 내내 멈추지 않고, 지면은 일정한 속도로 계속 흐르며, 보폭도 일정합니다. 자세가 한 주기마다 반복되므로 어디서 잘라도 이어집니다.`,
           `인물의 미세 동작: 걷는 동안에도 숨이 이어지고(가슴이 1px 올라감), 3~4초마다 눈을 깜빡이며, 입은 부드럽게 유지됩니다. 잉크선은 1px 이내로만 떨려 손으로 그린 느낌을 남깁니다.`,

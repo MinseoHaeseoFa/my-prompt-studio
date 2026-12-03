@@ -43,44 +43,56 @@
     pomHat: {
       label: "방울모자",
       hex: "#F3B7C4",
-      en: "a real hand-knitted bobble hat with a thick ribbed brim and a soft pom-pom, its wool fuzzy and slightly uneven, sitting exactly over the drawn head so it becomes the character's hat",
-      ko: "두툼한 고무단과 부드러운 방울이 달린 진짜 손뜨개 모자. 보풀이 살아 있고 조금 울퉁불퉁한 털실이 그려진 머리 위에 정확히 얹혀 아이의 모자가 됩니다",
-      short: "a real knitted bobble hat"
+      en: "a real hand-knitted bobble hat with a thick ribbed brim and a soft pom-pom, its wool fuzzy and slightly uneven, sitting exactly over the drawn head when a figure is present, becoming the character's hat",
+      ko: "두툼한 고무단과 부드러운 방울이 달린 진짜 손뜨개 모자. 보풀이 살아 있고 조금 울퉁불퉁한 털실이 그려진 머리가 있으면 그 위에 정확히 얹혀 아이의 모자가 됩니다",
+      short: "a real knitted bobble hat",
+      soloEn: "a real hand-knitted bobble hat with a thick ribbed brim and a soft pom-pom, set down alone on the paper, its wool fuzzy and slightly uneven",
+      soloKo: "두툼한 고무단과 부드러운 방울이 달린 진짜 손뜨개 모자. 종이 위에 홀로 놓여 있고, 보풀이 살아 있으며 털실이 조금 울퉁불퉁합니다"
     },
     mittens: {
       label: "벙어리장갑",
       hex: "#F2E6CF",
-      en: "a pair of real knitted mittens, chunky and soft, worn over the drawn hands so the hands read as little paws",
-      ko: "도톰하고 부드러운 진짜 손뜨개 벙어리장갑 한 켤레. 그려진 두 손에 씌워 손이 작은 발바닥처럼 보이게",
-      short: "a pair of real knitted mittens"
+      en: "a pair of real knitted mittens, chunky and soft, worn over the drawn hands, when present, so they read as little paws",
+      ko: "도톰하고 부드러운 진짜 손뜨개 벙어리장갑 한 켤레. 그려진 두 손이 있으면 그 손에 씌워 작은 발바닥처럼 보이게",
+      short: "a pair of real knitted mittens",
+      soloEn: "a pair of real knitted mittens, chunky and soft, laid side by side on the paper",
+      soloKo: "도톰하고 부드러운 진짜 손뜨개 벙어리장갑 한 켤레가 종이 위에 나란히 놓여 있습니다"
     },
     scarf: {
       label: "목도리",
       hex: "#D9A63F",
-      en: "one real long knitted scarf in a chunky rib, wrapped around both drawn necks with the fringed ends hanging down past the hem",
-      ko: "굵은 골지로 짠 진짜 긴 목도리 하나. 그려진 두 아이의 목에 함께 둘러지고 술 달린 끝이 옷자락 아래로 늘어집니다",
-      short: "a real knitted scarf"
+      en: "one real long knitted scarf in a chunky rib, wrapped around the drawn neck, or shared across two when two are drawn, with the fringed ends hanging down past the hem",
+      ko: "굵은 골지로 짠 진짜 긴 목도리 하나. 그려진 목에 둘러지고, 아이가 둘이면 둘의 목에 함께 걸쳐지며 술 달린 끝이 옷자락 아래로 늘어집니다",
+      short: "a real knitted scarf",
+      soloEn: "one real long knitted scarf in a chunky rib, coiled once on the paper with its fringed ends spread out",
+      soloKo: "굵은 골지로 짠 진짜 긴 목도리 하나가 종이 위에 한 번 둥글게 말려 있고, 술 달린 끝이 펼쳐져 있습니다"
     },
     feltCat: {
       label: "펠트 고양이",
       hex: "#9A938C",
-      en: "a real needle-felted wool cat curled asleep, its surface all soft fibre, a tiny stitched nose and closed eyes, resting against the drawn knee",
-      ko: "바늘 펠트로 만든 진짜 양모 고양이. 온몸이 부드러운 섬유이고 코와 감은 눈만 작게 수놓았으며, 그려진 무릎에 붙어 잠들어 있습니다",
-      short: "a real felted wool cat"
+      en: "a real needle-felted wool cat curled asleep, its surface all soft fibre, a tiny stitched nose and closed eyes, resting against the drawn knee when there is one",
+      ko: "바늘 펠트로 만든 진짜 양모 고양이. 온몸이 부드러운 섬유이고 코와 감은 눈만 작게 수놓았으며, 그려진 무릎이 있으면 그 무릎에 붙어 잠들어 있습니다",
+      short: "a real felted wool cat",
+      soloEn: "a real needle-felted wool cat curled asleep on the paper, its surface all soft fibre, a tiny stitched nose and closed eyes",
+      soloKo: "바늘 펠트로 만든 진짜 양모 고양이가 종이 위에 몸을 말고 잠들어 있습니다. 온몸이 부드러운 섬유이고 코와 감은 눈만 작게 수놓았습니다"
     },
     blanket: {
       label: "담요",
       hex: "#F1EAD9",
-      en: "a real fuzzy wool blanket bunched and folded over the drawn lap and legs, its pile thick enough to hide the knees",
-      ko: "그려진 무릎과 다리 위에 뭉쳐 접힌 진짜 보송보송한 울 담요. 파일이 도톰해 무릎이 가려질 만큼",
-      short: "a real wool blanket"
+      en: "a real fuzzy wool blanket bunched and folded over the drawn lap and legs when a figure is present, its pile thick enough to hide the knees",
+      ko: "그려진 무릎과 다리가 있으면 그 위에 뭉쳐 접힌 진짜 보송보송한 울 담요. 파일이 도톰해 무릎이 가려질 만큼",
+      short: "a real wool blanket",
+      soloEn: "a real fuzzy wool blanket bunched and folded on the paper, its pile thick and soft",
+      soloKo: "진짜 보송보송한 울 담요가 종이 위에 뭉쳐 접혀 있습니다. 파일이 도톰하고 부드럽습니다"
     },
     feltFlowers: {
       label: "펠트 꽃송이",
       hex: "#E7A9B0",
       en: "a little garden of real felt balls and wool pom-poms in dusty pink, sage and cream, gathered at the drawn feet like flowers on stems",
       ko: "더스티 핑크와 세이지, 크림색의 진짜 펠트 공과 울 방울로 만든 작은 꽃밭. 그려진 발치에 줄기 위 꽃처럼 모여 있습니다",
-      short: "real felt-ball flowers"
+      short: "real felt-ball flowers",
+      soloEn: "a little garden of real felt balls and wool pom-poms in dusty pink, sage and cream, gathered on the paper like flowers on stems",
+      soloKo: "더스티 핑크와 세이지, 크림색의 진짜 펠트 공과 울 방울로 만든 작은 꽃밭이 종이 위에 줄기 위 꽃처럼 모여 있습니다"
     }
   };
 
@@ -90,35 +102,35 @@
       label: "더스티 로즈",
       hex: "#F3B7C4",
       en: "dusty rose wool (#F3B7C4) with paler blush fibre and warm white in the fluff",
-      ko: "더스티 로즈 울(#F3B7C4), 보풀 끝에 옅은 분홍과 따뜻한 흰색 섬유가 섞인",
+      ko: "더스티 로즈 울(#F3B7C4)입니다. 보풀 끝에 옅은 분홍과 따뜻한 흰색 섬유가 섞여 있습니다",
       short: "dusty rose wool"
     },
     cream: {
       label: "크림",
       hex: "#F2E6CF",
       en: "warm cream wool (#F2E6CF) with oat and soft ivory fibre in the fluff",
-      ko: "따뜻한 크림 울(#F2E6CF), 보풀에 오트밀빛과 부드러운 아이보리 섬유가 섞인",
+      ko: "따뜻한 크림 울(#F2E6CF)입니다. 보풀에 오트밀빛과 부드러운 아이보리 섬유가 섞여 있습니다",
       short: "cream wool"
     },
     sage: {
       label: "세이지",
       hex: "#B9C6A8",
       en: "soft sage wool (#B9C6A8) with pale moss and grey-green fibre in the fluff",
-      ko: "부드러운 세이지 울(#B9C6A8), 보풀에 옅은 이끼색과 회녹색 섬유가 섞인",
+      ko: "부드러운 세이지 울(#B9C6A8)입니다. 보풀에 옅은 이끼색과 회녹색 섬유가 섞여 있습니다",
       short: "sage wool"
     },
     butter: {
       label: "버터 옐로",
       hex: "#D9A63F",
       en: "muted butter-yellow wool (#D9A63F) with honey and pale straw fibre in the fluff",
-      ko: "차분한 버터 옐로 울(#D9A63F), 보풀에 꿀빛과 옅은 밀짚색 섬유가 섞인",
+      ko: "차분한 버터 옐로 울(#D9A63F)입니다. 보풀에 꿀빛과 옅은 밀짚색 섬유가 섞여 있습니다",
       short: "butter-yellow wool"
     },
     grey: {
       label: "그레이",
       hex: "#9A938C",
       en: "soft grey wool (#9A938C) with ash and pale silver fibre in the fluff",
-      ko: "부드러운 그레이 울(#9A938C), 보풀에 잿빛과 옅은 은색 섬유가 섞인",
+      ko: "부드러운 그레이 울(#9A938C)입니다. 보풀에 잿빛과 옅은 은색 섬유가 섞여 있습니다",
       short: "grey wool"
     }
   };
@@ -175,8 +187,8 @@
       caption: "겨울은 머리끝부터 따뜻해진다.",
       captions: ["겨울은 머리끝부터 따뜻해진다.", "종이 위의 겨울은 이렇게 포근하다.", "모자 하나로 계절이 완성된다."],
       scene: {
-        en: "a small girl sits on one pencil-drawn horizontal line, a real pink knitted bobble hat on her drawn head, real pink wool gomphrena flowers held in her drawn arms and real pink wool socks on her drawn feet; she faces the viewer with a tiny smile",
-        ko: "연필로 그은 가로선 하나 위에 앉은 작은 여자아이. 그려진 머리 위에 진짜 분홍 니트 방울모자, 그려진 두 팔에 안긴 진짜 분홍 털 꽃송이, 그려진 두 발에 진짜 분홍 울 양말. 정면을 바라보며 아주 작게 웃습니다"
+        en: "they sit on one pencil-drawn horizontal line, facing the viewer with a tiny smile",
+        ko: "인물이 연필로 그은 가로선 하나 위에 앉아 정면을 바라보며 아주 작게 웃습니다"
       },
       seed: { figure: "girl", wool: "pomHat", tone: "rose", light: "day", motion: "breathe", ratio: "4:5" }
     },
@@ -189,8 +201,8 @@
       caption: "장갑을 끼면 손이 곰 발바닥이 된다.",
       captions: ["장갑을 끼면 손이 곰 발바닥이 된다.", "겨울 손은 조금 커도 좋다.", "볼에 대고 있으면 마음까지 따뜻하다."],
       scene: {
-        en: "a small girl drawn to her waist raises both drawn hands to her cheeks, real cream knitted mittens worn over them so they read as little paws, one real knitted bobble hat on her drawn head; she peeks over the mittens",
-        ko: "허리까지 그려진 작은 여자아이가 그려진 두 손을 볼에 대고 있습니다. 그 손에 진짜 크림색 손뜨개 벙어리장갑을 씌워 작은 발바닥처럼 보이고, 그려진 머리에는 진짜 방울모자. 장갑 너머로 아이가 빼꼼히 웃습니다"
+        en: "they are drawn to the waist and raise both hands to their cheeks, peeking over them with a small smile",
+        ko: "인물이 허리까지 그려진 채 두 손을 볼에 대고, 그 너머로 작게 웃으며 빼꼼히 바라봅니다"
       },
       seed: { figure: "girl", wool: "mittens", tone: "cream", light: "day", motion: "breathe", ratio: "4:5" }
     },
@@ -203,8 +215,8 @@
       caption: "오늘의 온기는 고양이 몫.",
       captions: ["오늘의 온기는 고양이 몫.", "털실로 만든 것도 잠은 진짜다.", "옆에 있으면 겨울이 반쯤 지나간다."],
       scene: {
-        en: "a small girl sits cross-legged on one drawn line with her drawn hands folded in her lap, a real felted grey wool cat asleep against her drawn knee, real cream wool socks on her drawn feet; the paper stays empty around them",
-        ko: "그은 선 하나 위에 책상다리로 앉은 작은 여자아이, 그려진 두 손은 무릎 위에 모았습니다. 그려진 무릎에 붙어 진짜 펠트 양모 고양이가 잠들어 있고, 그려진 두 발에는 진짜 크림 울 양말. 주변 종이는 비어 있습니다"
+        en: "they sit cross-legged on one drawn line with both hands folded in the lap, calm and settled",
+        ko: "인물이 그은 선 하나 위에 책상다리로 앉아 두 손을 무릎 위에 모은 채 조용히 가라앉아 있습니다"
       },
       seed: { figure: "girl", wool: "feltCat", tone: "grey", light: "overcast", motion: "breathe", ratio: "4:5" }
     },
@@ -217,8 +229,8 @@
       caption: "목도리 하나로 겨울을 나눠 쓴다.",
       captions: ["목도리 하나로 겨울을 나눠 쓴다.", "한 장 안에 두 사람이 들어간다.", "손을 잡으면 목도리는 반쯤 접힌다."],
       scene: {
-        en: "two small children stand side by side holding hands on one drawn line, one real long mustard knitted scarf wrapped around both drawn necks with the fringed ends hanging past their hems; they look at each other",
-        ko: "그은 선 하나 위에 나란히 서서 손을 잡은 작은 아이 둘. 진짜 긴 버터색 목도리가 두 아이의 그려진 목에 함께 둘러지고 술 달린 끝이 옷자락 아래로 늘어집니다. 둘이 서로를 봅니다"
+        en: "they stand together on one drawn line with hands linked, looking at one another",
+        ko: "인물이 그은 선 하나 위에 손을 잡고 함께 서서 서로를 바라봅니다"
       },
       seed: { figure: "two", wool: "scarf", tone: "butter", light: "day", motion: "breathe", ratio: "4:5" }
     },
@@ -231,8 +243,8 @@
       caption: "창밖은 겨울, 무릎 위는 봄.",
       captions: ["창밖은 겨울, 무릎 위는 봄.", "담요 아래는 아직 따뜻한 방.", "겨울 창은 앉아서 보는 그림이다."],
       scene: {
-        en: "a small girl sits on the sill of a pencil-drawn window with two panes and a thin curtain line, a real cream wool blanket bunched over her drawn lap and legs with only her drawn toes showing below, her drawn hand on the sill; she looks out",
-        ko: "연필로 그린 두 칸 창의 창턱에 앉은 작은 여자아이. 그려진 무릎과 다리 위에 진짜 크림 울 담요가 뭉쳐 덮여 발끝만 아래로 보이고, 그려진 한 손은 창턱에 얹혀 있습니다. 아이는 바깥을 봅니다"
+        en: "they sit on the sill of a pencil-drawn window with two panes and a thin curtain line, one hand resting on the sill, looking out",
+        ko: "인물이 연필로 그린 두 칸 창의 창턱에 앉아 한 손을 창턱에 얹고 바깥을 바라봅니다"
       },
       seed: { figure: "girl", wool: "blanket", tone: "cream", light: "overcast", motion: "still", ratio: "4:5" }
     },
@@ -245,8 +257,8 @@
       caption: "종이 위에도 꽃은 핀다.",
       captions: ["종이 위에도 꽃은 핀다.", "겨울 정원은 손끝에서 자란다.", "작은 발밑에 계절을 심었다."],
       scene: {
-        en: "a tiny girl stands on one drawn line inside a little garden of real felt-ball flowers in dusty pink, sage and cream gathered at her drawn feet, her drawn hands folded behind her back; a few drawn stems and leaves rise between the wool balls",
-        ko: "그은 선 하나 위에 선 작은 여자아이. 그려진 발치에 더스티 핑크와 세이지, 크림색의 진짜 펠트 꽃송이들이 작은 꽃밭처럼 모여 있고, 그려진 두 손은 등 뒤로 모았습니다. 울 꽃 사이로 연필 줄기와 잎 몇 장이 올라옵니다"
+        en: "they stand on one drawn line with both hands folded behind the back, quiet and small in the middle of the paper",
+        ko: "인물이 그은 선 하나 위에 두 손을 등 뒤로 모은 채, 종이 한가운데에 작게 서 있습니다"
       },
       seed: { figure: "girl", wool: "feltFlowers", tone: "rose", light: "day", motion: "breeze", ratio: "4:5" }
     }
@@ -340,14 +352,16 @@
         const ratio = ctx.get("ratio");
         const sceneEn = ctx.scene("en");
         const hasFigure = ctx.get("figure").id !== "none";
+        const woolLine = hasFigure ? wool.en : wool.soloEn;
+        const sceneLine = hasFigure ? sceneEn : "the wool objects sit quietly on the paper with a few faint pencil guide lines";
 
         if (ctx.brief) {
           return [
             `A photograph of a real mixed-media collage on white cold-press watercolour paper, ${ratio.en}.`,
             hasFigure ? `Pencil figure: ${fig.en}, thin 0.3–0.5 mm graphite line in soft grey #8A8A86, no colour.` : `No drawn figure at all.`,
-            `Real wool: ${wool.en}; real fibre with fluff, soft halo and a 2–4 mm shadow on the paper; ${tone.en}.`,
+            `Real wool: ${woolLine}; real fibre with fluff, soft halo and a 2–4 mm shadow on the paper; ${tone.en}.`,
             `${H.cap(light.en)}.`,
-            `${H.cap(sceneEn)}.`,
+            `${H.cap(sceneLine)}.`,
             `60–70% of the paper stays empty, the scene sits slightly below centre. Flat top-down photo, soft daylight, no text, no handwriting, no watermark.`
           ].join(" ");
         }
@@ -359,14 +373,14 @@
           hasFigure
             ? `Drawing: ${fig.en}. The figure is graphite pencil only — 0.3 to 0.5 mm, a soft grey (#8A8A86) that never turns black, with single confident strands for the hair, a dot for each eye, a tiny curved smile and the faintest blush. No cross-hatching, no filled shadows, no colouring book fills, no outline thicker than the pencil line itself.`
             : `Drawing: no figure at all. Only a few pale pencil guide lines on the paper, drawn by hand and left visible.`,
-          `Real wool: ${wool.en}. It is a physical object photographed on the paper, so it keeps what fibre keeps — knitted loops, individual hairs catching the light, a soft halo of loose fluff, slightly uneven thickness, and a shallow soft shadow of 2 to 4 mm falling on the paper just beneath it.`,
+          `Real wool: ${woolLine}. It is a physical object photographed on the paper, so it keeps what fibre keeps — knitted loops, individual hairs catching the light, a soft halo of loose fluff, slightly uneven thickness, and a shallow soft shadow of 2 to 4 mm falling on the paper just beneath it.`,
           `Colour of the wool: ${tone.en}. It is the only colour in the picture; the paper stays white and the pencil stays grey.`,
           hasFigure
             ? `Register: the wool sits exactly where the drawing needs it — over the drawn head, hands, feet or lap — so that the physical object becomes the character's garment or companion. The pencil line never runs across the front of the wool; where the two meet, the wool simply covers the drawing. The child's face and silhouette stay readable around and above the fibre.`
-            : `Register: the wool objects are arranged with the pencil guide lines so the drawing seems to hold or define them, and the pencil never runs across their front.`,
+            : `Register: the wool objects are arranged with the pencil guide lines so the lines seem to hold or define them, and the pencil never runs across their front.`,
           `Light: ${light.en}.`,
           `Camera: straight down and parallel to the paper, a 50 mm equivalent, everything from the pencil line to the top of the wool in focus, a very slight natural softness only at the far corners. No shallow bokeh, no tilt-shift, no zoom blur.`,
-          `Scene direction: ${H.cap(H.stripDot(sceneEn))}.`,
+          `Scene direction: ${H.cap(H.stripDot(sceneLine))}.`,
           `Mood: quiet, tender and a little handmade — the feeling of a small artwork someone made on a winter afternoon and photographed before putting it away.`,
           `Output: one still photograph, ${ratio.en}, high resolution, natural colour, no added grain.`,
           `Avoid: any lettering, handwriting, numbers, dates, captions, signatures, watermarks or logos; marker, ink, watercolour or digital brush marks on the figure; colour-filled drawing; 3D rendering, plastic or clay look; pasted paper cut-outs with hard white edges; extra props such as cups, books or plants; patterned or coloured background; harsh flash, HDR, oversaturation, vignette, frame or border.`
@@ -381,14 +395,16 @@
         const ratio = ctx.get("ratio");
         const sceneKo = ctx.scene("ko");
         const hasFigure = ctx.get("figure").id !== "none";
+        const woolLineKo = hasFigure ? wool.ko : wool.soloKo;
+        const sceneLineKo = hasFigure ? sceneKo : "울 소품이 옅은 연필 안내선과 함께 종이 위에 조용히 놓여 있습니다";
 
         if (ctx.brief) {
           return [
             `흰 수채 종이 위에 만든 실제 혼합 매체 콜라주를 찍은 사진, ${ratio.ko}.`,
             hasFigure ? `연필 그림: ${fig.ko}. 0.3~0.5mm 가는 연필선, 부드러운 회색 #8A8A86, 채색 없음.` : `그려진 인물 없음.`,
-            `진짜 울 소품: ${wool.ko}. 실제 섬유의 보풀과 종이 위 2~4mm 그림자, ${tone.ko}.`,
+            `진짜 울 소품: ${woolLineKo}. 실제 섬유의 보풀과 종이 위 2~4mm 그림자, ${tone.ko}.`,
             `${light.ko}.`,
-            `${sceneKo}.`,
+            `${sceneLineKo}.`,
             `종이의 60~70%는 비어 있고 장면은 화면 가운데보다 조금 아래. 정면 톱다운 사진, 부드러운 낮빛, 글자·손글씨·워터마크 없음.`
           ].join(" ");
         }
@@ -400,14 +416,14 @@
           hasFigure
             ? `그림: ${fig.ko}. 인물은 연필만으로 그립니다 — 0.3~0.5mm, 검정으로 넘어가지 않는 부드러운 회색(#8A8A86). 머리카락은 한 올씩 자신 있게, 눈은 점 하나씩, 입은 아주 작은 곡선, 볼은 아주 옅은 터치. 해칭도, 면 채우기도, 채색도 없고, 연필선보다 굵은 외곽선도 없습니다.`
             : `그림: 인물은 없습니다. 종이 위에 손으로 그은 옅은 연필 안내선 몇 개만 남습니다.`,
-          `진짜 울 소품: ${wool.ko}. 그림이 아니라 종이 위에 놓인 실제 물건이므로 섬유의 성질이 그대로 남아야 합니다 — 니트 코, 빛을 받는 잔털, 풀린 보풀의 부드러운 halo, 조금 불규칙한 두께, 그리고 바로 아래 종이에 지는 2~4mm의 얕고 부드러운 그림자.`,
+          `진짜 울 소품: ${woolLineKo}. 그림이 아니라 종이 위에 놓인 실제 물건이므로 섬유의 성질이 그대로 남아야 합니다 — 니트 코, 빛을 받는 잔털, 풀린 보풀의 부드러운 halo, 조금 불규칙한 두께, 그리고 바로 아래 종이에 지는 2~4mm의 얕고 부드러운 그림자.`,
           `울 색: ${tone.ko}. 그림에서 색이 있는 것은 이것뿐이고, 종이는 흰색, 연필은 회색으로 남습니다.`,
           hasFigure
             ? `맞물림: 울 소품은 그림이 필요한 자리에 정확히 얹힙니다 — 그려진 머리, 손, 발, 무릎 위에. 그래서 실제 물건이 아이의 옷이나 친구가 됩니다. 연필선이 울 앞면을 가로질러 그려지지 않고, 만나는 곳에서는 울이 그림을 덮습니다. 아이의 얼굴과 실루엣은 섬유 둘레와 위에서 또렷하게 읽힙니다.`
-            : `맞물림: 울 소품은 연필 안내선과 함께 배치되어 그림이 소품을 잡아 주는 것처럼 보이고, 연필선은 소품 앞면을 가로지르지 않습니다.`,
+            : `맞물림: 울 소품은 연필 안내선과 함께 배치되어 안내선이 소품을 잡아 주는 것처럼 보이고, 연필선은 소품 앞면을 가로지르지 않습니다.`,
           `빛: ${light.ko}.`,
           `카메라: 종이와 평행한 정면 톱다운, 50mm 상당, 연필선부터 울 꼭대기까지 모두 초점, 아주 먼 모서리에만 자연스러운 미세한 부드러움이 있습니다. 얕은 아웃포커스, 틸트시프트, 줌 블러는 없습니다.`,
-          `장면 지시: ${H.stripDot(sceneKo)}.`,
+          `장면 지시: ${H.stripDot(sceneLineKo)}.`,
           `분위기: 조용하고 다정하며 손맛이 느껴지는 — 겨울 오후에 만든 작은 작품을, 정리하기 전에 살짝 찍어 둔 듯한 사진.`,
           `출력: 정지 사진 한 장, ${ratio.ko}, 고해상도, 자연스러운 색, 인위적 그레인 없음.`,
           `금지: 글자·손글씨·숫자·날짜·캡션·서명·워터마크·로고, 인물에 마커·잉크·수채·디지털 붓 자국, 채색된 그림, 3D 렌더·플라스틱·점토 질감, 흰 테두리가 남은 오려 붙이기, 컵·책·화분 같은 여분 소품, 패턴·색 배경, 강한 플래시, HDR, 과채도, 비네팅, 액자·테두리.`
@@ -421,6 +437,7 @@
         const motion = ctx.get("motion");
         const ratio = ctx.get("ratio");
         const hasFigure = ctx.get("figure").id !== "none";
+        const woolLineMotion = hasFigure ? wool.en : wool.soloEn;
 
         if (ctx.brief) {
           return [
@@ -435,8 +452,8 @@
         }
 
         return [
-          `Animate the still collage into a 6-second seamless loop at 24 fps — a photograph of a real paper artwork, moving only as much as a living child in a drawing could.`,
-          `What stays physical: the sheet of paper and the real wool stay completely still. ${H.cap(wool.en)}. ${H.cap(tone.en)}. Its fibres do not rustle, its shape does not change, and its shadow stays locked on the paper. No stop-motion, no rearranging, no hand entering the frame, no paper sliding.`,
+          `Animate the still collage into a 6-second seamless loop at 24 fps — a photograph of a real paper artwork, ${hasFigure ? "moving only as much as a living child in a drawing could" : "held completely still, as a photograph of an object would be"}.`,
+          `What stays physical: the sheet of paper and the real wool stay completely still. ${H.cap(woolLineMotion)}. ${H.cap(tone.en)}. Its fibres do not rustle, its shape does not change, and its shadow stays locked on the paper. No stop-motion, no rearranging, no hand entering the frame, no paper sliding.`,
           hasFigure
             ? `What comes alive: only the pencil figure. Two slow blinks, about half a second each, with the eyes closing fully and opening softly; one breath that lifts the drawn shoulders and the hem of the sleeve by one or two pixels; the mouth stays in its tiny smile. Nothing is redrawn, no line thickens, no new line appears.`
             : `What comes alive: almost nothing — the pencil guide lines stay exactly as drawn, and there is no figure to breathe.`,
@@ -447,7 +464,7 @@
             ? `Camera: a single, perfectly even push-in of two percent over the six seconds, no drift off centre, no focus change.`
             : `Camera: completely locked, straight down and parallel to the paper, 50 mm equivalent, no pan, no zoom, no parallax, no handheld shake, no rack focus.`,
           `Light and colour: the daylight never changes; the paper stays white, the pencil grey, the wool its one colour. No flicker, no exposure breathing, no colour shift, no shadow creeping.`,
-          `Loop: the blinks and the breath are timed to whole numbers inside six seconds; the last frame is identical to the first and the loop restarts invisibly. No fade, no title card, no sound.`,
+          `Loop: ${hasFigure ? "the blinks and the breath are" : "the still hold is"} timed inside six seconds; the last frame is identical to the first and the loop restarts invisibly. No fade, no title card, no sound.`,
           `Guardrails: no morphing the drawing into a photograph or the wool into an illustration, no adding characters or props, no camera flash, no text.`
         ].filter(Boolean).join("\n\n");
       },
@@ -459,6 +476,7 @@
         const motion = ctx.get("motion");
         const ratio = ctx.get("ratio");
         const hasFigure = ctx.get("figure").id !== "none";
+        const woolLineMotionKo = hasFigure ? wool.ko : wool.soloKo;
 
         if (ctx.brief) {
           return [
@@ -473,8 +491,8 @@
         }
 
         return [
-          `정지 콜라주를 6초 무한 반복 영상으로 만듭니다. 24fps, 실제 종이 작품을 찍은 사진이며, 그림 속 아이가 살아 있는 만큼만 움직입니다.`,
-          `물리적으로 고정되는 것: 종이와 진짜 울 소품은 완전히 멈춰 있습니다. ${wool.ko}. ${tone.ko}. 섬유가 바스락거리지 않고, 형태가 변하지 않으며, 종이 위 그림자도 고정입니다. 스톱모션도, 소품을 옮기는 손도, 종이가 미끄러지는 것도 없습니다.`,
+          `정지 콜라주를 6초 무한 반복 영상으로 만듭니다. 24fps, 실제 종이 작품을 찍은 사진이며, ${hasFigure ? "그림 속 아이가 살아 있는 만큼만 움직입니다." : "사물을 찍은 사진처럼 완전히 멈춰 있습니다."}`,
+          `물리적으로 고정되는 것: 종이와 진짜 울 소품은 완전히 멈춰 있습니다. ${woolLineMotionKo}. ${tone.ko}. 섬유가 바스락거리지 않고, 형태가 변하지 않으며, 종이 위 그림자도 고정입니다. 스톱모션도, 소품을 옮기는 손도, 종이가 미끄러지는 것도 없습니다.`,
           hasFigure
             ? `살아 움직이는 것: 연필로 그린 인물 하나뿐입니다. 각각 0.5초 정도의 느린 눈 깜빡임 두 번 — 눈이 완전히 감겼다가 부드럽게 떠집니다. 한 번의 숨에 그려진 어깨와 소매 자락이 1~2px 올라갑니다. 입은 그 작은 미소 그대로입니다. 다시 그려지지 않고, 선이 굵어지지도, 새 선이 생기지도 않습니다.`
             : `살아 움직이는 것: 거의 없습니다 — 연필 안내선은 그린 그대로이고, 숨 쉴 인물도 없습니다.`,
@@ -485,7 +503,7 @@
             ? `카메라: 6초 동안 정확히 2퍼센트의 고른 푸시인 하나. 중심에서 벗어나지 않고 초점도 바뀌지 않습니다.`
             : `카메라: 완전 고정. 종이와 평행한 정면 톱다운, 50mm 상당, 팬·줌·시차·핸드헬드 흔들림·포커스 이동 없음.`,
           `빛과 색: 낮빛은 변하지 않습니다. 종이는 흰색, 연필은 회색, 울은 한 가지 색 그대로. 깜빡임도, 노출의 숨쉬기도, 색 변이도, 그림자가 기어오는 것도 없습니다.`,
-          `루프: 깜빡임과 숨이 6초 안에 정수로 들어가 마지막 프레임이 첫 프레임과 같고, 반복이 보이지 않습니다. 페이드·타이틀 카드·소리는 없습니다.`,
+          `루프: ${hasFigure ? "깜빡임과 숨이" : "완전히 멈춘 화면이"} 6초 안에 자리 잡아 마지막 프레임이 첫 프레임과 같고, 반복이 보이지 않습니다. 페이드·타이틀 카드·소리는 없습니다.`,
           `가드레일: 그림이 사진으로, 울이 일러스트로 변하는 모핑 금지, 인물·소품 추가 금지, 플래시 금지, 글자 금지.`
         ].filter(Boolean).join("\n\n");
       }

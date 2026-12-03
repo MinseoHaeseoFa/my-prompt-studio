@@ -51,25 +51,31 @@
       en: "a much smaller baby kitten trotting seriously beside the figure on all fours, its tail up and its glass eyes wide",
       ko: "인형 옆에서 네 발로 진지하게 종종걸음하는 훨씬 작은 새끼 고양이 — 꼬리는 세우고 유리알 눈은 동그랗게",
       short: "a baby kitten trotting alongside",
-      shortKo: "옆에서 종종걸음하는 새끼 고양이"
+      shortKo: "옆에서 종종걸음하는 새끼 고양이",
+      gaitEn: "The kitten keeps a four-beat trot one beat behind the figure's feet, its paws landing cleanly and never sliding.",
+      gaitKo: "새끼 고양이는 사람 발보다 한 박자 뒤에서 네 박자 걸음으로 따라오고, 발바닥이 또렷하게 닿으며 절대 미끄러지지 않습니다."
     },
     puppy: {
       label: "강아지",
       en: "a much smaller puppy keeping pace beside the figure on all fours, ears lifted and tail wagging once per step",
       ko: "인형 옆에서 보폭을 맞춰 걷는 훨씬 작은 강아지 — 귀를 세우고 한 걸음마다 꼬리를 한 번씩",
       short: "a puppy keeping pace",
-      shortKo: "보폭을 맞춰 걷는 강아지"
+      shortKo: "보폭을 맞춰 걷는 강아지",
+      gaitEn: "The puppy keeps a four-beat trot one beat behind the figure's feet, its paws landing cleanly and never sliding.",
+      gaitKo: "강아지는 사람 발보다 한 박자 뒤에서 네 박자 걸음으로 따라오고, 발바닥이 또렷하게 닿으며 절대 미끄러지지 않습니다."
     },
     duckling: {
       label: "새끼 오리",
       en: "a tiny duckling following two steps behind on webbed feet, its little head bobbing with each step",
       ko: "두 걸음 뒤에서 물갈퀴 발로 따라오는 아주 작은 새끼 오리 — 걸음마다 머리를 까딱",
       short: "a duckling following behind",
-      shortKo: "뒤따라오는 새끼 오리"
+      shortKo: "뒤따라오는 새끼 오리",
+      gaitEn: "The duckling waddles two steps behind on webbed feet, its head bobbing once per step, never sliding.",
+      gaitKo: "새끼 오리는 두 걸음 뒤에서 물갈퀴 발로 뒤뚱뒤뚱 걷고, 걸음마다 머리를 한 번씩 까딱이며 절대 미끄러지지 않습니다."
     },
     none: {
       label: "혼자",
-      en: "no animal companion at all — the figure walks alone",
+      en: "no animal companion at all — the figurine is on its own",
       ko: "동물 친구 없이 인형 혼자",
       short: "no companion",
       shortKo: "동물 친구 없이 혼자"
@@ -80,8 +86,8 @@
   const CROWDS = {
     opposite: {
       label: "반대 방향 행인",
-      en: "everyone else in the street moves in the opposite direction as dark, softly blurred silhouettes with no faces and no detail",
-      ko: "거리의 다른 사람들은 모두 반대 방향으로 흐르는, 얼굴도 세부도 없는 어둡게 흐려진 실루엣",
+      en: "everyone else in the background moves in the opposite direction as dark, softly blurred silhouettes with no faces and no detail",
+      ko: "배경의 다른 사람들은 모두 반대 방향으로 흐르는, 얼굴도 세부도 없는 어둡게 흐려진 실루엣",
       short: "a crowd flowing the other way, blurred dark",
       shortKo: "반대 방향으로 흐르는 군중"
     },
@@ -94,17 +100,17 @@
     },
     same: {
       label: "같은 방향 행인",
-      en: "a few blurred pedestrians walk in the same direction, half a step behind, their shapes softened by the shallow focus",
-      ko: "몇몇 흐린 행인이 반 걸음 뒤에서 같은 방향으로 걷습니다. 얕은 심도에 형태가 부드럽게 풀립니다",
+      en: "a few blurred background figures walk in the same direction, half a step behind, their shapes softened by the shallow focus",
+      ko: "몇몇 흐린 배경 인물이 반 걸음 뒤에서 같은 방향으로 걷습니다. 얕은 심도에 형태가 부드럽게 풀립니다",
       short: "a few blurred walkers going the same way",
       shortKo: "같은 방향으로 걷는 흐린 행인"
     },
     empty: {
       label: "아무도 없이",
-      en: "the street is completely empty — no other people at all, only the set and the light",
-      ko: "거리에는 아무도 없습니다. 사람 없이 세트와 빛만 남습니다",
-      short: "an empty street",
-      shortKo: "텅 빈 거리"
+      en: "the set is completely empty — no other people at all, only the backdrop and the light",
+      ko: "세트에는 아무도 없습니다. 사람 없이 배경과 빛만 남습니다",
+      short: "an empty set",
+      shortKo: "텅 빈 세트"
     }
   };
 
@@ -310,8 +316,8 @@
       caption: "오늘만큼은 세상이 반대로 흘러도 좋다.",
       captions: ["오늘만큼은 세상이 반대로 흘러도 좋다.", "연차 낸 사람의 걸음은 가볍다.", "아무도 나를 부르지 않는 아침."],
       scene: {
-        en: "the figure walks calmly through a busy crowd, head slightly raised and eyes closed behind large headphones, a baby kitten trotting beside her, everyone else moving the opposite way",
-        ko: "인형이 붐비는 거리 한가운데를, 큰 헤드폰 뒤로 눈을 감은 채 고개를 살짝 들어 조용히 걷습니다. 새끼 고양이가 옆에서 종종걸음, 다른 사람들은 모두 반대 방향"
+        en: "they walk calmly, head slightly raised and eyes closed, shoulders loose and unhurried",
+        ko: "인형이 눈을 감은 채 고개를 살짝 들고, 어깨에 힘을 뺀 조용하고 느긋한 걸음으로 걷습니다"
       },
       seed: { figure: "child", companion: "kitten", crowd: "opposite", outfit: "hoodie", prop: "headphones", shot: "fullLow", palette: "olive", light: "rim", motion: "walk", ratio: "4:5" }
     },
@@ -324,8 +330,8 @@
       caption: "월요일은 늘 같은 얼굴로 온다.",
       captions: ["월요일은 늘 같은 얼굴로 온다.", "횡단보도 위에서 잠깐, 숨을 고른다.", "다들 바쁜데 나만 천천히."],
       scene: {
-        en: "the figure crosses a wide crosswalk in thin morning light, one hand in a coat pocket, the crowd around him blurred and moving the other way",
-        ko: "인형이 옅은 아침 빛 속에서 넓은 횡단보도를 건넙니다. 한 손은 코트 주머니에, 주변 사람들은 흐려진 채 반대 방향으로"
+        en: "they walk at an even pace, one hand in a coat pocket, shoulders slightly hunched against the morning",
+        ko: "인형이 한 손을 코트 주머니에 넣고 어깨를 조금 웅크린 채 고른 걸음으로 걷습니다"
       },
       seed: { figure: "adult", companion: "none", crowd: "opposite", outfit: "trench", prop: "none", shot: "fullLow", palette: "cream", light: "overcast", motion: "tracking", ratio: "4:5" }
     },
@@ -338,8 +344,8 @@
       caption: "비 오는 날엔 우산이 집이 된다.",
       captions: ["비 오는 날엔 우산이 집이 된다.", "물웅덩이마다 불빛이 하나씩 산다.", "젖어도 괜찮은 날."],
       scene: {
-        en: "the figure stands still under a clear vinyl umbrella on wet asphalt, water beading on the canopy, warm lamp light pooling in the puddles, a kitten sitting dry at her feet",
-        ko: "인형이 젖은 아스팔트 위에서 투명 비닐 우산을 쓰고 멈춰 섭니다. 우산 면에는 물방울, 물웅덩이에는 따뜻한 등불이 고이고, 발치에는 비를 피한 새끼 고양이"
+        en: "they stand still, shoulders drawn in, looking down at the wet ground",
+        ko: "인형이 어깨를 움츠린 채 멈춰 서서 젖은 바닥을 내려다봅니다"
       },
       seed: { figure: "child", companion: "kitten", crowd: "opposite", outfit: "raincoat", prop: "umbrella", shot: "fullLow", palette: "midnight", light: "neon", motion: "still", ratio: "4:5" }
     },
@@ -352,8 +358,8 @@
       caption: "세상이 다 미쳐도 나는 음악을 듣는다.",
       captions: ["세상이 다 미쳐도 나는 음악을 듣는다.", "무리에 섞이지 않는 연습.", "오늘 출근길은 조금 무서웠다."],
       scene: {
-        en: "the figure strolls on, headphones on and eyes closed, as a horde of grey-faced blurry figures lurches toward her from both sides, a kitten trotting at her heel",
-        ko: "인형은 헤드폰을 쓴 채 눈을 감고 유유히 걷습니다. 양옆에서 잿빛 얼굴의 무리가 흐릿하게 몰려오지만, 발치의 새끼 고양이는 태연히 따라옵니다"
+        en: "they stroll on, eyes closed and shoulders loose, calm and completely unbothered",
+        ko: "인형은 눈을 감고 어깨를 편 채, 아무것도 신경 쓰지 않는 듯 유유히 걷습니다"
       },
       seed: { figure: "child", companion: "kitten", crowd: "horde", outfit: "hoodie", prop: "headphones", shot: "fullLow", palette: "olive", light: "rim", motion: "walk", ratio: "4:5" }
     },
@@ -366,8 +372,8 @@
       caption: "오늘 저녁은 이 장바구니가 정한다.",
       captions: ["오늘 저녁은 이 장바구니가 정한다.", "골목마다 불이 하나씩 켜진다.", "느린 걸음이 제일 빠르다."],
       scene: {
-        en: "the figure walks a narrow traditional market alley with a straw basket of green onions, warm bulbs hanging above the stalls and shoppers softened to dark shapes behind",
-        ko: "인형이 대파를 담은 짚 장바구니를 들고 좁은 전통시장 골목을 걷습니다. 좌판 위로 따뜻한 전구가 매달리고, 뒤쪽 사람들은 어두운 형태로만 흐려집니다"
+        en: "they walk with a slow, steady step, one hand carrying something at the side, shoulders relaxed",
+        ko: "인형이 한 손에 무언가를 든 채 어깨를 편안히 내리고 느리고 고른 걸음으로 걷습니다"
       },
       seed: { figure: "elder", companion: "none", crowd: "same", outfit: "apron", prop: "basket", shot: "fullLow", palette: "terracotta", light: "rim", motion: "tracking", ratio: "4:5" }
     },
@@ -380,8 +386,8 @@
       caption: "창밖이 하얘지면 방은 더 따뜻해진다.",
       captions: ["창밖이 하얘지면 방은 더 따뜻해진다.", "눈 오는 밤엔 아무 데도 안 간다.", "머그 하나로 충분한 저녁."],
       scene: {
-        en: "the figure sits on a windowsill holding a steaming mug, a warm amber lamp beside him, the snowy street outside blurred to blue bokeh",
-        ko: "인형이 창턱에 앉아 김 나는 머그컵을 두 손으로 감쌉니다. 옆에는 따뜻한 앰버 램프, 창밖 눈 내리는 거리는 파란 보케로 풀려 있습니다"
+        en: "they sit on a low sill, shoulders settled, looking out, calm and completely still",
+        ko: "인형이 낮은 창턱에 앉아 어깨를 가라앉힌 채 조용히 바깥을 바라봅니다"
       },
       seed: { figure: "elder", companion: "none", crowd: "empty", outfit: "knit", prop: "mug", shot: "medium", palette: "midnight", light: "window", motion: "still", ratio: "4:5" }
     }
@@ -492,10 +498,11 @@
         const light = LIGHTS[ctx.get("light").id];
         const ratio = ctx.get("ratio");
         const sceneEn = ctx.scene("en");
+        const pair = ctx.get("figure").id === "pair";
 
         if (ctx.brief) {
           return [
-            `Macro photograph of a handcrafted miniature figurine: ${fig.en}, smooth matte sculpted face, natural-sized glass eyes, ${outfit.en}.`,
+            `Macro photograph of ${pair ? "two handcrafted miniature figurines" : "a handcrafted miniature figurine"}: ${fig.en}, ${pair ? "smooth matte sculpted faces, natural-sized glass eyes" : "smooth matte sculpted face, natural-sized glass eyes"}, ${outfit.en}.`,
             `Tiny scale with real fabric and real light — ${comp.en}. ${H.cap(crowd.en)}.`,
             `${H.cap(pal.en)}. ${H.cap(light.en)}.`,
             `${H.cap(shot.en)}.`,
@@ -506,8 +513,8 @@
         }
 
         return [
-          `A macro photograph of a handcrafted miniature figurine standing in a tabletop set — it should look like a real object, sculpted by hand and photographed with a macro lens, not like a 3D render of a cartoon character.`,
-          `The figure: ${fig.en}. The whole body is smooth matte clay or resin with no gloss, no human pores, no stubble and no skin texture; the surface reads as finely sanded sculpture. The face carries crisp but soft contours — a defined brow, a small nose, a sculpted mouth with a faint closed smile — and the eyes are natural-sized glass beads with one tiny catchlight each and a distinctly dark iris rim. Hair is sculpted strand by strand and reads slightly matte, never shiny plastic.`,
+          `A macro photograph of ${pair ? "handcrafted miniature figurines" : "a handcrafted miniature figurine"} standing in a tabletop set — ${pair ? "they should look like real objects, sculpted by hand and photographed with a macro lens" : "it should look like a real object, sculpted by hand and photographed with a macro lens"}, not like a 3D render of a cartoon character.`,
+          `${pair ? "The figures" : "The figure"}: ${fig.en}. ${pair ? "Each body is smooth matte clay or resin with no gloss, no human pores, no stubble and no skin texture; the surfaces read as finely sanded sculpture. Each face carries crisp but soft contours — a defined brow, a small nose, a sculpted mouth with a faint closed smile — and the eyes are natural-sized glass beads with one tiny catchlight each and a distinctly dark iris rim. Hair is sculpted strand by strand and reads slightly matte, never shiny plastic." : "The whole body is smooth matte clay or resin with no gloss, no human pores, no stubble and no skin texture; the surface reads as finely sanded sculpture. The face carries crisp but soft contours — a defined brow, a small nose, a sculpted mouth with a faint closed smile — and the eyes are natural-sized glass beads with one tiny catchlight each and a distinctly dark iris rim. Hair is sculpted strand by strand and reads slightly matte, never shiny plastic."}`,
           `Clothing: ${outfit.en}. The fabric must look like real cloth shrunk to miniature — visible knit or twill weave, tiny stitched seams, small buttons, natural creases only where the body bends, and sleeves or hems a touch too big. No printed texture, no painted-on stripes, no fuzzy felt.`,
           `Prop: ${prop.en}. Companion: ${comp.en}. Crowd: ${crowd.en}.`,
           `Set and light: ${pal.en} ${H.cap(light.en)}. The set is a seamless tabletop sweep with no horizon line, no visible wall seam, no floor texture and one short soft shadow under the feet. Background objects fall away into darkness or bloom into round bokeh.`,
@@ -530,10 +537,11 @@
         const light = LIGHTS[ctx.get("light").id];
         const ratio = ctx.get("ratio");
         const sceneKo = ctx.scene("ko");
+        const pairKo = ctx.get("figure").id === "pair";
 
         if (ctx.brief) {
           return [
-            `손으로 빚은 미니어처 인형을 매크로 렌즈로 찍은 사진. ${fig.ko}, 매끈한 무광 점토 얼굴, 자연 크기 유리알 눈, ${outfit.ko}.`,
+            `손으로 빚은 미니어처 인형${pairKo ? " 둘" : ""}을 매크로 렌즈로 찍은 사진. ${fig.ko}, ${pairKo ? "매끈한 무광 점토 얼굴과 자연 크기 유리알 눈" : "매끈한 무광 점토 얼굴, 자연 크기 유리알 눈"}, ${outfit.ko}.`,
             `실제 천과 실제 빛으로 만든 작은 세트 — ${comp.ko}. ${crowd.ko}.`,
             `${pal.ko}. ${light.ko}.`,
             `${shot.ko}.`,
@@ -544,8 +552,8 @@
         }
 
         return [
-          `탁자 위 세트에 세워 둔 수제 미니어처 인형을 매크로 렌즈로 찍은 사진. 3D로 렌더링한 만화 캐릭터가 아니라, 손으로 빚어 실제로 촬영한 사물처럼 보여야 합니다.`,
-          `인형: ${fig.ko}. 몸 전체는 광택 없는 무광 점토나 레진이며, 사람의 모공·수염자국·피부 결이 전혀 없고 곱게 사포질한 조각처럼 읽힙니다. 얼굴은 또렷하되 부드러운 윤곽 — 눈썹 능선, 작은 코, 살짝 다문 입과 희미한 미소 — 이고, 눈은 자연 크기의 유리알로 각각 작은 반사광 한 점과 진한 홍채 테두리가 있습니다. 머리카락은 한 올씩 조각되어 살짝 무광이며 플라스틱처럼 번들거리지 않습니다.`,
+          `탁자 위 세트에 세워 둔 수제 미니어처 인형${pairKo ? " 둘" : ""}을 매크로 렌즈로 찍은 사진. 3D로 렌더링한 만화 캐릭터가 아니라, 손으로 빚어 실제로 촬영한 사물처럼 보여야 합니다.`,
+          `인형: ${fig.ko}. ${pairKo ? "각 인형의 몸 전체는" : "몸 전체는"} 광택 없는 무광 점토나 레진이며, 사람의 모공·수염자국·피부 결이 전혀 없고 곱게 사포질한 조각처럼 읽힙니다. ${pairKo ? "얼굴은 각각 또렷하되 부드러운 윤곽 — 눈썹 능선, 작은 코, 살짝 다문 입과 희미한 미소 — 이고, 눈은 자연 크기의 유리알로 각각 작은 반사광 한 점과 진한 홍채 테두리가 있습니다. 머리카락은 한 올씩 조각되어 살짝 무광이며 플라스틱처럼 번들거리지 않습니다." : "얼굴은 또렷하되 부드러운 윤곽 — 눈썹 능선, 작은 코, 살짝 다문 입과 희미한 미소 — 이고, 눈은 자연 크기의 유리알로 각각 작은 반사광 한 점과 진한 홍채 테두리가 있습니다. 머리카락은 한 올씩 조각되어 살짝 무광이며 플라스틱처럼 번들거리지 않습니다."}`,
           `옷: ${outfit.ko}. 옷감은 실제 천을 축소해 지은 것처럼 보여야 합니다 — 니트·능직의 결, 작은 꿰맨 실밥, 작은 단추, 몸이 굽는 곳에만 자연스럽게 잡힌 주름, 몸보다 살짝 큰 소매와 기장. 인쇄한 질감, 칠해 넣은 줄무늬, 보송한 펠트는 금지입니다.`,
           `소품: ${prop.ko}. 동반 동물: ${comp.ko}. 배경 사람: ${crowd.ko}.`,
           `세트와 빛: ${pal.ko}. ${light.ko}. 세트는 지평선도 벽 이음새도 바닥 질감도 없는 이음새 없는 배경이고, 발밑에는 짧고 부드러운 그림자 하나뿐입니다. 뒤쪽 사물은 어둠으로 가라앉거나 동그란 보케로 번집니다.`,
@@ -564,8 +572,9 @@
         const motion = ctx.get("motion");
         const ratio = ctx.get("ratio");
         const hasCompanion = ctx.get("companion").id !== "none";
+        const crowdEmpty = ctx.get("crowd").id === "empty";
 
-        const walkBlock = `Gait: a real eight-phase walk — contact, down, passing, up, then contact on the other foot. The heel plants and stays locked to the ground through the whole stance, the toe peels off last, and the body bobs no more than 1.5 px. Arms counter-swing, the coat hem and hair lag a frame behind.${hasCompanion ? ` The companion keeps a four-beat trot one beat behind the figure's feet, paws landing cleanly and never sliding.` : ""}`;
+        const walkBlock = `Gait: a real eight-phase walk — contact, down, passing, up, then contact on the other foot. The heel plants and stays locked to the ground through the whole stance, the toe peels off last, and the body bobs no more than 1.5 px. Arms counter-swing, the coat hem and hair lag a frame behind.${hasCompanion ? " " + comp.gaitEn : ""}`;
 
         const turnBlock = `Turn: the figure slows over three shorter steps, stops with both feet together, and then the shoulders rotate about 70 degrees while the head follows two frames later. The chin lifts slightly, the glass eyes find the lens, and the mouth corner rises by a single pixel. Nothing else in the frame turns.`;
 
@@ -575,11 +584,11 @@
             motion.id === "tracking"
               ? `Camera trucks sideways at the figure's walking pace; the figure stays centred while the set slides past behind.`
               : motion.id === "walk"
-                ? `Locked camera; only the figure walks, the ground and the blurred crowd sliding behind.`
+                ? `Locked camera; only the figure walks, ${crowdEmpty ? "the empty set" : "the ground and the blurred crowd"} sliding behind.`
                 : motion.id === "turn"
                   ? `Locked camera; the figure walks, slows, stops and turns its head to the lens.`
                   : `Locked camera; the figure barely moves, only breathing and light.`,
-            `${H.cap(crowd.short)} in soft bokeh.`,
+            crowdEmpty ? `The set behind stays completely empty and soft.` : `${H.cap(crowd.short)} in soft bokeh.`,
             `First frame identical to the last, no morphing, no zoom snap, no text, no watermark.`
           ].join(" ");
         }
@@ -587,16 +596,18 @@
         return [
           `Animate the still macro photograph into a 6-second seamless loop at 24 fps — a real handcrafted figurine on a tabletop set, lit and shot like a tiny film.`,
           motion.id === "tracking"
-            ? `Camera: a slow lateral truck at exactly the figure's walking speed, about 1.2 frame-widths across the whole loop, perfectly steady on a slider with no handheld sway. The figure stays centred; the backdrop and the blurred crowd slide past behind it.`
+            ? `Camera: a slow lateral truck at exactly the figure's walking speed, about 1.2 frame-widths across the whole loop, perfectly steady on a slider with no handheld sway. The figure stays centred; ${crowdEmpty ? "the backdrop slides past behind it" : "the backdrop and the blurred crowd slide past behind it"}.`
             : `Camera: completely locked on a tripod. No pan, no tilt, no zoom, no rack focus, no parallax drift, no handheld sway.`,
           motion.id === "still"
             ? `Figure: standing still, only a slow breath — the chest rises about 1 px over three seconds and settles. One blink around the two-second mark, the eyelids closing over the glass eyes in four frames.`
             : walkBlock,
           motion.id === "turn" ? turnBlock : "",
-          `Background: ${crowd.en}. They move in slow, continuous parallax, already soft and out of focus, never resolving into faces, never crossing in front of the figure's face.`,
+          crowdEmpty
+            ? `Background: ${crowd.en}. Nothing moves behind the figure except a slow drift of light and bokeh across the empty backdrop.`
+            : `Background: ${crowd.en}. They move in slow, continuous parallax, already soft and out of focus, never resolving into faces, never crossing in front of the figure's face.`,
           `Focus and optics: the focus plane stays locked on the eyes with no hunting. Background bokeh circles may drift by a few pixels as the set moves; the exposure and colour temperature stay absolutely constant.`,
           `Texture and light: keep the matte clay surface, the fabric weave and the fine film grain identical in every frame. The rim light does not flicker, the shadows do not crawl, and no specular plastic highlight appears.`,
-          `Loop: the walk cycle and the crowd drift are timed to whole numbers inside six seconds, so the last frame matches the first exactly. No fade, no title card, no logo, no sound.`,
+          `Loop: the walk cycle${crowdEmpty ? "" : " and the crowd drift"} ${crowdEmpty ? "is" : "are"} timed to whole numbers inside six seconds, so the last frame matches the first exactly. No fade, no title card, no logo, no sound.`,
           `Guardrails: no morphing between poses, no 3D CG smoothness, no lighting change, no new characters, no camera shake, no speed ramps, no text of any kind.`
         ].filter(Boolean).join("\n\n");
       },
@@ -607,8 +618,9 @@
         const motion = ctx.get("motion");
         const ratio = ctx.get("ratio");
         const hasCompanion = ctx.get("companion").id !== "none";
+        const crowdEmpty = ctx.get("crowd").id === "empty";
 
-        const walkBlock = `보행: 진짜 8동작 사이클 — contact, down, passing, up, 그리고 반대발 contact. 뒤꿈치가 땅에 닿으면 딛는 동안 그대로 고정되고 발끝이 마지막에 떨어집니다. 몸의 상하 흔들림은 1.5px을 넘지 않고, 팔은 반대로 흔들리며 코트 자락과 머리카락은 한 프레임 늦게 따라옵니다.${hasCompanion ? ` 동반 동물은 사람 발보다 한 박자 뒤에서 네 박자 걸음으로 따라오고, 발바닥이 또렷하게 닿으며 절대 미끄러지지 않습니다.` : ""}`;
+        const walkBlock = `보행: 진짜 8동작 사이클 — contact, down, passing, up, 그리고 반대발 contact. 뒤꿈치가 땅에 닿으면 딛는 동안 그대로 고정되고 발끝이 마지막에 떨어집니다. 몸의 상하 흔들림은 1.5px을 넘지 않고, 팔은 반대로 흔들리며 코트 자락과 머리카락은 한 프레임 늦게 따라옵니다.${hasCompanion ? " " + comp.gaitKo : ""}`;
 
         const turnBlock = `돌아보기: 인형이 세 걸음을 짧게 디뎌 속도를 줄이고 두 발을 모은 뒤, 어깨가 약 70도 돌아가고 고개는 두 프레임 늦게 따라옵니다. 턱을 살짝 들어 유리알 눈이 렌즈를 찾고, 입꼬리가 1px 올라갑니다. 화면의 다른 것은 돌지 않습니다.`;
 
@@ -618,11 +630,13 @@
             motion.id === "tracking"
               ? `카메라가 인형의 보행 속도로 옆으로 이동하고, 인형은 화면 가운데에 머문 채 세트가 뒤로 흘러갑니다.`
               : motion.id === "walk"
-                ? `카메라 고정. 인형만 걷고 바닥과 흐린 군중이 뒤로 흐릅니다.`
+                ? crowdEmpty
+                  ? `카메라 고정. 인형만 걷고 텅 빈 세트가 뒤로 흐릅니다.`
+                  : `카메라 고정. 인형만 걷고 바닥과 흐린 군중이 뒤로 흐릅니다.`
                 : motion.id === "turn"
                   ? `카메라 고정. 인형이 걷다가 멈춰 고개를 렌즈로 돌립니다.`
                   : `카메라 고정. 인형은 거의 움직이지 않고 숨과 빛만 변합니다.`,
-            `${crowd.shortKo}${H.josa(crowd.shortKo, "은", "는")} 부드러운 보케 속에 있습니다.`,
+            crowdEmpty ? `뒤쪽 세트는 완전히 비어 있고 부드럽게 풀려 있습니다.` : `${crowd.shortKo}${H.josa(crowd.shortKo, "은", "는")} 부드러운 보케 속에 있습니다.`,
             `첫 프레임과 마지막 프레임 동일. 모핑·줌 튐·글자·워터마크 금지.`
           ].join(" ");
         }
@@ -630,16 +644,18 @@
         return [
           `정지 매크로 사진을 6초 무한 반복 영상으로 만듭니다. 24fps, 탁자 위 세트의 실제 수제 인형을 작은 영화처럼 찍은 화면입니다.`,
           motion.id === "tracking"
-            ? `카메라: 인형의 보행 속도와 정확히 같은 저속 측면 이동. 루프 전체에서 화면 폭의 약 1.2배를 지나가고, 슬라이더 위처럼 완전히 고르며 손떨림은 없습니다. 인형은 화면 가운데에 머물고 배경과 흐린 군중이 뒤로 흘러갑니다.`
+            ? `카메라: 인형의 보행 속도와 정확히 같은 저속 측면 이동. 루프 전체에서 화면 폭의 약 1.2배를 지나가고, 슬라이더 위처럼 완전히 고르며 손떨림은 없습니다. 인형은 화면 가운데에 머물고 ${crowdEmpty ? "배경이 뒤로 흘러갑니다" : "배경과 흐린 군중이 뒤로 흘러갑니다"}.`
             : `카메라: 삼각대에 완전히 고정. 팬·틸트·줌·포커스 이동·시차 흔들림·핸드헬드 흔들림 모두 없습니다.`,
           motion.id === "still"
             ? `인형: 서 있는 채로 아주 느린 숨 한 번 — 가슴이 3초에 걸쳐 1px 올라갔다 내려옵니다. 2초 부근에서 한 번 눈을 깜빡이고, 유리알 눈 위로 눈꺼풀이 네 프레임에 걸쳐 닫힙니다.`
             : walkBlock,
           motion.id === "turn" ? turnBlock : "",
-          `배경: ${crowd.ko}. 느리고 연속적인 시차로 움직이며, 이미 흐려져 얼굴이 드러나지 않고, 인형의 얼굴 앞을 가로지르지 않습니다.`,
+          crowdEmpty
+            ? `배경: ${crowd.ko}. 인형 뒤로는 빛과 보케가 텅 빈 배경 위를 아주 느리게 흐르는 것 말고 움직이는 것이 없습니다.`
+            : `배경: ${crowd.ko}. 느리고 연속적인 시차로 움직이며, 이미 흐려져 얼굴이 드러나지 않고, 인형의 얼굴 앞을 가로지르지 않습니다.`,
           `초점과 광학: 초점면은 눈에 고정된 채 흔들리지 않습니다. 세트가 움직이면 보케 원이 몇 픽셀 흘러갈 수 있지만, 노출과 색온도는 완전히 일정합니다.`,
           `질감과 빛: 무광 점토 표면, 원단 짜임, 고운 필름 그레인이 모든 프레임에서 똑같이 유지됩니다. 역광이 깜빡이지 않고 그림자가 기어 다니지 않으며, 플라스틱 같은 하이라이트가 생기지 않습니다.`,
-          `루프: 보행 사이클과 군중의 흐름이 6초 안에 정수로 들어가도록 맞춰, 마지막 프레임이 첫 프레임과 정확히 같습니다. 페이드·타이틀 카드·로고·소리는 없습니다.`,
+          `루프: 보행 사이클${crowdEmpty ? "" : "과 군중의 흐름"}이 6초 안에 정수로 들어가도록 맞춰, 마지막 프레임이 첫 프레임과 정확히 같습니다. 페이드·타이틀 카드·로고·소리는 없습니다.`,
           `가드레일: 자세 사이 모핑, 3D CG 같은 매끈함, 조명 변화, 새 인물, 카메라 흔들림, 속도 램프, 모든 글자 추가를 금지합니다.`
         ].filter(Boolean).join("\n\n");
       }

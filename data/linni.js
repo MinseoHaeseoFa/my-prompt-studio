@@ -21,8 +21,8 @@
       object: "flower",
       color: "rose",
       scene: {
-        en: "a small figure sits on the ground with its knees drawn up, a single tiny flower already sprouting beside its foot, a few short motion dashes above its head",
-        ko: "작은 인물이 무릎을 끌어안고 땅에 앉아 있고, 발치에는 이미 작은 꽃 한 송이가 피어 있다. 머리 위로 짧은 움직임 표시 두세 개"
+        en: "they sit on the ground with knees drawn up, a few short motion dashes above their heads",
+        ko: "인물이 무릎을 끌어안고 땅에 앉아 있고, 머리 위로 짧은 움직임 표시 두세 개"
       },
       beats: {
         en: [
@@ -52,8 +52,8 @@
       object: "sprout",
       color: "sage",
       scene: {
-        en: "a small figure kneels in front of a chipped watering can and a tiny sprout in a clay pot, one leaf waving",
-        ko: "작은 인물이 이가 빠진 물조리개와 흙 화분의 새싹 앞에 무릎을 꿇고 있고, 잎 하나가 흔들린다"
+        en: "they kneel and lean in, one hand reaching forward",
+        ko: "인물이 무릎을 꿇고 몸을 숙여 한 손을 앞으로 뻗습니다"
       },
       beats: {
         en: [
@@ -83,8 +83,8 @@
       object: "cup",
       color: "sage",
       scene: {
-        en: "a small figure stretches its arms wide while sitting on the edge of a low bed, wearing round earmuffs, a soft blanket bunched behind, a tiny alarm clock ringing with three short lines",
-        ko: "작은 인물이 낮은 침대 끝에 앉아 두 팔을 쭉 뻗어 기지개를 켠다. 동그란 귀마개를 쓰고, 뒤에는 뭉친 이불, 옆에는 세 줄의 울림 표시가 붙은 작은 자명종"
+        en: "they stretch both arms wide while sitting on the edge of a low bed, shoulders lifting with the stretch",
+        ko: "인물이 낮은 침대 끝에 앉아 두 팔을 쭉 뻗어 기지개를 켜고, 어깨가 함께 올라갑니다"
       },
       beats: {
         en: [
@@ -114,8 +114,8 @@
       object: "heart",
       color: "rose",
       scene: {
-        en: "two small figures of the same design sit side by side on a bench with a wide gap of paper between them, one small heart floating above the gap, their little fingers barely touching",
-        ko: "같은 디자인의 작은 인물 둘이 벤치에 나란히 앉아 있고, 사이에는 종이 여백이 넓게 남는다. 그 사이 위로 작은 하트 하나가 떠 있고, 새끼손가락이 겨우 닿는다"
+        en: "they sit side by side on a bench with a wide gap of paper between them, little fingers barely touching",
+        ko: "인물들이 벤치에 나란히 앉아 있고, 사이에는 종이 여백이 넓게 남으며, 새끼손가락이 겨우 닿습니다"
       },
       beats: {
         en: [
@@ -145,8 +145,8 @@
       object: "cup",
       color: "butter",
       scene: {
-        en: "a small figure stands at a sunlit window holding a steaming cup, eyes closed as two short lines, a warm square of light on the floor and one small plant on the sill",
-        ko: "작은 인물이 볕 드는 창가에 서서 김이 오르는 컵을 들고 있고, 눈은 짧은 두 획으로 감겨 있다. 바닥에는 따뜻한 네모의 빛, 창턱에는 작은 화분"
+        en: "they stand at a sunlit window, eyes closed as two short lines, a warm square of light on the floor",
+        ko: "인물이 볕 드는 창가에 서서 눈을 짧은 두 획으로 감고 있고, 바닥에는 따뜻한 네모의 빛이 떨어져 있습니다"
       },
       beats: {
         en: [
@@ -176,8 +176,8 @@
       object: "book",
       color: "sky",
       scene: {
-        en: "a small figure sits at a low desk with a thin laptop and three stacked books, shoulders rounded, one small plant and a cooling cup beside it",
-        ko: "작은 인물이 얇은 노트북과 책 세 권이 놓인 낮은 책상에 앉아 어깨를 둥글게 말고 있다. 옆에는 작은 화분과 식은 커피잔"
+        en: "they sit at a low desk, shoulders rounded, leaning in",
+        ko: "인물이 낮은 책상에 앉아 어깨를 둥글게 말고 몸을 숙입니다"
       },
       beats: {
         en: [
@@ -207,8 +207,8 @@
       object: "umbrella",
       color: "sky",
       scene: {
-        en: "a small figure walks under a large umbrella in fine diagonal rain, one puddle at its feet reflecting a tiny version of itself, a single fallen leaf on the umbrella",
-        ko: "작은 인물이 큰 우산을 쓰고 가는 빗줄기 속을 걷는다. 발치의 물웅덩이에는 자신의 작은 모습이 비치고, 우산 위에는 낙엽 한 장"
+        en: "they walk through fine diagonal rain, one puddle at the feet reflecting a tiny version of them",
+        ko: "인물이 가는 사선의 빗줄기 속을 걷고, 발치 물웅덩이에 자신의 작은 모습이 비칩니다"
       },
       beats: {
         en: [
@@ -238,8 +238,8 @@
       object: "lantern",
       color: "amber",
       scene: {
-        en: "a small figure sits on the floor beside a lantern, its round head tipped back, one star and a thin crescent moon drawn above with the faintest amber glow",
-        ko: "작은 인물이 등불 옆 바닥에 앉아 동그란 머리를 뒤로 젖히고 있고, 위로는 별 하나와 가는 초승달이 흐릿한 호박빛으로 번진다"
+        en: "they sit on the floor with the round head tipped back, one hand resting on the floor",
+        ko: "인물이 바닥에 앉아 동그란 머리를 뒤로 젖히고, 한 손을 바닥에 얹고 있습니다"
       },
       beats: {
         en: [
@@ -423,11 +423,18 @@
             : `Palette: warm cream paper (#F6EEE0) and graphite ink (#3A342E) for 90% of the image, plus one soft watercolour accent — ${color.en} (${color.hex}) — covering at most 10% of the area: a touch on the cheek, the symbolic object and one small detail of clothing. The accent is washed in, translucent, never flat or saturated.`;
 
         const customScene = ctx.text("scene").trim();
+        const sceneChanged = ctx.changed(["objects", "cast"]);
+        const panelBeatsEn = n
+          ? sceneChanged
+            ? Array.from({ length: n }, (_, i) => (i === 0 ? H.stripDot(ctx.scene("en")) : i === n - 1 ? "the moment settles into its last beat — the posture easing, the expression resting" : "the same moment carried one small step further — a shift of posture, a hand moving, the expression changing"))
+            : ctx.pick(ctx.preset.beats.en, n)
+          : [];
+        const panelTailEn = n === 2 ? "Panel 2" : `Panels 2–${n}`;
         const sceneLine = n
-          ? `Composition: ${comp.en}. Keep the gutters as empty paper — no drawn frames or borders. The same character repeats in every panel, changing only pose and position. ` +
+          ? `Composition: ${comp.en}. Keep the gutters as empty paper — no drawn frames or borders. The same cast repeats in every panel, changing only pose and position. ` +
             (customScene
-              ? `Panel 1: ${H.stripDot(customScene)}. Panels 2–${n}: the same moment carried one small step further — a shift of posture, a hand moving, the expression changing — with no new characters and no new props.`
-              : ctx.pick(ctx.preset.beats.en, n).map((b, i) => `Panel ${i + 1}: ${b}.`).join(" "))
+              ? `Panel 1: ${H.stripDot(customScene)}. ${panelTailEn}: the same moment carried one small step further — a shift of posture, a hand moving, the expression changing — with no new characters and no new props.`
+              : panelBeatsEn.map((b, i) => `Panel ${i + 1}: ${b}.`).join(" "))
           : `Composition: ${comp.en}. ${H.cap(ctx.scene("en"))}. The subject sits on a quiet horizontal line in the lower third, off-centre, with generous empty paper above and to the sides.`;
 
         let typeLine;
@@ -443,11 +450,11 @@
 
         if (ctx.brief) {
           return [
-            `Minimal hand-drawn Korean picture-book illustration on warm cream paper (#F6EEE0): a small figure with an oversized round head, two dot eyes and stick-thin limbs (1:2.5 head-to-body), thin wobbly graphite ink with faint coloured-pencil shading.`,
-            n ? `${n === 5 ? "Five" : n === 3 ? "Three" : "Two"} panels left to right: ${ctx.pick(ctx.preset.beats.en, n).map((b) => H.stripDot(b)).join(" → ")}.` : `Scene: ${ctx.scene("en")}.`,
+            `Minimal hand-drawn Korean picture-book illustration on warm cream paper (#F6EEE0): ${cast.en}, ${cast.id === "duo" ? "each with an oversized round head, two dot eyes and stick-thin limbs (1:2.5 head-to-body)" : "with an oversized round head, two dot eyes and stick-thin limbs (1:2.5 head-to-body)"}, thin wobbly graphite ink with faint coloured-pencil shading.`,
+            n ? `${n === 5 ? "Five" : n === 3 ? "Three" : "Two"} panels left to right: ${panelBeatsEn.map((b) => H.stripDot(b)).join(" → ")}.` : `Scene: ${ctx.scene("en")}.`,
             `60–70% empty paper, subject small in the lower third, off centre.`,
             objEn ? `Only ${objEn} as the symbol.` : "",
-            color.id === "ink" ? "Ink only, no colour." : `One soft ${color.en} (${color.hex}) watercolour accent on at most 10% of the area.`,
+            color.id === "ink" ? "Ink only, no colour." : `One ${color.en} (${color.hex}) watercolour accent on at most 10% of the area.`,
             ctx.get("captionMode").id === "canvas" && cap ? `Hand-lettered Korean caption "${cap}".` : "",
             `${H.cap(time.en)}. ${ratio.en}. No 3D, no gradients, no photorealism, no vector-clean edges, no extra text, no date, no signature, no handle.`
           ].filter(Boolean).join(" ");
@@ -457,14 +464,14 @@
           `A minimalist hand-drawn storybook illustration, quiet and deliberately unfinished — the visual language of a Korean diary comic drawn with a fine pen on thick sketchbook paper.`,
           sceneLine + ` Light: ${time.en}.`,
           `Medium: warm cream paper (#F6EEE0) with a faint visible fibre grain filling the whole frame. Lines are thin graphite ink (#3A342E), 0.8–1.2 px, drawn by hand with uneven pressure, tiny gaps where the pen lifted and the occasional double stroke. Shading is a whisper of coloured pencil under the line — never a gradient, never a hard shadow.`,
-          `Character: ${cast.en}. Oversized round head, two dot eyes, no nose or one short stroke, a mouth reduced to a speck or nothing, no neck, slim body, stick-thin arms and legs, mitten hands. Head-to-body ratio about 1 : 2.5. Expression is built only from the eyes and one eyebrow stroke.`,
+          `Character: ${cast.en}. ${cast.id === "duo" ? "Each has an oversized round head, two dot eyes, no nose or one short stroke, a mouth reduced to a speck or nothing, no neck, a slim body, stick-thin arms and legs, and mitten hands. Each head-to-body ratio is about 1 : 2.5, and each expression is built only from the eyes and one eyebrow stroke." : "Oversized round head, two dot eyes, no nose or one short stroke, a mouth reduced to a speck or nothing, no neck, slim body, stick-thin arms and legs, mitten hands. Head-to-body ratio about 1 : 2.5. Expression is built only from the eyes and one eyebrow stroke."}`,
           objEn
-            ? `Only these symbolic objects appear: ${objEn}. Each is drawn with the same thin, slightly shaky ink line and a single wash of colour.`
+            ? `Only these symbolic objects appear: ${objEn}. Each is drawn with the same thin, slightly shaky ink line${color.id === "ink" ? " and no colour wash at all." : " and a single wash of colour."}`
             : `No props. Nothing else on the paper.`,
           colorLine,
           `Space: 60–70% of the frame stays empty paper. The subject occupies 20–35% and sits low, on a single quiet horizon line, with wide margins left and right. No background scenery, no borders, no frames.`,
           typeLine,
-          `Mood: ${mood} — tender, a little lonesome and kind at the same time. Gentle humour, no melodrama, no gloss.`,
+          `Mood: quiet, tender and a little lonesome — gentle humour, no melodrama, no gloss.`,
           `Output: a single still image, ${ratio.en}, high resolution, flat 2D artwork, matte paper surface.`,
           `Avoid: 3D render, CGI, plastic or glossy surfaces, smooth vector edges, gradient meshes, heavy shadows, cross-hatching, saturated or neon colours, busy backgrounds, symmetry, perfectly straight lines, realistic anatomy, extra fingers, stickers, glow effects, any text other than the one caption.`
         ].join("\n\n");
@@ -487,11 +494,18 @@
             : `색: 화면의 90%는 크림색 종이(#F6EEE0)와 흑연 먹색(#3A342E). 포인트 컬러는 ${color.ko}(${color.hex}) 한 색만, 면적의 10% 이하로 — 볼 한 점, 상징 오브젝트, 옷의 작은 디테일 하나에만 물처럼 번지게. 채도 높은 원색이나 꽉 채운 면은 금지합니다.`;
 
         const customScene = ctx.text("scene").trim();
+        const sceneChangedKo = ctx.changed(["objects", "cast"]);
+        const panelBeatsKo = n
+          ? sceneChangedKo
+            ? Array.from({ length: n }, (_, i) => (i === 0 ? H.stripDot(ctx.scene("ko")) : i === n - 1 ? "마지막 칸에서 자세가 조금 풀리고 표정이 가라앉으며 순간이 마무리" : "같은 순간을 한 걸음 더 이어 가며 자세만 조금씩, 손이 움직이고 표정이 바뀌는 정도로 전개"))
+            : ctx.pick(ctx.preset.beats.ko, n)
+          : [];
+        const panelTailKo = n === 2 ? "2칸" : `2~${n}칸`;
         const sceneLine = n
-          ? `구도: ${comp.ko}. 칸을 나누는 선은 긋지 않고 종이 여백으로만 구분합니다. 같은 인물이 칸마다 자세와 위치만 바꿔 반복됩니다. ` +
+          ? `구도: ${comp.ko}. 칸을 나누는 선은 긋지 않고 종이 여백으로만 구분합니다. 같은 등장인물이 칸마다 자세와 위치만 바꿔 반복됩니다. ` +
             (customScene
-              ? `1칸: ${H.stripDot(customScene)}. 2~${n}칸: 같은 순간을 한 걸음 더 이어 가며 자세만 조금씩, 손이 움직이고 표정이 바뀌는 정도로 전개합니다. 새 인물이나 새 소품은 넣지 않습니다.`
-              : ctx.pick(ctx.preset.beats.ko, n).map((b, i) => `${i + 1}칸: ${b}.`).join(" "))
+              ? `1칸: ${H.stripDot(customScene)}. ${panelTailKo}: 같은 순간을 한 걸음 더 이어 가며 자세만 조금씩, 손이 움직이고 표정이 바뀌는 정도로 전개합니다. 새 인물이나 새 소품은 넣지 않습니다.`
+              : panelBeatsKo.map((b, i) => `${i + 1}칸: ${b}.`).join(" "))
           : `구도: ${comp.ko}. ${ctx.scene("ko")}. 피사체는 화면 아래 1/3의 조용한 수평선 위, 정중앙에서 살짝 비껴 서고, 위쪽과 좌우에는 넉넉한 종이 여백을 남깁니다.`;
 
         let typeLine;
@@ -507,8 +521,8 @@
 
         if (ctx.brief) {
           return [
-            `따뜻한 크림색 종이(#F6EEE0) 위에 그린 미니멀 손그림 동화 일러스트. 큰 동그란 머리에 점 눈 두 개, 가는 막대기 팔다리(머리:몸 = 1:2.5), 가늘고 떨리는 흑연 잉크선과 흐린 색연필 음영.`,
-            n ? `${n}칸 연속(왼쪽→오른쪽): ${ctx.pick(ctx.preset.beats.ko, n).map((b) => H.stripDot(b)).join(" → ")}.` : `장면: ${ctx.scene("ko")}.`,
+            `따뜻한 크림색 종이(#F6EEE0) 위에 그린 미니멀 손그림 동화 일러스트. ${cast.ko}, ${cast.id === "duo" ? "큰 동그란 머리와 점 눈 두 개씩, 가는 막대기 팔다리(머리:몸 = 1:2.5)" : "큰 동그란 머리에 점 눈 두 개, 가는 막대기 팔다리(머리:몸 = 1:2.5)"}, 가늘고 떨리는 흑연 잉크선과 흐린 색연필 음영.`,
+            n ? `${n}칸 연속(왼쪽→오른쪽): ${panelBeatsKo.map((b) => H.stripDot(b)).join(" → ")}.` : `장면: ${ctx.scene("ko")}.`,
             `화면의 60~70%는 빈 종이, 피사체는 아래 1/3에 작게, 살짝 비껴서.`,
             objKo ? `상징은 ${objKo}뿐.` : "",
             color.id === "ink" ? `먹색만, 채색 없음.` : `포인트 컬러는 ${color.ko}(${color.hex}) 한 색, 면적 10% 이하.`,
@@ -521,9 +535,9 @@
           `미니멀한 손그림 동화 일러스트. 조용하고, 일부러 덜 그린 듯한 느낌 — 두꺼운 스케치북 종이에 가는 펜으로 그린 한국 일기툰의 시각 언어.`,
           sceneLine + ` 빛은 ${time.ko}.`,
           `재질: 화면 전체를 따뜻한 크림색 종이(#F6EEE0)가 채우고, 미세한 종이 섬유 결이 보입니다. 선은 가는 흑연 잉크(#3A342E), 0.8~1.2px. 손으로 그은 듯 압력이 고르지 않고, 펜이 살짝 떨어져 선이 끊긴 자리와 두 번 그은 자국이 남습니다. 채색은 선 아래로 아주 옅게 스민 색연필 톤이며, 그라데이션이나 진한 그림자는 없습니다.`,
-          `캐릭터: ${cast.ko}. 큰 동그란 머리, 점 눈 두 개, 코는 없거나 짧은 획 하나, 입은 점 하나 또는 생략, 목 없이 이어지는 몸통, 가는 막대기 팔다리, 오므린 손. 머리 대 몸 비율은 약 1:2.5. 표정은 눈과 눈썹 한 획으로만 만듭니다.`,
+          `캐릭터: ${cast.ko}. ${cast.id === "duo" ? "각 인물 모두 큰 동그란 머리, 점 눈 두 개, 코는 없거나 짧은 획 하나, 입은 점 하나 또는 생략, 목 없이 이어지는 몸통, 가는 막대기 팔다리, 오므린 손을 가집니다. 각각 머리 대 몸 비율은 약 1:2.5이고, 표정은 눈과 눈썹 한 획으로만 만듭니다." : "큰 동그란 머리, 점 눈 두 개, 코는 없거나 짧은 획 하나, 입은 점 하나 또는 생략, 목 없이 이어지는 몸통, 가는 막대기 팔다리, 오므린 손. 머리 대 몸 비율은 약 1:2.5. 표정은 눈과 눈썹 한 획으로만 만듭니다."}`,
           objKo
-            ? `상징 오브젝트: ${objKo}만 등장합니다. 모두 같은 가는 잉크선으로 그리고, 색은 한 번만 은은하게 스며들게 합니다.`
+            ? `상징 오브젝트: ${objKo}만 등장합니다. 모두 같은 가는 잉크선으로 그리고, ${color.id === "ink" ? "색은 전혀 넣지 않습니다." : "색은 한 번만 은은하게 스며들게 합니다."}`
             : `소품은 두지 않습니다. 종이 위에는 인물 외에 아무것도 없습니다.`,
           colorLine,
           `여백: 화면의 60~70%는 빈 종이로 남깁니다. 피사체는 20~35%만 차지하며 아래쪽 1/3의 조용한 수평선 위에 놓이고, 좌우 여백이 넓습니다. 배경 풍경, 테두리, 액자는 없습니다.`,
@@ -557,7 +571,7 @@
           `Animate the still illustration into a 6-second seamless loop at 24 fps — 2D hand-drawn cel animation on real paper, nothing else.`,
           `Camera: completely locked. No pan, no zoom, no parallax, no push-in, no morphing, no cross-dissolve. The frame is identical in size and position from first to last.`,
           panelsLine,
-          `Micro-motion, and only this: the figure breathes once (shoulders rise 1–2 px over 2.5 s and settle), blinks once around the 2-second mark, and the mouth corner lifts by a single pixel; ${motionBit}; ${time.id === "morning" || time.id === "evening" ? "the square of light on the floor slides 2–3 px as the day moves" : "a single dust mote drifts through the light"}.`,
+          `Micro-motion, and only this: ${ctx.get("cast").id === "duo" ? "the two figures breathe once (shoulders rise 1–2 px over 2.5 s and settle) and blink once" : "the figure breathes once (shoulders rise 1–2 px over 2.5 s and settle), blinks once"} around the 2-second mark, and the mouth corner lifts by a single pixel; ${motionBit}; ${time.id === "morning" || time.id === "evening" ? "the square of light on the floor slides 2–3 px as the day moves" : "a single dust mote drifts through the light"}.`,
           `Texture: the paper grain and the cream tone (#F6EEE0) stay perfectly fixed, like a photographed sheet of paper. The ink lines may "boil" — redrawn on twos with a jitter of no more than one pixel — which is the only thing that proves it is hand-drawn. The ${color.id === "ink" ? "ink-only" : color.en + " accent"} area does not flicker or brighten.`,
           `Ending: the last frame is identical to the first frame, so the loop restarts invisibly. No fade, no title card, no logo.`,
           `Style guardrails: keep it flat and matte; no 3D, no lighting changes, no shadows moving, no camera shake, no speed ramps, no added text, no extra characters, no scene change.`
@@ -587,7 +601,7 @@
           `정지 일러스트를 6초 무한 반복 영상으로 만듭니다. 24fps, 실제 종이 위에 그린 2D 셀 애니메이션만 사용합니다.`,
           `카메라: 완전 고정. 팬·줌·시차 이동·푸시인·모핑·디졸브 모두 없음. 첫 프레임과 마지막 프레임의 화면 크기와 위치가 같습니다.`,
           panelsLine,
-          `미세 움직임은 이것뿐입니다: 인물이 한 번 숨을 쉽니다(어깨가 2.5초에 걸쳐 1~2px 올라갔다 내려옴), 2초 부근에서 한 번 눈을 깜빡이고, 입꼬리가 1px 올라갑니다. ${motionBit}. ${time.id === "morning" || time.id === "evening" ? "바닥의 네모난 빛이 2~3px 미끄러집니다" : "빛 속 먼지 한 점이 천천히 흘러갑니다"}.`,
+          `미세 움직임은 이것뿐입니다: ${ctx.get("cast").id === "duo" ? "두 인물이 한 번 숨을 쉽니다(어깨가 2.5초에 걸쳐 1~2px 올라갔다 내려옴), 2초 부근에서 한 번 눈을 깜빡이고" : "인물이 한 번 숨을 쉽니다(어깨가 2.5초에 걸쳐 1~2px 올라갔다 내려옴), 2초 부근에서 한 번 눈을 깜빡이고"}, 입꼬리가 1px 올라갑니다. ${motionBit}. ${time.id === "morning" || time.id === "evening" ? "바닥의 네모난 빛이 2~3px 미끄러집니다" : "빛 속 먼지 한 점이 천천히 흘러갑니다"}.`,
           `질감: 종이 섬유 결와 크림색(#F6EEE0)은 실제 종이를 촬영한 것처럼 완전히 고정됩니다. 잉크선만 2프레임 간격으로 다시 그려져 1px 이내로 미세하게 떨립니다(보일링). ${color.id === "ink" ? "먹색" : color.ko + " 포인트"} 면적은 깜빡이거나 밝아지지 않습니다.`,
           `마무리: 마지막 프레임은 첫 프레임과 완전히 같아 반복이 보이지 않습니다. 페이드·타이틀 카드·로고는 없습니다.`,
           `스타일 가드레일: 평면과 무광을 유지하고, 3D·조명 변화·그림자 이동·카메라 흔들림·속도 램프·글자 추가·인물 추가·장면 전환은 모두 금지합니다.`

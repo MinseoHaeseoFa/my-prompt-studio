@@ -20,7 +20,9 @@
       canopyKo: "대로를 따라 느슨하게 핀 연분홍 벚꽃, 길 위로 흩날리는 꽃잎",
       toneEn: "soft cherry pink, warm white and fresh sage green",
       toneKo: "부드러운 벚꽃 분홍, 따뜻한 흰색, 싱그러운 세이지 그린",
-      short: "cherry blossom in bloom"
+      short: "cherry blossom in bloom",
+      driftEn: "a few pale petals drift down across the white sky",
+      driftKo: "옅은 꽃잎 몇 장이 흰 하늘을 가로질러 내려옵니다"
     },
     summer: {
       label: "여름",
@@ -29,7 +31,9 @@
       canopyKo: "느티나무와 단풍나무의 짙은 여름 수관이 대로 위를 덮은",
       toneEn: "deep leafy green, warm sand and sea blue",
       toneKo: "짙은 초록, 따뜻한 모래색, 바다 파랑",
-      short: "deep summer leaves"
+      short: "deep summer leaves",
+      driftEn: "a few green leaves drift down across the white sky",
+      driftKo: "초록 잎 몇 장이 흰 하늘을 가로질러 내려옵니다"
     },
     autumn: {
       label: "가을",
@@ -38,7 +42,9 @@
       canopyKo: "감빛 단풍과 노란 은행잎이 섞인 가을 수관, 길가에 쌓이는 낙엽",
       toneEn: "persimmon red, golden ochre and sage green",
       toneKo: "감색, 황금빛 오커, 세이지 그린",
-      short: "autumn colour"
+      short: "autumn colour",
+      driftEn: "a few red and gold leaves drift down across the white sky",
+      driftKo: "붉고 노란 잎 몇 장이 흰 하늘을 가로질러 내려옵니다"
     },
     winter: {
       label: "겨울",
@@ -47,7 +53,9 @@
       canopyKo: "가지 위쪽에 눈이 얇게 앉은 앙상한 겨울 가지, 형태를 지킨 몇 그루의 상록수",
       toneEn: "slate blue, deep pine green and pale cream",
       toneKo: "슬레이트 블루, 짙은 소나무 초록, 옅은 크림",
-      short: "bare winter branches"
+      short: "bare winter branches",
+      driftEn: "a few dry flakes of snow drift down across the white sky",
+      driftKo: "마른 눈송이 몇 점이 흰 하늘을 가로질러 내려옵니다"
     }
   };
 
@@ -110,7 +118,7 @@
   const GROUNDS = {
     avenue: {
       label: "가로수 대로",
-      en: "one continuous leafy civic avenue with a low stone kerb, a curved garden path leading the eye toward the focal entrance",
+      en: "one continuous civic avenue with a low stone kerb, a curved garden path leading the eye toward the focal entrance",
       ko: "낮은 돌 턱이 이어지는 하나의 가로수 대로, 시선을 중심 입구로 끌고 가는 곡선 정원길",
       short: "a leafy civic avenue"
     },
@@ -162,8 +170,8 @@
     },
     none: {
       label: "사람 없이",
-      en: "no people at all — the avenue belongs to the buildings and the trees",
-      ko: "사람 없이 — 대로가 건물과 나무의 것이 되는",
+      en: "no people at all — the scene belongs to the buildings and the trees",
+      ko: "사람 없이 — 장면이 건물과 나무의 것이 되는",
       short: "no people"
     }
   };
@@ -193,8 +201,8 @@
   /* ---------- 영상 움직임 ---------- */
   const MOTIONS = {
     leaves: {
-      label: "잎만 흔들림",
-      note: "카메라 고정, 잎과 연기만",
+      label: "잎·눈 흔들림",
+      note: "카메라 고정, 잎·눈과 연기만",
       en: "the camera holds still while the foliage stirs and a few leaves or petals drift down across the white sky",
       ko: "카메라는 고정, 수관만 흔들리고 잎·꽃잎 몇 장이 흰 하늘을 가로질러 내려옵니다"
     },
@@ -229,8 +237,8 @@
       caption: "한 도시를, 한 장의 선으로.",
       captions: ["한 도시를, 한 장의 선으로.", "가을은 궁 담장에서 먼저 익는다.", "걷다 보면 도시가 포스터가 된다."],
       scene: {
-        en: "the palace gate and its long stone wall dominate the right, Gwanghwamun plaza and N Seoul Tower hold the distance, four walkers head up the curved path between autumn shrubs",
-        ko: "오른쪽을 궁궐 대문과 긴 돌담이 차지하고, 멀리 광화문 광장과 남산서울타워가 자리합니다. 가을 관목 사이 곡선 길로 행인 네 명이 걸어갑니다"
+        en: "the focal landmark dominates one side, two supporting landmarks stagger behind it, all joined on one shared ground and framed by a foreground post",
+        ko: "중심 랜드마크가 한쪽을 크게 차지하고, 보조 랜드마크 둘이 뒤로 깊이를 달리해 놓이며, 모두 하나의 공유 지면으로 이어지고 전경 기둥이 화면을 감쌉니다"
       },
       seed: { city: "SEOUL", landmark: "Gyeongbokgung Palace main gate", season: "autumn", palette: "ochre", ground: "avenue", figures: "four", sky: "white", label: "cityTop", motion: "leaves", ratio: "4:5" }
     },
@@ -243,8 +251,8 @@
       caption: "바다가 있는 도시는 걷는 것만으로 좋다.",
       captions: ["바다가 있는 도시는 걷는 것만으로 좋다.", "다리 하나가 도시의 등뼈가 된다.", "여름은 해안도로에서 가장 길다."],
       scene: {
-        en: "the suspension towers of Gwangan Bridge dominate over calm water, Haeundae beach and Busan Tower hold the distance, walkers follow a seaside promenade",
-        ko: "잔잔한 바다 위로 광안대교의 주탑이 자리하고, 멀리 해운대 해변과 부산타워가 보입니다. 행인들이 바닷가 산책로를 따라 걷습니다"
+        en: "the focal landmark dominates over calm water, two supporting landmarks hold the distance, all joined on one shared ground and framed by a foreground post",
+        ko: "중심 랜드마크가 잔잔한 물 위로 크게 자리하고, 보조 랜드마크 둘이 먼 거리를 잡으며, 모두 하나의 공유 지면으로 이어지고 전경 기둥이 화면을 감쌉니다"
       },
       seed: { city: "BUSAN", landmark: "Gwangan Bridge", season: "summer", palette: "coral", ground: "riverside", figures: "couple", sky: "pale", label: "cityTop", motion: "breathe", ratio: "4:5" }
     },
@@ -257,8 +265,8 @@
       caption: "천 년은 아직도 길 위에 있다.",
       captions: ["천 년은 아직도 길 위에 있다.", "돌계단 하나에 시간이 앉아 있다.", "봄이 오면 절집도 들뜬다."],
       scene: {
-        en: "the stone stairway and gate of Bulguksa dominate, Cheomseongdae observatory and the pavilion of Donggung Palace rise behind, cherry trees line the lane",
-        ko: "불국사의 돌계단과 대문이 중심을 잡고, 뒤로 첨성대와 동궁과 월지의 누각이 솟습니다. 길 양옆으로 벚나무가 늘어섭니다"
+        en: "the focal temple gate dominates, two supporting landmarks rise behind it, all joined on one shared ground and framed by a foreground post",
+        ko: "중심 사찰 대문이 크게 자리하고, 보조 랜드마크 둘이 뒤로 솟으며, 모두 하나의 공유 지면으로 이어지고 전경 기둥이 화면을 감쌉니다"
       },
       seed: { city: "GYEONGJU", landmark: "Bulguksa temple gate and stone stairway", season: "spring", palette: "sage", ground: "alley", figures: "four", sky: "cream", label: "cityTop", motion: "leaves", ratio: "4:5" }
     },
@@ -271,8 +279,8 @@
       caption: "기와지붕이 겹치면 골목이 깊어진다.",
       captions: ["기와지붕이 겹치면 골목이 깊어진다.", "한옥의 처마가 길을 대신 덮는다.", "돌담을 따라 걷는 오후."],
       scene: {
-        en: "the tiled gate of Gyeonggijeon dominates, hanok roof eaves step down the alley and Omokdae pavilion sits on the hill behind, a stone lane leads through",
-        ko: "경기전의 기와 대문이 중심을 잡고, 한옥의 처마가 골목을 따라 계단처럼 이어지며, 뒤 언덕에는 오목대가 앉아 있습니다. 돌길이 그 사이를 지납니다"
+        en: "the focal shrine gate dominates, hanok eaves step down the alley and a pavilion sits on the hill behind, all joined on one shared ground and framed by a foreground post",
+        ko: "중심 사당 대문이 크게 자리하고, 한옥 처마가 골목을 따라 이어지며 뒤 언덕에 누각이 앉습니다. 모두 하나의 공유 지면으로 이어지고 전경 기둥이 화면을 감쌉니다"
       },
       seed: { city: "JEONJU", landmark: "Gyeonggijeon shrine gate", season: "autumn", palette: "ochre", ground: "alley", figures: "couple", sky: "white", label: "cityTop", motion: "pan", ratio: "4:5" }
     },
@@ -285,8 +293,8 @@
       caption: "돌담은 바람이 만든 글씨다.",
       captions: ["돌담은 바람이 만든 글씨다.", "섬의 길은 바다를 따라 휜다.", "노란 꽃이 돌담을 이긴다."],
       scene: {
-        en: "the Seongsan Ilchulbong tuff cone dominates across the water, a dol hareubang stone figure stands in the left foreground and the coastal grass of Seopjikoji sweeps the right, a low stone wall follows the path",
-        ko: "바다 건너 성산일출봉이 자리하고, 왼쪽 앞에는 돌하르방이 서 있으며, 오른쪽으로 섭지코지의 해안 풀이 길게 휩니다. 낮은 돌담이 길을 따라 이어집니다"
+        en: "the focal tuff cone dominates across the water, two supporting landmarks hold the foreground and distance, all joined on one shared ground and framed by a foreground post",
+        ko: "중심 화산 봉우리가 바다 건너 크게 자리하고, 보조 랜드마크 둘이 앞과 먼 거리를 잡으며, 모두 하나의 공유 지면으로 이어지고 전경 기둥이 화면을 감쌉니다"
       },
       seed: { city: "JEJU", landmark: "Seongsan Ilchulbong tuff cone", season: "summer", palette: "coral", ground: "riverside", figures: "four", sky: "pale", label: "cityTop", motion: "leaves", ratio: "4:5" }
     },
@@ -299,8 +307,8 @@
       caption: "겨울 호수는 조용히 도시를 품는다.",
       captions: ["겨울 호수는 조용히 도시를 품는다.", "소나무 길은 계절을 모른다.", "눈 앉은 기와가 제일 예쁘다."],
       scene: {
-        en: "Gyeongpodae pavilion sits above its lake in the middle distance, the gate of Ojukheon holds the left and a pine-lined beach road runs to the right, thin snow on the roofs",
-        ko: "중간 거리 호수 위로 경포대가 앉아 있고, 왼쪽에는 오죽헌의 대문, 오른쪽으로는 소나무가 늘어선 해변길이 이어집니다. 지붕에는 얇은 눈"
+        en: "the focal pavilion sits above its lake in the middle distance, two supporting landmarks hold the left and right, all joined on one shared ground and framed by a foreground post",
+        ko: "중심 누각이 중간 거리 호수 위에 앉고, 보조 랜드마크 둘이 좌우를 잡으며, 모두 하나의 공유 지면으로 이어지고 전경 기둥이 화면을 감쌉니다"
       },
       seed: { city: "GANGNEUNG", landmark: "Gyeongpodae pavilion", season: "winter", palette: "indigo", ground: "avenue", figures: "family", sky: "white", label: "cityTop", motion: "still", ratio: "4:5" }
     },
@@ -316,8 +324,8 @@
       captions: ["성을 돌면 도시가 한 장이 된다.", "돌담 하나에 시간이 새겨져 있다.", "판화처럼 남는 오후."],
       engrave: true,
       scene: {
-        en: "the stone gate Paldalmun and the long fortress wall of Hwaseong dominate, the tiled roofs of Hwaseong Haenggung and the pavilion Banghwasuryujeong rising behind on the hill, four tiny walkers on the curving stone path and gold autumn ginkgo at the left",
-        ko: "돌로 쌓은 팔달문과 길게 이어지는 화성 성곽이 중심을 잡고, 뒤 언덕으로 화성행궁의 기와지붕과 방화수류정 누각이 솟습니다. 굽은 성곽 돌길에 작은 행인 네 명, 왼쪽에는 금빛 가을 은행잎"
+        en: "the focal stone gate and long fortress wall dominate, two supporting landmarks rise behind on the hill, all joined on one shared ground and framed by a foreground post",
+        ko: "중심 돌 대문과 긴 성곽이 크게 자리하고, 보조 랜드마크 둘이 뒤 언덕으로 솟으며, 모두 하나의 공유 지면으로 이어지고 전경 기둥이 화면을 감쌉니다"
       },
       seed: { city: "SUWON", landmark: "Paldalmun gate and the stone fortress wall of Hwaseong", season: "autumn", palette: "pine", ground: "fortress", figures: "four", sky: "white", label: "cityTop", motion: "leaves", ratio: "4:5" }
     }
@@ -352,7 +360,7 @@
         return [
           `A collectible white-line wood-engraving city poster of ${city || "the city"}, ${ratio.en} on pure-white paper.`,
           `${H.cap(landmark)} dominant plus two recognisable supporting landmarks, united along ${ground.en}, close low oblique viewpoint with a timber or masonry post cropped at the foreground edge.`,
-          `${dark} for the main masses with white incised lines and rhythmic parallel cuts carved through them; ${acc} on a few surfaces and sparse planting; unprinted white sky.`,
+          `${H.cap(dark)} for the main masses with white incised lines and rhythmic parallel cuts carved through them; ${acc} on a few surfaces and sparse planting; unprinted white sky.`,
           `${H.cap(season.canopyEn)}. ${H.cap(figs.en)}.`,
           showLabel ? `Small uppercase "${city}" at the upper left; no other lettering, logos, signatures or watermarks.` : `No lettering, logos, signatures or watermarks.`
         ].join(" ");
@@ -360,7 +368,7 @@
 
       return [
         `A collectible white-line wood-engraving city poster — a hand-carved relief print pulled on pure-white paper. Not a photograph, not a 3D render, not a digital collage, not a watercolour.`,
-        `Subject: the city of ${city || "a city"}. Make ${landmark} dominant, and automatically choose two further landmarks that people recognise this city by, with contrasting architectural forms — a gate, a tower, a bridge, a palace roof, a pavilion.`,
+        `Subject: the city of ${city || "a city"}. Make ${landmark} dominant, and automatically choose two further landmarks this city is known for, with contrasting architectural forms — a gate, a tower, a bridge, a palace roof, a pavilion.`,
         `Composition: one large focal landmark and two subordinate ones, staggered in depth with varied scale, spacing and gentle overlaps. Unite them through believable ground, foundations and ${ground.en}. Avoid evenly spaced lineups, stacked skyline tiers and collage; keep every silhouette and proportion true to the building it comes from.`,
         `Viewpoint: close and low-oblique, as if standing just inside a locally appropriate covered passage — boldly crop one substantial timber or masonry post along a foreground edge and a small section of roof underside above, so the city is framed without hiding the landmarks. Let the floorboards or paving lead diagonally toward the focal entrance.`,
         `Ink and paper: pure white unprinted paper (#FFFFFF); the sky stays unprinted and takes at least a quarter of the frame. Two inks only — ${dark} for the main masses, and ${acc} kept to selected architectural surfaces, reflected light and sparse planting. The dark ink must remain a colour, never a neutral black, and the accent never covers more than a tenth of the sheet.`,
@@ -400,7 +408,7 @@
 
       return [
         `순백 종이에 손으로 새겨 찍은 화이트 라인 목판화 도시 포스터 — 사진도, 3D 렌더도, 디지털 콜라주도, 수채도 아닙니다.`,
-        `주제: ${city || "한 도시"}. ${landmark}${H.josa(landmark, "을", "를")} 중심으로 크게 두고, 그 도시에서 사람들이 알아볼 만한 랜드마크 두 곳을 자동으로 골라 옆에 세웁니다. 형태가 서로 대조되는 것으로 — 대문, 탑, 다리, 궁궐 지붕, 누각.`,
+        `주제: ${city || "한 도시"}. ${landmark}${H.josa(landmark, "을", "를")} 중심으로 크게 두고, 그 도시를 대표하는 랜드마크 두 곳을 자동으로 골라 옆에 세웁니다. 형태가 서로 대조되는 것으로 — 대문, 탑, 다리, 궁궐 지붕, 누각.`,
         `구도: 큰 중심 랜드마크 하나와 보조 둘을 깊이를 달리해 배치하고, 크기·간격·겹침을 조금씩 달리합니다. 셋은 믿을 만한 지면과 기단, 그리고 ${ground.ko}로 이어 붙입니다. 같은 간격의 줄 세우기, 층층이 쌓은 스카이라인, 콜라주는 피하고, 각 건물의 실루엣과 비례는 원래 건물 그대로 둡니다.`,
         `시점: 그 지역에 어울리는 지붕 있는 통로 안에서 본 것처럼 가깝고 낮은 사선. 전경 가장자리에 굵은 목재나 석재 기둥 하나를 과감히 잘라 넣고, 위쪽에는 지붕 아래면을 조금만 넣어 도시를 액자처럼 감싸되 랜드마크를 가리지 않습니다. 마루나 포장은 중심 입구를 향해 대각선으로 이끕니다.`,
         `잉크와 종이: 인쇄하지 않은 순백 종이(#FFFFFF). 하늘은 비워 두어 화면의 4분의 1 이상을 차지합니다. 잉크는 두 가지뿐 — 주요 덩어리에 ${dark}, 그리고 몇몇 건축 면과 반사광, 성긴 수목에만 ${acc}. 짙은 잉크는 반드시 색으로 읽혀야 하고 검정으로 죽지 않으며, 강조색은 종이의 10분의 1을 넘지 않습니다.`,
@@ -420,6 +428,7 @@
       const season = SEASONS[ctx.get("season").id];
       const ratio = ctx.get("ratio");
       const city = labelText(ctx.text("city"));
+      const showLabel = ctx.get("label").id === "cityTop" && city;
 
       if (ctx.brief) {
         return [
@@ -430,9 +439,9 @@
               ? `An almost imperceptible two percent push-in while one pedestrian takes a single step.`
               : motion.id === "still"
                 ? `The print holds completely still.`
-                : `Locked camera; only a few leaves drift across the unprinted white sky.`,
+                : `Locked camera; ${season.driftEn} across the unprinted white sky.`,
           `Ink masses, carved white lines and the white paper never boil or shift. First and last frame identical.`,
-          city ? `The only lettering is the city name already printed; no other text, no watermark.` : `No text, no watermark.`
+          showLabel ? `The only lettering is the city name already printed; no other text, no watermark.` : `No text, no watermark.`
         ].join(" ");
       }
 
@@ -445,11 +454,11 @@
             : `Camera: completely locked. No pan, no tilt, no zoom, no parallax, no focus change.`,
         motion.id === "still"
           ? `Movement: the print holds completely still, like a sheet of paper in a frame; at most the ink breathes by half a pixel.`
-          : `Movement: ${season.canopyEn} — three to eight leaves drift down across the unprinted white sky, each turning slowly and leaving the frame without a bounce.${motion.id === "breathe" ? " One pedestrian takes a single unhurried step." : ""}`,
+          : `Movement: ${season.canopyEn} — ${season.driftEn} across the unprinted white sky, each turning slowly and leaving the frame without a bounce.${motion.id === "breathe" && ctx.get("figures").id !== "none" ? " One pedestrian takes a single unhurried step." : ""}`,
         `Print behaviour: the carved white lines stay exactly where they are cut, the dark masses keep their edges, and the accent ink never spreads or brightens. No line re-cuts itself, no texture creeps across the paper.`,
         `Paper: the white stays exactly #FFFFFF in every frame, so the print never looks lit, graded or yellowed.`,
-        `Loop: the leaf drifts and the ground movement are timed to whole numbers inside six seconds; the last frame is identical to the first. No fade, no title card, no sound.`,
-        `Guardrails: no 3D, no lighting change, no moving shadows, no speed ramps, no new elements, and no added text beyond the single city name already printed.`
+        `Loop: the drifting particles and the ground movement are timed to whole numbers inside six seconds; the last frame is identical to the first. No fade, no title card, no sound.`,
+        `Guardrails: no 3D, no lighting change, no moving shadows, no speed ramps, no new elements, and no added text${showLabel ? " beyond the single city name already printed" : " of any kind"}.`
       ].filter(Boolean).join("\n\n");
     },
 
@@ -458,6 +467,7 @@
       const season = SEASONS[ctx.get("season").id];
       const ratio = ctx.get("ratio");
       const city = labelText(ctx.text("city"));
+      const showLabelKo = ctx.get("label").id === "cityTop" && city;
 
       if (ctx.brief) {
         return [
@@ -468,9 +478,9 @@
               ? `거의 느껴지지 않는 2퍼센트 푸시인, 행인 하나가 한 걸음 딛는 동안.`
               : motion.id === "still"
                 ? `판화가 완전히 멈춰 있습니다.`
-                : `카메라 고정, 잎 몇 장이 인쇄되지 않은 흰 하늘을 가로질러 내려옵니다.`,
+                : `카메라 고정, ${season.driftKo}이 인쇄되지 않은 흰 하늘을 가로지릅니다.`,
           `짙은 잉크 면·파인 흰 선·흰 종이는 끓거나 밀리지 않습니다. 첫 프레임과 마지막 프레임 동일.`,
-          city ? `글자는 이미 찍힌 도시 이름 하나뿐, 그 외 텍스트와 워터마크는 없습니다.` : `글자·워터마크 없음.`
+          showLabelKo ? `글자는 이미 찍힌 도시 이름 하나뿐, 그 외 텍스트와 워터마크는 없습니다.` : `글자·워터마크 없음.`
         ].join(" ");
       }
 
@@ -483,11 +493,11 @@
             : `카메라: 완전 고정. 팬·틸트·줌·시차 이동·포커스 변화 없음.`,
         motion.id === "still"
           ? `움직임: 액자 속 종이처럼 판화가 완전히 멈춰 있고, 기껏해야 잉크가 반 픽셀 숨 쉬는 정도입니다.`
-          : `움직임: ${season.canopyKo} — 잎 서너 장에서 여덟 장이 인쇄되지 않은 흰 하늘을 가로질러 내려옵니다. 각각 천천히 돌며 튀지 않고 화면 밖으로 나갑니다.${motion.id === "breathe" ? " 행인 하나가 서두르지 않고 한 걸음 딛습니다." : ""}`,
+          : `움직임: ${season.canopyKo} — ${season.driftKo}. 각각 천천히 돌며 튀지 않고 화면 밖으로 나갑니다.${motion.id === "breathe" && ctx.get("figures").id !== "none" ? " 행인 하나가 서두르지 않고 한 걸음 딛습니다." : ""}`,
         `판화의 성질: 파인 흰 선은 새겨진 자리에 그대로 있고 짙은 면은 가장자리를 지킵니다. 강조색 잉크는 번지거나 밝아지지 않습니다. 선이 다시 새겨지거나 종이 위로 질감이 기어오지 않습니다.`,
         `종이: 흰색은 모든 프레임에서 정확히 #FFFFFF — 조명이 비치거나 보정되거나 누렇게 뜬 느낌이 없습니다.`,
-        `루프: 낙엽의 흐름과 지면의 움직임이 6초 안에 정수로 들어가 마지막 프레임이 첫 프레임과 같습니다. 페이드·타이틀 카드·소리는 없습니다.`,
-        `가드레일: 3D·조명 변화·그림자 이동·속도 램프·새 요소·추가 글자를 금지합니다. 이미 찍힌 도시 이름 한 줄 외에는 아무 글자도 넣지 않습니다.`
+        `루프: 떨어지는 것들의 흐름과 지면의 움직임이 6초 안에 정수로 들어가 마지막 프레임이 첫 프레임과 같습니다. 페이드·타이틀 카드·소리는 없습니다.`,
+        `가드레일: 3D·조명 변화·그림자 이동·속도 램프·새 요소·추가 글자를 금지합니다. ${showLabelKo ? "이미 찍힌 도시 이름 한 줄 외에는 아무 글자도 넣지 않습니다." : "글자는 아무것도 넣지 않습니다."}`
       ].filter(Boolean).join("\n\n");
     }
   };
@@ -615,7 +625,7 @@
           return [
             `A decorative contemporary pen-and-ink city poster of ${city || "the city"}, ${ratio.en}, pure-white paper.`,
             `${H.cap(landmark)} dominant, plus two recognizable supporting landmarks automatically chosen for the city, united along ${ground.en}.`,
-            season.canopyEn + ".",
+            H.cap(season.canopyEn) + ".",
             `Supple dark-blue pen contours, rhythmic architectural linework, gentle flattening of perspective, generous white sky. ${H.cap(pal.en)} as flat colour on 25–35% of the area, stylized botanical shapes.`,
             `${H.cap(figs.en)}.`,
             `${H.cap(sceneEn)}.`,
@@ -625,13 +635,15 @@
 
         return [
           `A decorative contemporary pen-and-ink city poster — a printed travel poster, drawn entirely by hand in ink on pure-white paper, not a photograph and not a 3D render.`,
-          `Subject: ${city ? `the city of ${city}` : "a city"}. Make ${landmark} dominant, and automatically choose two further landmarks that people would recognize this city by, placing them as distinct supporting shapes rather than a dense skyline.`,
+          `Subject: ${city ? `the city of ${city}` : "a city"}. Make ${landmark} dominant, and automatically choose two further landmarks this city is known for, placing them as distinct supporting shapes rather than a dense skyline.`,
           `Composition: unite the three along ${ground.en}. Use an asymmetric eye-level approach, let one curved path guide the eye toward the focal entrance, and connect all buildings through one shared ground plane and a single horizontal flow. Vary height, spacing and gentle overlaps; keep each supporting silhouette clearly readable; avoid stacked skyline tiers.`,
           `Line: every form is drawn with the same supple dark-blue pen (#334C7A), a contour of 0.4–0.8 px whose weight barely changes. Draw architectural rhythm — roof tiles, window mullions, railings, stone joints — as evenly repeated linework at the same measurement. Add selective decorative patterning: dots for stone, short parallel strokes for shadow, water drawn as a few rhythmic horizontals. No wide-area cross-hatching.`,
-          `Foliage: ${season.canopyEn}. Draw the leaves as decorative shapes repeated in small clusters, shrubs as soft scalloped masses, trunks and branches as clean tapering lines.`,
-          `Colour: ${pal.en}. The colour is flat printing ink, laid only on 25 to 35 percent of the area — roofs, foliage, ground pattern, a few coat sleeves. No gradients, no watercolour bleed, no rendering, no highlight; colour fields are separated from one another by the ink line.`,
+          `Foliage: ${season.canopyEn}. Draw the trees as decorative shapes — leaf clusters wherever there are leaves, shrubs as soft scalloped masses, trunks and branches as clean tapering lines.`,
+          `Colour: ${pal.en}. The colour is flat printing ink, laid only on 25 to 35 percent of the area — roofs, foliage, ground pattern${ctx.get("figures").id === "none" ? "" : ", a few coat sleeves"}. No gradients, no watercolour bleed, no rendering, no highlight; colour fields are separated from one another by the ink line.`,
           `Sky and paper: ${sky.en}. The paper's edge is nowhere drawn: no border, no frame, no vignette, no paper texture.`,
-          `Figures: ${figs.en}. Faces are left blank — posture and coat colour carry them. Four or fewer, small in the composition, walking along the path.`,
+          ctx.get("figures").id === "none"
+            ? `Figures: ${figs.en}.`
+            : `Figures: ${figs.en}. Faces are left blank — posture and coat colour carry them. Four or fewer, small in the composition, walking along the path.`,
           `Lettering: ${showLabel ? `set the word "${city}" in small uppercase sans-serif at the upper left, Regular or Medium weight, restrained letter-spacing, ample clearance; keep every other inscription blank.` : `none at all; keep every sign and plaque blank.`}`,
           `Scene direction: ${H.cap(H.stripDot(sceneEn))}.`,
           `Mood: calm, optimistic, a little nostalgic — the poster you would buy at the city's own museum shop, printed in two or three inks.`,
@@ -671,13 +683,15 @@
 
         return [
           `순백 종이 위에 펜으로 그린 현대적 장식 도시 포스터 — 사진도 3D도 아닌, 손으로 그린 인쇄용 여행 포스터입니다.`,
-          `주제: ${city || "그 도시"}. ${landmark}${H.josa(landmark, "을", "를")} 중심으로 크게 두고, 그 도시에서 사람들이 알아볼 만한 랜드마크 두 곳을 자동으로 골라 옆에 배치합니다. 빽빽한 스카이라인 대신 각각 또렷한 형태로 세웁니다.`,
+          `주제: ${city || "그 도시"}. ${landmark}${H.josa(landmark, "을", "를")} 중심으로 크게 두고, 그 도시를 대표하는 랜드마크 두 곳을 자동으로 골라 옆에 배치합니다. 빽빽한 스카이라인 대신 각각 또렷한 형태로 세웁니다.`,
           `구도: 셋을 ${ground.ko}로 이어 붙입니다. 눈높이의 비대칭 구도를 쓰고, 곡선길 하나가 시선을 중심 입구로 끌고 가게 합니다. 모든 건물은 하나의 공유 지면과 하나의 수평 흐름으로 연결합니다. 높이·간격·겹침을 조금씩 달리하고, 보조 실루엣은 서로 구분되게 두며, 스카이라인을 층층이 쌓지 않습니다.`,
           `선: 모든 형태를 같은 짙은 남색 펜(#334C7A) 하나로, 굵기가 거의 변하지 않는 0.4~0.8px 윤곽선으로 그립니다. 기와·창살·난간·돌 이음선 같은 건축의 리듬은 같은 치수로 반복해 그립니다. 장식적인 패턴을 절제해 더합니다 — 돌에는 점, 그림자에는 짧은 평행획, 물에는 리듬 있는 가로획 몇 줄. 넓은 면의 해칭은 넣지 않습니다.`,
-          `식생: ${season.canopyKo}. 잎은 작은 무리로 반복되는 장식 도형으로, 관목은 부드러운 물결 덩어리로, 줄기와 가지는 깔끔하게 가늘어지는 선으로 그립니다.`,
-          `색: ${pal.ko}. 색은 물감이 아니라 플랫한 인쇄 잉크이며, 면적의 25~35%에만 — 지붕, 잎, 바닥 패턴, 몇 벌의 코트 소매 — 얹습니다. 그라데이션도 수채 번짐도 명암 묘사도 하이라이트도 없고, 색면은 펜선으로 서로 끊깁니다.`,
+          `식생: ${season.canopyKo}. 나무는 장식 도형으로 그립니다 — 잎이 있는 곳은 작은 무리의 잎으로, 관목은 부드러운 물결 덩어리로, 줄기와 가지는 깔끔하게 가늘어지는 선으로.`,
+          `색: ${pal.ko}. 색은 물감이 아니라 플랫한 인쇄 잉크이며, 면적의 25~35%에만 — 지붕, 잎, 바닥 패턴${ctx.get("figures").id === "none" ? "" : ", 몇 벌의 코트 소매"} — 얹습니다. 그라데이션도 수채 번짐도 명암 묘사도 하이라이트도 없고, 색면은 펜선으로 서로 끊깁니다.`,
           `하늘과 종이: ${sky.ko}. 종이의 경계는 어디에도 그리지 않습니다 — 테두리도 액자도 비네팅도 종이 질감도 없습니다.`,
-          `인물: ${figs.ko}. 얼굴은 비워 두고 자세와 코트 색으로만 표현합니다. 네 명 이하로 작게, 길을 따라 걷게 합니다.`,
+          ctx.get("figures").id === "none"
+            ? `인물: ${figs.ko}.`
+            : `인물: ${figs.ko}. 얼굴은 비워 두고 자세와 코트 색으로만 표현합니다. 네 명 이하로 작게, 길을 따라 걷게 합니다.`,
           labelLine,
           `장면 지시: ${H.stripDot(sceneKo)}.`,
           `분위기: 차분하고 밝으며 조금은 그리운 — 그 도시 미술관 상점에서 두세 가지 잉크로 찍어 팔 법한 포스터.`,
@@ -692,6 +706,8 @@
         const motion = ctx.get("motion");
         const ratio = ctx.get("ratio");
         const city = labelText(ctx.text("city"));
+        const showLabel = ctx.get("label").id === "cityTop" && city;
+        const noPeople = ctx.get("figures").id === "none";
 
         if (ctx.brief) {
           return [
@@ -699,12 +715,12 @@
             motion.id === "pan"
               ? `The whole poster slides sideways a few percent like a camera passing a printed board; the linework stays rigid.`
               : motion.id === "breathe"
-                ? `An almost imperceptible 2% push-in while one pedestrian takes a single step.`
+                ? `An almost imperceptible 2% push-in${noPeople ? "" : " while one pedestrian takes a single step"}.`
                 : motion.id === "still"
                   ? `The poster stays completely still, like a print on a wall.`
-                  : `Locked camera; only the foliage stirs and a few leaves drift across the white sky.`,
+                  : `Locked camera; only the foliage stirs and ${season.driftEn}.`,
             `Ink lines, flat fills and the white paper never shift or flicker. First and last frame identical.`,
-            city ? `The only lettering is the city name already in the artwork; no other text, no watermark.` : `No text, no watermark.`
+            showLabel ? `The only lettering is the city name already in the artwork; no other text, no watermark.` : `No text, no watermark.`
           ].join(" ");
         }
 
@@ -717,11 +733,13 @@
               : `Camera: completely locked. No pan, no tilt, no zoom, no parallax, no focus change.`,
           motion.id === "still"
             ? `Movement: the drawing holds still like a print on a wall — at most a pressure shift of half a pixel in the ink, like paper breathing in a frame.`
-            : `Movement: ${season.canopyEn} — the foliage stirs by one or two pixels in a slow wave, and three to eight leaves or petals drift down across the white sky, each turning slowly and landing or leaving the frame without a bounce.${motion.id === "breathe" ? " One pedestrian takes a single unhurried step." : ""}`,
-          `Figures and architecture: the buildings, railings, paths and people stay rigid — no line boil beyond half a pixel, no flicker in the ink.`,
+            : `Movement: ${season.canopyEn} — the foliage stirs by one or two pixels in a slow wave, and ${season.driftEn}, each turning slowly and landing or leaving the frame without a bounce.${motion.id === "breathe" && !noPeople ? " One pedestrian takes a single unhurried step." : ""}`,
+          noPeople
+            ? `Architecture: the buildings, railings and paths stay rigid — no line boil beyond half a pixel, no flicker in the ink.`
+            : `Figures and architecture: the buildings, railings, paths and people stay rigid — no line boil beyond half a pixel, no flicker in the ink.`,
           `Colour: the flat fills do not brighten, shift hue or bleed, and the white paper stays exactly #FFFFFF in every frame so the poster never looks lit.`,
-          `Loop: the leaf drifts and the ground movement are timed to whole numbers inside six seconds; the last frame is identical to the first and the loop restarts invisibly. No fade, no title card, no logo, no sound.`,
-          `Guardrails: no 3D, no lighting change, no shadows moving, no camera shake, no speed ramps, no new elements, and no added text beyond the single city name already drawn.`
+          `Loop: the drifting particles and the ground movement are timed to whole numbers inside six seconds; the last frame is identical to the first and the loop restarts invisibly. No fade, no title card, no logo, no sound.`,
+          `Guardrails: no 3D, no lighting change, no shadows moving, no camera shake, no speed ramps, no new elements, and no added text${showLabel ? " beyond the single city name already drawn" : " of any kind"}.`
         ].join("\n\n");
       },
 
@@ -731,6 +749,8 @@
         const motion = ctx.get("motion");
         const ratio = ctx.get("ratio");
         const city = labelText(ctx.text("city"));
+        const showLabelKo = ctx.get("label").id === "cityTop" && city;
+        const noPeopleKo = ctx.get("figures").id === "none";
 
         if (ctx.brief) {
           return [
@@ -738,12 +758,12 @@
             motion.id === "pan"
               ? `포스터 전체가 인쇄판 앞을 지나가는 카메라처럼 몇 퍼센트 옆으로 흐르고, 선화는 단단히 고정됩니다.`
               : motion.id === "breathe"
-                ? `거의 느껴지지 않는 2퍼센트 푸시인, 행인 하나가 한 걸음 딛는 동안.`
+                ? `거의 느껴지지 않는 2퍼센트 푸시인${noPeopleKo ? "" : ", 행인 하나가 한 걸음 딛는 동안"}.`
                 : motion.id === "still"
                   ? `벽에 걸린 인쇄물처럼 완전히 고정됩니다.`
-                  : `카메라 고정, 수관만 흔들리고 잎 몇 장이 흰 하늘을 가로질러 내려옵니다.`,
+                  : `카메라 고정, 수관만 흔들리고 ${season.driftKo}.`,
             `펜선·플랫 채색·흰 종이는 흔들리거나 깜빡이지 않습니다. 첫 프레임과 마지막 프레임 동일.`,
-            city ? `글자는 그림 안의 도시 이름 하나뿐, 그 외 텍스트와 워터마크는 없습니다.` : `글자·워터마크 없음.`
+            showLabelKo ? `글자는 그림 안의 도시 이름 하나뿐, 그 외 텍스트와 워터마크는 없습니다.` : `글자·워터마크 없음.`
           ].join(" ");
         }
 
@@ -756,11 +776,13 @@
               : `카메라: 완전 고정. 팬·틸트·줌·시차 이동·포커스 변화 없음.`,
           motion.id === "still"
             ? `움직임: 벽에 걸린 인쇄물처럼 그림이 멈춰 있습니다. 액자 속 종이가 숨 쉬듯 잉크가 반 픽셀 이내로 아주 미세하게 흔들리는 정도.`
-            : `움직임: ${season.canopyKo} — 수관이 1~2px의 느린 파동으로 흔들리고, 잎·꽃잎 서너 장에서 여덟 장이 흰 하늘을 가로질러 내려옵니다. 각각 천천히 돌며 튀지 않고 바닥에 닿거나 화면 밖으로 나갑니다.${motion.id === "breathe" ? " 행인 하나가 서두르지 않고 한 걸음 딛습니다." : ""}`,
-          `인물과 건축: 건물·난간·길·사람은 단단히 고정됩니다. 선이 반 픽셀 넘게 끓거나 잉크가 깜빡이지 않습니다.`,
+            : `움직임: ${season.canopyKo} — 수관이 1~2px의 느린 파동으로 흔들리고, ${season.driftKo}. 각각 천천히 돌며 튀지 않고 바닥에 닿거나 화면 밖으로 나갑니다.${motion.id === "breathe" && !noPeopleKo ? " 행인 하나가 서두르지 않고 한 걸음 딛습니다." : ""}`,
+          noPeopleKo
+            ? `건축: 건물·난간·길은 단단히 고정됩니다. 선이 반 픽셀 넘게 끓거나 잉크가 깜빡이지 않습니다.`
+            : `인물과 건축: 건물·난간·길·사람은 단단히 고정됩니다. 선이 반 픽셀 넘게 끓거나 잉크가 깜빡이지 않습니다.`,
           `색: 플랫 채색은 밝아지거나 색상이 변하거나 번지지 않고, 흰 종이는 모든 프레임에서 정확히 #FFFFFF — 포스터에 조명이 비치는 느낌이 없습니다.`,
-          `루프: 낙엽의 흐름과 지면의 움직임이 6초 안에 정수로 들어가 마지막 프레임이 첫 프레임과 같고, 반복이 보이지 않습니다. 페이드·타이틀 카드·로고·소리는 없습니다.`,
-          `가드레일: 3D·조명 변화·그림자 이동·카메라 흔들림·속도 램프·새 요소·추가 글자를 금지합니다. 이미 그려진 도시 이름 한 줄 외에는 아무 글자도 넣지 않습니다.`
+          `루프: 떨어지는 것들의 흐름과 지면의 움직임이 6초 안에 정수로 들어가 마지막 프레임이 첫 프레임과 같고, 반복이 보이지 않습니다. 페이드·타이틀 카드·로고·소리는 없습니다.`,
+          `가드레일: 3D·조명 변화·그림자 이동·카메라 흔들림·속도 램프·새 요소·추가 글자를 금지합니다. ${showLabelKo ? "이미 그려진 도시 이름 한 줄 외에는 아무 글자도 넣지 않습니다." : "글자는 아무것도 넣지 않습니다."}`
         ].join("\n\n");
       }
     },
