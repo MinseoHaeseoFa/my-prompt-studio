@@ -515,10 +515,10 @@
         return [
           `A macro photograph of ${pair ? "handcrafted miniature figurines" : "a handcrafted miniature figurine"} standing in a tabletop set — ${pair ? "they should look like real objects, sculpted by hand and photographed with a macro lens" : "it should look like a real object, sculpted by hand and photographed with a macro lens"}, not like a 3D render of a cartoon character.`,
           `${pair ? "The figures" : "The figure"}: ${fig.en}. ${pair ? "Each body is smooth matte clay or resin with no gloss, no human pores, no stubble and no skin texture; the surfaces read as finely sanded sculpture. Each face carries crisp but soft contours — a defined brow, a small nose, a sculpted mouth with a faint closed smile — and the eyes are natural-sized glass beads with one tiny catchlight each and a distinctly dark iris rim. Hair is sculpted strand by strand and reads slightly matte, never shiny plastic." : "The whole body is smooth matte clay or resin with no gloss, no human pores, no stubble and no skin texture; the surface reads as finely sanded sculpture. The face carries crisp but soft contours — a defined brow, a small nose, a sculpted mouth with a faint closed smile — and the eyes are natural-sized glass beads with one tiny catchlight each and a distinctly dark iris rim. Hair is sculpted strand by strand and reads slightly matte, never shiny plastic."}`,
-          `Clothing: ${outfit.en}. The fabric must look like real cloth shrunk to miniature — visible knit or twill weave, tiny stitched seams, small buttons, natural creases only where the body bends, and sleeves or hems a touch too big. No printed texture, no painted-on stripes, no fuzzy felt.`,
+          `Clothing: ${pair ? "both in " + outfit.en : outfit.en}. The fabric must look like real cloth shrunk to miniature — visible knit or twill weave, tiny stitched seams, small buttons, natural creases only where the body bends, and sleeves or hems a touch too big. No printed texture, no painted-on stripes, no fuzzy felt.`,
           `Prop: ${prop.en}. Companion: ${comp.en}. Crowd: ${crowd.en}.`,
           `Set and light: ${pal.en}. ${H.cap(light.en)}. The set is a seamless tabletop sweep with no horizon line, no visible wall seam, no floor texture and one short soft shadow under the feet. Background objects fall away into darkness or bloom into round bokeh.`,
-          `Lens and framing: ${shot.en}, ${ratio.en}. Shot on a 90–100 mm macro lens at about f/2.8, focus plane on the eyes and hands only, the rest of the figure softening by the feet and the background dissolving completely. A little chromatic warmth, gentle highlight roll-off, and fine 35 mm film grain over the whole frame.`,
+          `Lens and framing: ${pair ? shot.en.replace(/\bthe figure\b/g, "the two figures") : shot.en}, ${ratio.en}. Shot on a 90–100 mm macro lens at about f/2.8, focus plane on the eyes and hands only, the rest of the ${pair ? "figures" : "figure"} softening by the feet and the background dissolving completely. A little chromatic warmth, gentle highlight roll-off, and fine 35 mm film grain over the whole frame.`,
           `Scene direction: ${H.cap(H.stripDot(sceneEn))}.`,
           `Mood: a quiet, slightly comic human moment told with a tiny handmade object — tender, cinematic, never cute for its own sake and never toy-advertising shiny.`,
           `Output: one still photograph, ${ratio.en}, high resolution, natural photographic finish, no illustration line, no painterly strokes.`,
@@ -554,11 +554,11 @@
         return [
           `탁자 위 세트에 세워 둔 수제 미니어처 인형${pairKo ? " 둘" : ""}을 매크로 렌즈로 찍은 사진. 3D로 렌더링한 만화 캐릭터가 아니라, 손으로 빚어 실제로 촬영한 사물처럼 보여야 합니다.`,
           `인형: ${fig.ko}. ${pairKo ? "각 인형의 몸 전체는" : "몸 전체는"} 광택 없는 무광 점토나 레진이며, 사람의 모공·수염자국·피부 결이 전혀 없고 곱게 사포질한 조각처럼 읽힙니다. ${pairKo ? "얼굴은 각각 또렷하되 부드러운 윤곽 — 눈썹 능선, 작은 코, 살짝 다문 입과 희미한 미소 — 이고, 눈은 자연 크기의 유리알로 각각 작은 반사광 한 점과 진한 홍채 테두리가 있습니다. 머리카락은 한 올씩 조각되어 살짝 무광이며 플라스틱처럼 번들거리지 않습니다." : "얼굴은 또렷하되 부드러운 윤곽 — 눈썹 능선, 작은 코, 살짝 다문 입과 희미한 미소 — 이고, 눈은 자연 크기의 유리알로 각각 작은 반사광 한 점과 진한 홍채 테두리가 있습니다. 머리카락은 한 올씩 조각되어 살짝 무광이며 플라스틱처럼 번들거리지 않습니다."}`,
-          `옷: ${outfit.ko}. 옷감은 실제 천을 축소해 지은 것처럼 보여야 합니다 — 니트·능직의 결, 작은 꿰맨 실밥, 작은 단추, 몸이 굽는 곳에만 자연스럽게 잡힌 주름, 몸보다 살짝 큰 소매와 기장. 인쇄한 질감, 칠해 넣은 줄무늬, 보송한 펠트는 금지입니다.`,
+          `옷: ${pairKo ? "두 인형 모두 " + outfit.ko : outfit.ko}. 옷감은 실제 천을 축소해 지은 것처럼 보여야 합니다 — 니트·능직의 결, 작은 꿰맨 실밥, 작은 단추, 몸이 굽는 곳에만 자연스럽게 잡힌 주름, 몸보다 살짝 큰 소매와 기장. 인쇄한 질감, 칠해 넣은 줄무늬, 보송한 펠트는 금지입니다.`,
           `소품: ${prop.ko}. 동반 동물: ${comp.ko}. 배경 사람: ${crowd.ko}.`,
           `세트와 빛: ${pal.ko}. ${light.ko}. 세트는 지평선도 벽 이음새도 바닥 질감도 없는 이음새 없는 배경이고, 발밑에는 짧고 부드러운 그림자 하나뿐입니다. 뒤쪽 사물은 어둠으로 가라앉거나 동그란 보케로 번집니다.`,
-          `렌즈와 구도: ${shot.ko}. ${ratio.ko}. 90~100mm 매크로 렌즈, f/2.8 정도 — 초점면은 눈과 손끝에만 맞고 발끝부터 조금씩 풀리며 배경은 완전히 사라집니다. 따뜻한 색 편향, 부드러운 하이라이트 롤오프, 화면 전체에 고운 35mm 필름 그레인.`,
-          `장면 지시: ${H.stripDot(sceneKo)}.`,
+          `렌즈와 구도: ${pairKo ? shot.ko.replace(/인형은/g, "두 인형은").replace(/인형이/g, "두 인형이") : shot.ko}. ${ratio.ko}. 90~100mm 매크로 렌즈, f/2.8 정도 — 초점면은 눈과 손끝에만 맞고 발끝부터 조금씩 풀리며 배경은 완전히 사라집니다. 따뜻한 색 편향, 부드러운 하이라이트 롤오프, 화면 전체에 고운 35mm 필름 그레인.`,
+          `장면 지시: ${H.stripDot(pairKo ? sceneKo.replace(/^인형/, "두 인형") : sceneKo)}.`,
           `분위기: 작은 수제 인형으로 말하는 조용하고 약간 웃긴 사람의 순간 — 다정하고 영화 같되, 귀여움만 앞세우지 않고 장난감 광고처럼 번들거리지 않습니다.`,
           `출력: 정지 사진 한 장, ${ratio.ko}, 고해상도, 자연스러운 사진 마감. 일러스트 선이나 붓터치는 없습니다.`,
           `금지: 사람 피부 질감, 플라스틱·비닐 광택, 펠트·벨벳 솜인형, 애니메이션 눈, 과장되게 큰 눈, 인형 관절 이음선, 3D CGI 느낌, 만화 외곽선, 평면 벡터 셰이딩, 형광 과채도, 모션 블러, 과한 비네팅, 먼지·스크래치, 팔다리 개수 오류, 손 왜곡, 모든 글자, 그리고 날짜·서명·워터마크·로고·@ 계정명.`
@@ -573,38 +573,42 @@
         const ratio = ctx.get("ratio");
         const hasCompanion = ctx.get("companion").id !== "none";
         const crowdEmpty = ctx.get("crowd").id === "empty";
+        const pair = ctx.get("figure").id === "pair";
+        const figEn = pair ? "figures" : "figure";
+        const figPoss = pair ? "figures'" : "figure's";
+        const walkVerb = pair ? "walk" : "walks";
 
-        const walkBlock = `Gait: a real eight-phase walk — contact, down, passing, up, then contact on the other foot. The heel plants and stays locked to the ground through the whole stance, the toe peels off last, and the body bobs no more than 1.5 px. Arms counter-swing, the coat hem and hair lag a frame behind.${hasCompanion ? " " + comp.gaitEn : ""}`;
+        const walkBlock = `Gait: a real eight-phase walk — contact, down, passing, up, then contact on the other foot. ${pair ? "Each heel plants and stays locked to the ground through the whole stance, each toe peels off last, and each body bobs no more than 1.5 px. Their arms counter-swing, the coat hems and hair lag a frame behind." : "The heel plants and stays locked to the ground through the whole stance, the toe peels off last, and the body bobs no more than 1.5 px. Arms counter-swing, the coat hem and hair lag a frame behind."}${hasCompanion ? " " + comp.gaitEn : ""}`;
 
-        const turnBlock = `Turn: the figure slows over three shorter steps, stops with both feet together, and then the shoulders rotate about 70 degrees while the head follows two frames later. The chin lifts slightly, the glass eyes find the lens, and the mouth corner rises by a single pixel. Nothing else in the frame turns.`;
+        const turnBlock = `Turn: ${pair ? "the two figures slow over three shorter steps, stop with both feet together, and then their shoulders rotate about 70 degrees while their heads follow two frames later. Their chins lift slightly, the glass eyes find the lens, and the mouth corners rise by a single pixel." : "the figure slows over three shorter steps, stops with both feet together, and then the shoulders rotate about 70 degrees while the head follows two frames later. The chin lifts slightly, the glass eyes find the lens, and the mouth corner rises by a single pixel."} Nothing else in the frame turns.`;
 
         if (ctx.brief) {
           return [
-            `6-second seamless loop at 24 fps, ${ratio.en}, macro photograph of the same handmade miniature figurine — real object, real light, shallow depth of field.`,
+            `6-second seamless loop at 24 fps, ${ratio.en}, macro photograph of the same handmade miniature ${pair ? "figurines" : "figurine"} — real object, real light, shallow depth of field.`,
             motion.id === "tracking"
-              ? `Camera trucks sideways at the figure's walking pace; the figure stays centred while the set slides past behind.`
+              ? `Camera trucks sideways at the ${figPoss} walking pace; the ${figEn} ${pair ? "stay" : "stays"} centred while the set slides past behind.`
               : motion.id === "walk"
-                ? `Locked camera; only the figure walks, ${crowdEmpty ? "the empty set" : "the ground and the blurred crowd"} sliding behind.`
+                ? `Locked camera; only the ${figEn} ${walkVerb}, ${crowdEmpty ? "the empty set" : "the ground and the blurred crowd"} sliding behind.`
                 : motion.id === "turn"
-                  ? `Locked camera; the figure walks, slows, stops and turns its head to the lens.`
-                  : `Locked camera; the figure barely moves, only breathing and light.`,
+                  ? `Locked camera; the ${figEn} ${walkVerb}, ${pair ? "slow" : "slows"}, ${pair ? "stop and turn their heads" : "stops and turns its head"} to the lens.`
+                  : `Locked camera; the ${figEn} barely ${pair ? "move" : "moves"}, only breathing and light.`,
             crowdEmpty ? `The set behind stays completely empty and soft.` : `${H.cap(crowd.short)} in soft bokeh.`,
             `First frame identical to the last, no morphing, no zoom snap, no text, no watermark.`
           ].join(" ");
         }
 
         return [
-          `Animate the still macro photograph into a 6-second seamless loop at 24 fps — a real handcrafted figurine on a tabletop set, lit and shot like a tiny film.`,
+          `Animate the still macro photograph into a 6-second seamless loop at 24 fps — ${pair ? "real handcrafted figurines" : "a real handcrafted figurine"} on a tabletop set, lit and shot like a tiny film.`,
           motion.id === "tracking"
-            ? `Camera: a slow lateral truck at exactly the figure's walking speed, about 1.2 frame-widths across the whole loop, perfectly steady on a slider with no handheld sway. The figure stays centred; ${crowdEmpty ? "the backdrop slides past behind it" : "the backdrop and the blurred crowd slide past behind it"}.`
+            ? `Camera: a slow lateral truck at exactly the ${figPoss} walking speed, about 1.2 frame-widths across the whole loop, perfectly steady on a slider with no handheld sway. The ${figEn} ${pair ? "stay" : "stays"} centred; ${crowdEmpty ? `the backdrop slides past behind ${pair ? "them" : "it"}` : `the backdrop and the blurred crowd slide past behind ${pair ? "them" : "it"}`}.`
             : `Camera: completely locked on a tripod. No pan, no tilt, no zoom, no rack focus, no parallax drift, no handheld sway.`,
           motion.id === "still"
-            ? `Figure: standing still, only a slow breath — the chest rises about 1 px over three seconds and settles. One blink around the two-second mark, the eyelids closing over the glass eyes in four frames.`
+            ? `${pair ? "Figures: standing still, only a slow breath each — the chests rise about 1 px over three seconds and settle. One blink around the two-second mark, the eyelids closing over the glass eyes in four frames." : "Figure: standing still, only a slow breath — the chest rises about 1 px over three seconds and settles. One blink around the two-second mark, the eyelids closing over the glass eyes in four frames."}`
             : walkBlock,
           motion.id === "turn" ? turnBlock : "",
           crowdEmpty
-            ? `Background: ${crowd.en}. Nothing moves behind the figure except a slow drift of light and bokeh across the empty backdrop.`
-            : `Background: ${crowd.en}. They move in slow, continuous parallax, already soft and out of focus, never resolving into faces, never crossing in front of the figure's face.`,
+            ? `Background: ${crowd.en}. Nothing moves behind the ${figEn} except a slow drift of light and bokeh across the empty backdrop.`
+            : `Background: ${crowd.en}. They move in slow, continuous parallax, already soft and out of focus, never resolving into faces, never crossing in front of the ${figPoss} ${pair ? "faces" : "face"}.`,
           `Focus and optics: the focus plane stays locked on the eyes with no hunting. Background bokeh circles may drift by a few pixels as the set moves; the exposure and colour temperature stay absolutely constant.`,
           `Texture and light: keep the matte clay surface, the fabric weave and the fine film grain identical in every frame. The rim light does not flicker, the shadows do not crawl, and no specular plastic highlight appears.`,
           `Loop: the walk cycle${crowdEmpty ? "" : " and the crowd drift"} ${crowdEmpty ? "is" : "are"} timed to whole numbers inside six seconds, so the last frame matches the first exactly. No fade, no title card, no logo, no sound.`,
@@ -619,40 +623,42 @@
         const ratio = ctx.get("ratio");
         const hasCompanion = ctx.get("companion").id !== "none";
         const crowdEmpty = ctx.get("crowd").id === "empty";
+        const pair = ctx.get("figure").id === "pair";
+        const figKo = pair ? "두 인형" : "인형";
 
         const walkBlock = `보행: 진짜 8동작 사이클 — contact, down, passing, up, 그리고 반대발 contact. 뒤꿈치가 땅에 닿으면 딛는 동안 그대로 고정되고 발끝이 마지막에 떨어집니다. 몸의 상하 흔들림은 1.5px을 넘지 않고, 팔은 반대로 흔들리며 코트 자락과 머리카락은 한 프레임 늦게 따라옵니다.${hasCompanion ? " " + comp.gaitKo : ""}`;
 
-        const turnBlock = `돌아보기: 인형이 세 걸음을 짧게 디뎌 속도를 줄이고 두 발을 모은 뒤, 어깨가 약 70도 돌아가고 고개는 두 프레임 늦게 따라옵니다. 턱을 살짝 들어 유리알 눈이 렌즈를 찾고, 입꼬리가 1px 올라갑니다. 화면의 다른 것은 돌지 않습니다.`;
+        const turnBlock = `돌아보기: ${figKo}이 세 걸음을 짧게 디뎌 속도를 줄이고 두 발을 모은 뒤, 어깨가 약 70도 돌아가고 고개는 두 프레임 늦게 따라옵니다. 턱을 살짝 들어 유리알 눈이 렌즈를 찾고, 입꼬리가 1px 올라갑니다. 화면의 다른 것은 돌지 않습니다.`;
 
         if (ctx.brief) {
           return [
-            `${ratio.ko}, 6초 무한 반복, 24fps. 같은 수제 미니어처 인형을 매크로로 찍은 사진 — 실제 사물, 실제 빛, 얕은 심도.`,
+            `${ratio.ko}, 6초 무한 반복, 24fps. 같은 수제 미니어처 ${pair ? "인형 둘" : "인형"}을 매크로로 찍은 사진 — 실제 사물, 실제 빛, 얕은 심도.`,
             motion.id === "tracking"
-              ? `카메라가 인형의 보행 속도로 옆으로 이동하고, 인형은 화면 가운데에 머문 채 세트가 뒤로 흘러갑니다.`
+              ? `카메라가 ${figKo}의 보행 속도로 옆으로 이동하고, ${figKo}은 화면 가운데에 머문 채 세트가 뒤로 흘러갑니다.`
               : motion.id === "walk"
                 ? crowdEmpty
-                  ? `카메라 고정. 인형만 걷고 텅 빈 세트가 뒤로 흐릅니다.`
-                  : `카메라 고정. 인형만 걷고 바닥과 흐린 군중이 뒤로 흐릅니다.`
+                  ? `카메라 고정. ${figKo}만 걷고 텅 빈 세트가 뒤로 흐릅니다.`
+                  : `카메라 고정. ${figKo}만 걷고 바닥과 흐린 군중이 뒤로 흐릅니다.`
                 : motion.id === "turn"
-                  ? `카메라 고정. 인형이 걷다가 멈춰 고개를 렌즈로 돌립니다.`
-                  : `카메라 고정. 인형은 거의 움직이지 않고 숨과 빛만 변합니다.`,
+                  ? `카메라 고정. ${figKo}이 걷다가 멈춰 고개를 렌즈로 돌립니다.`
+                  : `카메라 고정. ${figKo}은 거의 움직이지 않고 숨과 빛만 변합니다.`,
             crowdEmpty ? `뒤쪽 세트는 완전히 비어 있고 부드럽게 풀려 있습니다.` : `${crowd.shortKo}${H.josa(crowd.shortKo, "은", "는")} 부드러운 보케 속에 있습니다.`,
             `첫 프레임과 마지막 프레임 동일. 모핑·줌 튐·글자·워터마크 금지.`
           ].join(" ");
         }
 
         return [
-          `정지 매크로 사진을 6초 무한 반복 영상으로 만듭니다. 24fps, 탁자 위 세트의 실제 수제 인형을 작은 영화처럼 찍은 화면입니다.`,
+          `정지 매크로 사진을 6초 무한 반복 영상으로 만듭니다. 24fps, 탁자 위 세트의 실제 수제 ${pair ? "인형 둘" : "인형"}을 작은 영화처럼 찍은 화면입니다.`,
           motion.id === "tracking"
-            ? `카메라: 인형의 보행 속도와 정확히 같은 저속 측면 이동. 루프 전체에서 화면 폭의 약 1.2배를 지나가고, 슬라이더 위처럼 완전히 고르며 손떨림은 없습니다. 인형은 화면 가운데에 머물고 ${crowdEmpty ? "배경이 뒤로 흘러갑니다" : "배경과 흐린 군중이 뒤로 흘러갑니다"}.`
+            ? `카메라: ${figKo}의 보행 속도와 정확히 같은 저속 측면 이동. 루프 전체에서 화면 폭의 약 1.2배를 지나가고, 슬라이더 위처럼 완전히 고르며 손떨림은 없습니다. ${figKo}은 화면 가운데에 머물고 ${crowdEmpty ? "배경이 뒤로 흘러갑니다" : "배경과 흐린 군중이 뒤로 흘러갑니다"}.`
             : `카메라: 삼각대에 완전히 고정. 팬·틸트·줌·포커스 이동·시차 흔들림·핸드헬드 흔들림 모두 없습니다.`,
           motion.id === "still"
-            ? `인형: 서 있는 채로 아주 느린 숨 한 번 — 가슴이 3초에 걸쳐 1px 올라갔다 내려옵니다. 2초 부근에서 한 번 눈을 깜빡이고, 유리알 눈 위로 눈꺼풀이 네 프레임에 걸쳐 닫힙니다.`
+            ? `${figKo}: 서 있는 채로 아주 느린 숨 한 번 — 가슴이 3초에 걸쳐 1px 올라갔다 내려옵니다. 2초 부근에서 한 번 눈을 깜빡이고, 유리알 눈 위로 눈꺼풀이 네 프레임에 걸쳐 닫힙니다.`
             : walkBlock,
           motion.id === "turn" ? turnBlock : "",
           crowdEmpty
-            ? `배경: ${crowd.ko}. 인형 뒤로는 빛과 보케가 텅 빈 배경 위를 아주 느리게 흐르는 것 말고 움직이는 것이 없습니다.`
-            : `배경: ${crowd.ko}. 느리고 연속적인 시차로 움직이며, 이미 흐려져 얼굴이 드러나지 않고, 인형의 얼굴 앞을 가로지르지 않습니다.`,
+            ? `배경: ${crowd.ko}. ${figKo} 뒤로는 빛과 보케가 텅 빈 배경 위를 아주 느리게 흐르는 것 말고 움직이는 것이 없습니다.`
+            : `배경: ${crowd.ko}. 느리고 연속적인 시차로 움직이며, 이미 흐려져 얼굴이 드러나지 않고, ${figKo}의 얼굴 앞을 가로지르지 않습니다.`,
           `초점과 광학: 초점면은 눈에 고정된 채 흔들리지 않습니다. 세트가 움직이면 보케 원이 몇 픽셀 흘러갈 수 있지만, 노출과 색온도는 완전히 일정합니다.`,
           `질감과 빛: 무광 점토 표면, 원단 짜임, 고운 필름 그레인이 모든 프레임에서 똑같이 유지됩니다. 역광이 깜빡이지 않고 그림자가 기어 다니지 않으며, 플라스틱 같은 하이라이트가 생기지 않습니다.`,
           `루프: 보행 사이클${crowdEmpty ? "" : "과 군중의 흐름"}이 6초 안에 정수로 들어가도록 맞춰, 마지막 프레임이 첫 프레임과 정확히 같습니다. 페이드·타이틀 카드·로고·소리는 없습니다.`,
