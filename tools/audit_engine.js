@@ -182,6 +182,8 @@
       if (/,\s*,/.test(t)) add("grammar", kind, "중복 쉼표", t.match(/[^\n]*,\s*,[^\n]*/)[0]);
       const punctText = t.replace(/\b(e\.g|i\.e|vs|approx|a\.m|p\.m)\./gi, "$1");
       if (/\.\s+[a-z]/.test(punctText)) add("grammar", kind, "마침표 뒤 소문자", punctText.match(/[^\n]*\.\s+[a-z][^\n]*/)[0]);
+      const missingStop = t.match(/\b[a-z]{2,}\s+(One|The|A|An|Nothing|No|This|It|Both|Each|Only|Every)\b/);
+      if (missingStop) add("grammar", kind, "마침표 누락 의심", t.match(/[^\n]*\b[a-z]{2,}\s+(One|The|A|An|Nothing|No|This|It|Both|Each|Only|Every)\b[^\n]*/)[0]);
       const parenText = t.replace(/(^|\s)\d+\)/g, "$1");
       const open = (parenText.match(/\(/g) || []).length, close = (parenText.match(/\)/g) || []).length;
       if (open !== close) add("grammar", kind, `괄호 불균형 ${open}/${close}`, "()");
