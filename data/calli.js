@@ -667,11 +667,11 @@
       },
       thumb: "calli/character.jpg",
       thumbPos: "center 45%",
-      caption: "네 자신 안에 있는 너를 먼저 사랑해줘봐",
+      caption: "먼저 나를 사랑하기로 했다",
       captions: [
-        "네 자신 안에 있는 너를 먼저 사랑해줘봐",
+        "먼저 나를 사랑하기로 했다",
         "모든 일이 잘 될 거야",
-        "그게 답이야 그뿐이야"
+        "그게 답이야"
       ],
       inkNote: {
         en: "marker ink in two colours on one card — a warm dark-brown body with one or two phrases picked out in coral red",
