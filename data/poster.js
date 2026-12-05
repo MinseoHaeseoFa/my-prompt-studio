@@ -6,6 +6,8 @@
    다시 엮은 모듈. 랜드마크 셋을 하나의 대로로 잇고, 짙은 남색
    펜선 위에 목적지에서 가져온 플랫 컬러를 아껴 얹는다.
    도시 이름 한 줄 말고는 글자를 넣지 않는다(날짜·서명·@ 금지).
+   펜화·어반 스케치 변형은 같은 계정의 다른 게시물에서 종이·선·
+   수채의 언어만 가져와, 도시 이름 한 줄과 순백 여백 규칙을 지킨다.
    ============================================================ */
 
 (function () {
@@ -328,6 +330,40 @@
         ko: "중심 돌 대문과 긴 성곽이 크게 자리하고, 보조 랜드마크 둘이 뒤 언덕으로 솟으며, 모두 하나의 공유 지면으로 이어지고 전경 기둥이 화면을 감쌉니다"
       },
       seed: { city: "SUWON", landmark: "Paldalmun gate and the stone fortress wall of Hwaseong", season: "autumn", palette: "pine", ground: "fortress", figures: "four", sky: "white", label: "cityTop", motion: "leaves", ratio: "4:5" }
+    },
+    {
+      /* 펜화 변형 — 버건디 잉크 한 색의 가는 펜선과 판화식 해칭.
+         pen: "line" 이면 아래 PEN 빌더가 4종 프롬프트를 대신 씁니다. */
+      id: "kyoto",
+      emoji: "🖋️",
+      label: "교토 · 펜화 골목",
+      thumb: "poster/kyoto.jpg",
+      thumbPos: "center 45%",
+      caption: "골목 하나에 도시의 표정이 남는다.",
+      captions: ["골목 하나에 도시의 표정이 남는다.", "걷는 사람이 도시의 색이 된다.", "한 잉크로 그린 겨울 오후."],
+      pen: "line",
+      scene: {
+        en: "a dark timber machiya shopfront with a noren curtain on the left, a small shrine gate across the middle distance, stone paving leading to the bottom edge",
+        ko: "왼쪽의 검은 목조 마치야 점포와 노렌, 중간 거리 너머의 작은 도리이, 아래 가장자리까지 이어지는 돌바닥"
+      },
+      seed: { city: "KYOTO", landmark: "a timber machiya shopfront with a noren curtain and a shrine gate beyond", season: "winter", palette: "indigo", ground: "alley", figures: "four", sky: "white", label: "cityTop", motion: "leaves", ratio: "4:5" }
+    },
+    {
+      /* 어반 스케치 변형 — 검은 펜선 위 투명 수채 한두 번.
+         pen: "wash" 이면 아래 PEN 빌더가 4종 프롬프트를 대신 씁니다. */
+      id: "tokyo",
+      emoji: "🎄",
+      label: "도쿄 · 어반 스케치",
+      thumb: "poster/tokyo.jpg",
+      thumbPos: "center 45%",
+      caption: "겨울 거리는 불빛으로 길을 남긴다.",
+      captions: ["겨울 거리는 불빛으로 길을 남긴다.", "걷던 길이 그림으로 남는다.", "사람 사이로 도시가 흐른다."],
+      pen: "wash",
+      scene: {
+        en: "a shopping street in winter dusk, its bare trees wrapped in warm lights, a lit shop window at the left, a tower silhouette at the end of the street",
+        ko: "겨울 저녁의 상가 거리, 따뜻한 전구를 감은 앙상한 가로수, 왼쪽의 밝은 상점 창, 거리 끝의 탑 실루엣"
+      },
+      seed: { city: "TOKYO", landmark: "a shopping street under winter lights with a tower silhouette at its end", season: "winter", palette: "coral", ground: "avenue", figures: "four", sky: "white", label: "cityTop", motion: "still", ratio: "4:5" }
     }
   ];
 
@@ -502,6 +538,225 @@
     }
   };
 
+  /* ---------- 펜 변형 (pen: "line" | "wash" 프리셋 전용) ----------
+     판화 카드가 짙은 덩어리를 흰 선으로 파는 것과 달리, 펜 카드는
+     순백 종이 위에 손으로 그린 선화입니다. line 은 버건디 잉크 한 색의
+     가는 펜선과 판화식 해칭, wash 는 검은 펜선 위에 투명 수채 한두 번. */
+  const PEN_FIGS = {
+    four: {
+      en: "four adults stand, walk and talk in the foreground with a few smaller pedestrians further down the street",
+      ko: "전경에서 서고 걷고 이야기하는 네 사람, 거리 저쪽으로 작은 행인 몇 명"
+    },
+    couple: {
+      en: "two adults walk side by side in the foreground, with a few smaller pedestrians further down the street",
+      ko: "전경에서 나란히 걷는 두 사람, 거리 저쪽으로 작은 행인 몇 명"
+    },
+    family: {
+      en: "an adult and a child walk hand in hand in the foreground, with a few smaller pedestrians further down the street",
+      ko: "전경에서 손을 잡고 걷는 어른과 아이, 거리 저쪽으로 작은 행인 몇 명"
+    },
+    none: {
+      en: "no people at all — the street belongs to the buildings, the trees and the light",
+      ko: "사람 없이 — 거리가 건물과 나무와 빛의 것이 되는"
+    }
+  };
+
+  const PEN = {
+    imageEn(ctx) {
+      const p = ctx.preset;
+      const wash = p.pen === "wash";
+      const season = SEASONS[ctx.get("season").id];
+      const ground = GROUNDS[ctx.get("ground").id];
+      const figs = PEN_FIGS[ctx.get("figures").id] || PEN_FIGS.four;
+      const noPeopleEn = ctx.get("figures").id === "none";
+      const ratio = ctx.get("ratio");
+      const city = labelText(ctx.text("city"));
+      const landmark = ctx.text("landmark").trim() || "the city's best-known landmark";
+      const showLabel = ctx.get("label").id === "cityTop" && city;
+      const sceneEn = ctx.scene("en");
+
+      const inkLine = wash
+        ? "Line: drawn in black fineliner pen with a loose, spontaneous contour — pressure varies, lines run a little unsteady, quick straight hatching only where a shadow is needed, and shapes are left open where the wash will speak. Nothing is ruled and nothing is perfectly parallel."
+        : "Line: drawn in one single deep burgundy ink (#7B2233) with an exquisite fine pen — the contour varies in weight with each form, shadows are built from delicate engraving-like hatching and short parallel cuts, and the line stays contemporary and graceful rather than stiff.";
+      const colourLine = wash
+        ? "Colour: transparent watercolour in one or two quick washes per shape — flat areas that stop short of the drawn outline so white paper breathes between line and colour. Palette kept to cool grey, warm cream, one soft teal and one muted pink; pigment edges dry a shade darker; no blending, no gradients, no photographic shading."
+        : "Colour: burgundy ink only. The line carries the whole drawing; solid burgundy appears on a few coats, awnings and small details to make the eye travel, and never covers more than a tenth of the sheet. No second colour, no grey wash, no tint on the paper.";
+      const avoidLine = wash
+        ? "photography, photorealistic rendering, 3D, dense cross-hatching, gradients, photographic shading, neon or oversaturated colour, digital gloss, identical repeated figures, anime faces, borders, frames, logos, signatures, watermarks, and any lettering other than the single city name"
+        : "photography, photorealistic rendering, 3D, beige or aged paper, watercolour washes, gradients, grey mid-tones, heavy black masses, dense all-over hatching, neon colour, anime faces, borders, frames, logos, signatures, watermarks, and any lettering other than the single city name";
+
+      if (ctx.brief) {
+        return [
+          `An illustrated street poster of ${city || "the city"}, ${ratio.en}, drawn by hand on pure-white paper.`,
+          `${H.cap(landmark)} recognisable in the middle distance, framed by local buildings, the street running to the bottom edge.`,
+          wash
+            ? "Black fineliner pen line with transparent watercolour washes, limited palette, generous untouched white paper."
+            : "One single burgundy pen line with fine engraving-like hatching and selective solid burgundy fills, generous untouched white paper.",
+          `${H.cap(figs.en)}.`, H.cap(season.canopyEn) + ".",
+          showLabel ? `Small uppercase "${city}" at the upper left; no other lettering, logos, signatures or watermarks.` : `No lettering, logos, signatures or watermarks.`
+        ].join(" ");
+      }
+
+      return [
+        `An illustrated street poster of ${city || "a city"} — one continuous everyday street scene drawn entirely by hand on pure-white paper. Not a photograph, not a 3D render, not a collage, not a poster mockup.`,
+        `Subject: ${H.cap(landmark)} — recognisable in the middle distance, seen from the street that leads to it. Local buildings frame it on both sides with their real materials, rooflines, shutters, awnings and street furniture; the street and its paving run naturally to the bottom edge of the sheet.`,
+        `Composition: eye-level and elegantly asymmetric. Clear foreground, middle ground and background, with the landmark held between buildings rather than floating in an open view. Keep the upper third as generous untouched white paper so the title sits in air, and let the scene begin just below it without a rigid header band.`,
+        `${inkLine}`,
+        `${colourLine}`,
+        noPeopleEn
+          ? `People: ${figs.en}.`
+          : `People: ${figs.en}. Give each foreground person a distinct, understated contemporary outfit suited to this destination, season and weather — relaxed tailoring, everyday clothing, a few expressive accessories, varied silhouettes, hairstyles, shoes, bags and layers. Locally plausible, never costume or stereotype, no brand logos, no identical outfits. Candid actions: walking with a book, talking outside a shop, carrying a tote, pausing beside a bicycle, looking up at a facade. Natural proportions, subtle expressions, varied gazes, convincing hands — no runway poses, no exaggerated smiles, no anime faces.`,
+        `Season: ${season.canopyEn}.`,
+        `Ground: ${ground.en}.`,
+        `Lettering: ${showLabel ? `set the word "${city}" in small uppercase sans-serif at the upper left, Regular or Medium weight, restrained letter-spacing and ample clearance; the city name stays discreet and subordinate to the drawing. Keep every sign, menu, book cover and package blank.` : `none at all; keep every sign, menu and package blank.`}`,
+        `Scene direction: ${H.cap(H.stripDot(sceneEn))}.`,
+        `Paper: pure white #FFFFFF edge to edge — no beige, no parchment texture, no artificial aging, no border, no frame, no vignette.`,
+        `Mood: understated, observant and quietly stylish — a collectible art print that rewards close looking: a recognisable place, distinctive personal style and small human moments, all held together by luminous white space.`,
+        `Output: one finished illustration, ${ratio.en}, high resolution, crisp hand-drawn linework, matte paper finish.`,
+        `Avoid: ${avoidLine}.`
+      ].filter(Boolean).join("\n\n");
+    },
+
+    imageKo(ctx) {
+      const p = ctx.preset;
+      const wash = p.pen === "wash";
+      const season = SEASONS[ctx.get("season").id];
+      const ground = GROUNDS[ctx.get("ground").id];
+      const figs = PEN_FIGS[ctx.get("figures").id] || PEN_FIGS.four;
+      const noPeopleKo = ctx.get("figures").id === "none";
+      const ratio = ctx.get("ratio");
+      const city = labelText(ctx.text("city"));
+      const landmark = ctx.text("landmark").trim() || "그 도시에서 가장 잘 알려진 랜드마크";
+      const showLabel = ctx.get("label").id === "cityTop" && city;
+      const sceneKo = ctx.scene("ko");
+
+      const inkLine = wash
+        ? "선: 검정 피그먼트 펜(피넬라이너)으로 손 가는 대로 그은 선 — 힘이 들쭉날쭉하고 선이 조금 비뚜로 흐르며, 그림자가 필요한 곳에만 짧고 곧은 해칭을 몇 줄, 수채가 채울 자리는 선을 닫지 않고 열어 둡니다. 자로 굿은 선도, 완벽하게 나란한 선도 없습니다."
+        : "선: 짙은 버건디 잉크(#7B2233) 한 색의 섬세한 펜선 — 형태마다 선 굵기가 달라지고, 그림자는 판화를 닮은 고운 해칭과 짧은 평행 커팅으로 쌓으며, 선은 경직되지 않고 지금의 것이어야 합니다.";
+      const colourLine = wash
+        ? "색: 투명 수채를 형태마다 한두 번 빠르게 — 선 안쪽에 머물러 선과 색 사이로 흰 종이가 숨 쉬는 평평한 색면. 팔레트는 차가운 회색, 따뜻한 크림, 부드러운 틸 하나, 은은한 분홍 하나로 줄이고, 물감 가장자리는 마르며 한 톤 진해집니다. 번짐도 그라데이션도 사진식 명암도 없습니다."
+        : "색: 버건디 잉크 한 색뿐. 그림 전체를 선이 끌고 가고, 짙은 버건디 면은 코트 몇 벌과 차양·작은 디테일에만 얹어 시선을 움직이며 종이의 10분의 1을 넘지 않습니다. 두 번째 색도, 회색 수채도, 종이에 깔린 색조도 없습니다.";
+      const avoidLine = wash
+        ? "사진, 사실적 렌더링, 3D, 촘촘한 교차 해칭, 그라데이션, 사진식 명암, 형광·과채도, 디지털 광택, 똑같이 반복된 인물, 아니메 얼굴, 테두리·액자, 로고·서명·워터마크, 그리고 도시 이름 한 줄 외의 모든 글자"
+        : "사진, 사실적 렌더링, 3D, 누렇게 뜬 종이, 수채 번짐, 그라데이션, 회색 중간톤, 무거운 검정 덩어리, 화면 전체를 덮는 해칭, 형광색, 아니메 얼굴, 테두리·액자, 로고·서명·워터마크, 그리고 도시 이름 한 줄 외의 모든 글자";
+
+      if (ctx.brief) {
+        return [
+          `순백 종이 위에 손으로 그린 ${city || "한 도시"}의 거리 그림 포스터, ${ratio.ko}.`,
+          `${H.cap(landmark)}${H.josa(landmark, "을", "를")} 중간 거리에 알아볼 수 있게, 양옆 지역 건물이 감싸고 거리가 아래 가장자리까지 이어집니다.`,
+          wash
+            ? "검정 피그먼트 펜선에 투명 수채를 한두 번, 색 수는 적게, 흰 종이는 넉넉히."
+            : "버건디 펜선 한 색에 고운 판화식 해칭, 몇 군데 짙은 버건디 면, 흰 종이는 넉넉히.",
+          `${H.cap(figs.ko)}. ${season.canopyKo}.`,
+          showLabel ? `좌상단에 작은 대문자 "${city}", 그 외 글자·로고·서명·워터마크 금지.` : `글자·로고·서명·워터마크 금지.`
+        ].join(" ");
+      }
+
+      return [
+        `${city || "어떤 도시"}의 거리 그림 포스터 — 하나로 이어진 한 장면을 순백 종이 위에 처음부터 끝까지 손으로 그린 그림입니다. 사진도, 3D 렌더도, 콜라주도, 포스터 시안도 아닙니다.`,
+        `주제: ${H.cap(landmark)}${H.josa(landmark, "을", "를")} 거리 너머 중간 거리에 알아볼 수 있게 둘니다. 양옆의 지역 건물이 실제 재료와 지붕선, 덧문, 차양, 거리 시설로 그것을 감싸고, 길과 포장은 아래 가장자리까지 자연스럽게 이어집니다.`,
+        `구도: 사람의 눈높이, 그리고 좌우가 비대칭인 자세 — 전경·중간·배경이 분명하고, 랜드마크는 탁 트인 화면에 띄우지 않고 건물 사이에 끼어 있어야 합니다. 위 3분의 1은 넉넉한 빈 흰 종이로 두어 제목이 공기 속에 앉게 하고, 장면은 그 아래에서 시작해 단단한 머리띠처럼 되는 않은 구성입니다.`,
+        inkLine,
+        colourLine,
+        noPeopleKo
+          ? `사람: ${figs.ko}.`
+          : `사람: ${figs.ko}. 전경의 각 사람에게 이 도시·계절·날씨에 맞는 절제된 현대 복장을 따로따로 입합니다 — 편안한 테일러링, 일상복, 몇 가지만 눈에 띄는 소품, 다양한 실루엣과 머리·신발·가방·겹침. 지역에 자연스럽게 보이게 하되 콧스춤·삶도 아니고, 브랜드 로고도, 똑같은 옷도 없습니다. 행동은 자연스럽게: 책을 든 채 걷기, 가게 앞에서 이야기하기, 장바구니 메고 가기, 자전거 옆에 잠시 서기, 건물을 올려다보기. 비례는 사실적으로, 표정은 은은하게, 손은 제대로 그리고, 패션쇼 포즈·과장된 웃음·아니메 얼굴은 넣지 않습니다.`,
+        `계절: ${season.canopyKo}.`,
+        `지면: ${ground.ko}.`,
+        `글자: ${showLabel ? `좌상단에 도시 이름 "${city}"${H.josa(city, "을", "를")} 작은 대문자 산세리프, Regular 또는 Medium, 자간을 조금 벌리고 주변을 비웁니다. 도시 이름은 조용하고 그림보다 낮은 목소리로, 표지판·메뉴·책표지·포장은 모두 비워 둡니다.` : `글자를 전혀 넣지 않고, 모든 표지판·메뉴·포장을 비워 둡니다.`}`,
+        `장면 지시: ${H.stripDot(sceneKo)}.`,
+        `종이: 가장자리까지 순백 #FFFFFF — 크림지도, 양피지 질감도, 인위적인 세월도, 테두리·액자·비네팅도 없습니다.`,
+        `분위기: 은근하고 관찰자적이며 조용히 멋스러운 — 가까이 보면 볼수록 좋아지는 소장용 아트 프린트. 알아볼 수 있는 장소, 각자의 스타일, 작은 인간의 순간이 밝은 여백으로 하나가 됩니다.`,
+        `출력: 완성된 일러스트 한 장, ${ratio.ko}, 고해상도, 또렷한 손그림 선, 무광 종이 마감.`,
+        `금지: ${avoidLine}.`
+      ].filter(Boolean).join("\n\n");
+    },
+
+    motionEn(ctx) {
+      const p = ctx.preset;
+      const motion = ctx.get("motion");
+      const season = SEASONS[ctx.get("season").id];
+      const ratio = ctx.get("ratio");
+      const city = labelText(ctx.text("city"));
+      const showLabel = ctx.get("label").id === "cityTop" && city;
+      const wash = p.pen === "wash";
+
+      if (ctx.brief) {
+        return [
+          `6-second seamless loop, 24 fps, ${ratio.en}: the same hand-drawn street poster animated in flat 2D.`,
+          motion.id === "pan"
+            ? `The whole sheet slides sideways three percent like a camera passing a framed print; the drawing stays rigid.`
+            : motion.id === "breathe"
+              ? (ctx.get("figures").id === "none"
+                  ? `An almost imperceptible two percent push-in over the still street.`
+                  : `An almost imperceptible two percent push-in while one pedestrian takes a single step.`)
+              : motion.id === "still"
+                ? `The drawing holds completely still.`
+                : `Locked camera; ${season.driftEn} across the white sky.`,
+          `Line and colour ${wash ? "wash" : "ink"} never boil or shift; first and last frame identical.`,
+          showLabel ? `The only lettering is the city name already drawn; no other text, no watermark.` : `No text, no watermark.`
+        ].join(" ");
+      }
+
+      return [
+        `Animate the finished street poster into a 6-second seamless loop at 24 fps — flat 2D motion over a still drawing, never a 3D camera move and never a morph.`,
+        motion.id === "pan"
+          ? `Camera: the whole sheet slides sideways by about three percent of the frame width across the loop, perfectly even, like a camera gliding past a framed print. Nothing inside the drawing moves except a few leaves.`
+          : motion.id === "breathe"
+            ? `Camera: an extremely slow push-in of about two percent over the whole loop, with no zoom snap and no drift off centre.`
+            : `Camera: completely locked. No pan, no tilt, no zoom, no parallax, no focus change.`,
+        motion.id === "still"
+          ? `Movement: the drawing holds completely still, like a print in a frame; at most the line breathes by half a pixel.`
+          : `Movement: ${season.canopyEn} — ${season.driftEn} across the white sky, each turning slowly and leaving the frame without a bounce.`,
+        `Stability: the pen line stays exactly where it was drawn, the ${wash ? "watercolour washes keep their edges and dry darker in the same places" : "burgundy fills keep their edges and their density"}, and the paper stays pure #FFFFFF in every frame.`,
+        `Loop: the particle drift is timed to whole numbers inside six seconds; the last frame is identical to the first. No fade, no title card, no sound, no speed ramp, no new elements.`,
+        `Guardrails: no 3D, no lighting change, no moving shadows, and no added text${showLabel ? " beyond the single city name already drawn" : " of any kind"}.`
+      ].filter(Boolean).join("\n\n");
+    },
+
+    motionKo(ctx) {
+      const p = ctx.preset;
+      const motion = ctx.get("motion");
+      const season = SEASONS[ctx.get("season").id];
+      const ratio = ctx.get("ratio");
+      const city = labelText(ctx.text("city"));
+      const showLabel = ctx.get("label").id === "cityTop" && city;
+      const wash = p.pen === "wash";
+
+      if (ctx.brief) {
+        return [
+          `${ratio.ko}, 6초 무한 반복, 24fps: 같은 손그림 거리 포스터를 평면 2D로.`,
+          motion.id === "pan"
+            ? `액자에 걸린 그림 앞을 지나가는 카메라처럼 종이 전체가 3퍼센트 옆으로 흐르고, 그림은 단단히 고정됩니다.`
+            : motion.id === "breathe"
+              ? (ctx.get("figures").id === "none"
+                  ? `거의 느껴지지 않는 2퍼센트 푸시인, 멈춰 있는 거리 위에서.`
+                  : `거의 느껴지지 않는 2퍼센트 푸시인, 행인 하나가 한 걸음 딛는 동안.`)
+              : motion.id === "still"
+                ? `그림이 완전히 멈춰 있습니다.`
+                : `카메라 고정, ${season.driftKo}이 흰 하늘을 가로지릅니다.`,
+          `선과 ${wash ? "수채" : "잉크"}는 끓거나 밀리지 않습니다. 첫 프레임과 마지막 프레임 동일.`,
+          showLabel ? `글자는 이미 그린 도시 이름 하나뿐, 그 외 텍스트와 워터마크는 없습니다.` : `글자·워터마크 없음.`
+        ].join(" ");
+      }
+
+      return [
+        `완성된 거리 포스터를 6초 무한 반복 영상으로 만듭니다. 24fps, 멈춰 있는 그림 위에 평면 2D 움직임만 얹으며 3D 카메라 이동도 모핑도 아닙니다.`,
+        motion.id === "pan"
+          ? `카메라: 루프 전체에서 종이가 화면 폭의 약 3퍼센트만큼 고르게 옆으로 흐릅니다. 액자에 걸린 그림 앞을 지나가는 카메라처럼. 그림 안에서는 잎 몇 장만 따로 움직입니다.`
+          : motion.id === "breathe"
+            ? `카메라: 루프 전체에서 약 2퍼센트의 아주 느린 푸시인. 줌이 튀지 않고 중심에서 벗어나지도 않습니다.`
+            : `카메라: 완전 고정. 팬·틸트·줌·시차 이동·포커스 변화 없음.`,
+        motion.id === "still"
+          ? `움직임: 액자 속 그림처럼 완전히 멈춰 있고, 기껏해야 선이 반 픽셀 숨 쉬는 정도입니다.`
+          : `움직임: ${season.canopyKo} — ${season.driftKo}. 각각 천천히 돌며 튀지 않고 화면 밖으로 나갑니다.`,
+        `고정: 펜선은 그은 자리에 그대로 있고, ${wash ? "수채 색면은 가장자리를 지키고 마르며 진해진 자리가 변하지 않으며" : "버건디 색면은 가장자리와 농도를 지키며"}, 종이는 모든 프레임에서 정확히 #FFFFFF입니다.`,
+        `루프: 입자의 흐름이 6초 안에 정수로 들어가 마지막 프레임이 첫 프레임과 같습니다. 페이드·타이틀 카드·소리·속도 램프·새 요소는 없습니다.`,
+        `가드레일: 3D·조명 변화·그림자 이동 금지, ${showLabel ? "이미 그린 도시 이름 한 줄 외에는 아무 글자도 넣지 않습니다." : "글자는 아무것도 넣지 않습니다."}`
+      ].filter(Boolean).join("\n\n");
+    }
+  };
+
   MPS.register({
     id: "poster",
     order: 7,
@@ -514,11 +769,11 @@
     ink: "#241f19",
     tagline: "한 도시를, 한 장의 선으로",
     summary:
-      "순백 종이 위에 짙은 남색 펜선으로 그린 도시 포스터. 랜드마크 셋을 하나의 가로수 대로로 이어 붙이고, 그 도시에서 가져온 플랫 컬러를 아껴 얹습니다. 하늘은 종이 그대로 비우고, 도시 이름만 좌상단에 작은 대문자로. 영상은 잎이 흔들리는 6초 루프. 마지막 '수원 · 성곽 판화' 카드는 화이트 라인 목판화 변형으로, 짙은 유채 잉크 덩어리를 파고든 흰 선과 강조색 한 접으로 찍습니다.",
+      "순백 종이 위에 짙은 남색 펜선으로 그린 도시 포스터. 랜드마크 셋을 하나의 가로수 대로로 이어 붙이고, 그 도시에서 가져온 플랫 컬러를 아껴 얹습니다. 하늘은 종이 그대로 비우고, 도시 이름만 좌상단에 작은 대문자로. 영상은 잎이 흔들리는 6초 루프. 변형 카드까지 함께 — '수원 · 성곽 판화'는 화이트 라인 목판화로, '교토 · 펜화 골목'은 버건디 잉크 한 색의 가는 펜선과 판화식 해칭으로, '도쿄 · 어반 스케치'는 검은 펜선 위에 투명 수채를 한두 번 얹어 순백 여백과 함께 그립니다.",
     hero: { src: "poster/seoul.jpg", alt: "경복궁과 남산서울타워를 한 대로로 이은 서울 펜 드로잉 포스터", pos: "center 40%" },
     facts: [
       { k: "종이", v: "순백 #FFFFFF", d: "하늘 여백 35% 이상" },
-      { k: "선", v: "남색 펜 0.4~0.8px", d: "건축 장식은 리듬 있게" },
+      { k: "선", v: "남색 펜 0.4~0.8px", d: "판화 · 펜화 · 수채 변형" },
       { k: "색", v: "플랫 2~3색", d: "면적 25~35% · 번짐 없음" },
       { k: "글자", v: "도시명 1줄", d: "좌상단 · 대문자 산세리프" }
     ],
@@ -526,9 +781,9 @@
       { tag: "01 · 종이", title: "순백, 그림자 없이", swatch: "#FFFFFF",
         body: "바탕은 크림이 섞이지 않은 순백입니다. 하늘은 화면의 3분의 1 이상을 아무것도 없이 비우고, 어디에도 종이 질감이나 비네팅, 바닥 그림자를 넣지 않습니다. 이 여백이 선화를 포스터처럼 만듭니다.",
         spec: "배경 #FFFFFF · 하늘 여백 35% 이상 · 질감 0 · 그림자 0" },
-      { tag: "02 · 선", title: "짙은 남색 펜 하나", swatch: "#334C7A",
-        body: "모든 형태는 0.4~0.8px의 짙은 남색 펜선 하나로 그립니다. 선 굵기는 거의 변하지 않고, 기와의 물결·창살·난간·돌 이음선은 같은 치수로 반복해 그립니다. 넓은 면의 해칭은 피하고, 명암은 선의 밀도로만 냅니다.",
-        spec: "남색 #334C7A · 0.4~0.8px · 굵기 일정 · 넓은 해칭 금지" },
+      { tag: "02 · 선", title: "펜선 하나, 세 가지 결", swatch: "#334C7A",
+        body: "기본 카드의 모든 형태는 0.4~0.8px의 짙은 남색 펜선 하나로 그립니다. 선 굵기는 거의 변하지 않고, 기와의 물결·창살·난간·돌 이음선은 같은 치수로 반복해 그립니다. 넓은 면의 해칭은 피하고, 명암은 선의 밀도로만 냅니다. 변형 카드는 선의 결이 다릅니다 — '성곽 판화'는 짙은 잉크 덩어리를 파고든 흰 선, '펜화 골목'은 버건디 한 색의 가는 펜선과 고운 판화식 해칭, '어반 스케치'는 검정 피그먼트 펜의 느슨한 외곽선입니다.",
+        spec: "기본 남색 #334C7A · 변형 = 판화(흰 선) / 펜화(버건디) / 스케치(검정 펜)" },
       { tag: "03 · 구도", title: "랜드마크 셋, 한 줄 대로", swatch: "#5C7D74",
         body: "중심 랜드마크 하나를 크게 두고, 도시에서 알아볼 만한 두 곳을 자동으로 골라 옆에 세웁니다. 셋은 하나의 대로와 공유 지면으로 이어지고, 높이·간격·겹침을 조금씩 달리해 리듬을 만듭니다. 하늘에 스카이라인을 층층이 쌓지 않습니다.",
         spec: "중심 1 + 보조 2 · 공유 지면 1 · 스카이라인 적층 금지" },
@@ -536,8 +791,8 @@
         body: "시점은 사람의 눈높이, 구도는 좌우 비대칭입니다. 중심 랜드마크는 한쪽으로 치우쳐 크게 앉고, 곡선 정원길 하나가 시선을 중심 입구로 끌고 갑니다. 원근은 살짝 눌러 평면에 가깝게 하되, 건물은 믿을 만하게 남깁니다.",
         spec: "눈높이 · 좌우 비대칭 · 곡선 유도선 1개 · 원근 완만하게" },
       { tag: "05 · 채색", title: "목적지에서 온 플랫 컬러", swatch: "#C9642F",
-        body: "색은 물감이 아니라 인쇄 잉크처럼 플랫합니다. 그 도시에서 연상되는 두세 색만, 면적의 4분의 1에서 3분의 1 정도에 얹습니다. 그라데이션도 번짐도 없고, 색과 색 사이는 선으로 끊습니다.",
-        spec: "플랫 2~3색 · 면적 25~35% · 그라데이션·번짐 0" },
+        body: "색은 물감이 아니라 인쇄 잉크처럼 플랫합니다. 그 도시에서 연상되는 두세 색만, 면적의 4분의 1에서 3분의 1 정도에 얹습니다. 그라데이션도 번짐도 없고, 색과 색 사이는 선으로 끊니다. 변형 카드는 색의 방식이 다릅니다 — '성곽 판화'는 짙은 잉크 하나에 강조색 한 접, '펜화 골목'은 버건디 한 색(면적 10분의 1 이하), '어반 스케치'는 투명 수채를 형태마다 한두 번 얇게 펴서 선과 색 사이로 흰 종이가 숨 쉬게 합니다.",
+        spec: "기본 플랫 2~3색 · 변형 = 판화 2잉크 / 펜화 1잉크 / 스케치 수채 3~4색" },
       { tag: "06 · 식생", title: "장식적인 보태니컬", swatch: "#6F9B6A",
         body: "나무는 사실적 묘사가 아니라 장식적인 도형입니다. 잎은 동그라미·타원·작은 다발의 반복으로, 관목은 물결 모양 덩어리로 그립니다. 계절에 따라 벚꽃·여름잎·단풍·눈 앉은 가지만 바뀝니다.",
         spec: "잎 = 도형 반복 · 관목 = 덩어리 · 계절색 1색" },
@@ -545,8 +800,8 @@
         body: "글자는 오직 도시 이름 하나. 좌상단에 작게, 대문자 산세리프, 자간을 조금 벌리고 주변에 넉넉한 여백을 둡니다. 그 밖의 표지판·간판·설명 글자는 비워 두고, 로고·테두리·서명·날짜·@계정명은 넣지 않습니다.",
         spec: "도시명 1줄 좌상단 · 작은 대문자 산세리프 · 그 외 글자 0" },
       { tag: "08 · 금기", title: "사진도, 스카이라인 적층도 없다", swatch: "#A9483C",
-        body: "사진, 3D, 수채 번짐, 두꺼운 외곽선, 과한 해칭, 형광색, 지나치게 선명한 디지털 광택은 금지입니다. 랜드마크를 위로 층층이 쌓아 올리는 스카이라인 구성도 이 포스터의 언어가 아닙니다.",
-        spec: "사진·3D·번짐·두꺼운 선 0 · 스카이라인 적층 0 · 형광색 0" }
+        body: "사진, 3D, 두꺼운 외곽선, 과한 해칭, 형광색, 지나치게 선명한 디지털 광택은 금지입니다. 수채 번짐은 '어반 스케치' 카드에서만 한두 번의 색면으로 허용하고, 다른 카드에서는 금지입니다. 랜드마크를 위로 층층이 쌓아 올리는 스카이라인 구성도 이 포스터의 언어가 아닙니다.",
+        spec: "사진·3D·두꺼운 선 0 · 스카이라인 적층 0 · 수채 = 스케치 카드만" }
     ],
 
     controls: [
@@ -557,10 +812,10 @@
       { key: "landmark", type: "text", label: "중심 랜드마크", placeholder: "예: Gyeongbokgung Palace main gate",
         hint: "영문 표기를 권합니다. 나머지 두 곳은 도시에 맞춰 자동으로 고릅니다" },
       { key: "season", type: "chips", label: "계절", options: Object.entries(SEASONS).map(([id, v]) => ({ id, label: v.label, hex: v.hex })) },
-      { key: "palette", type: "swatch", label: "플랫 팔레트", options: Object.entries(PALETTES).map(([id, v]) => ({ id, label: v.label, hex: v.hex })) },
+      { key: "palette", type: "swatch", label: "플랫 팔레트", options: Object.entries(PALETTES).map(([id, v]) => ({ id, label: v.label, hex: v.hex })), hideIn: ["kyoto", "tokyo"] },
       { key: "ground", type: "chips", label: "지면", options: Object.entries(GROUNDS).map(([id, v]) => ({ id, label: v.label })) },
       { key: "figures", type: "chips", label: "행인", options: Object.entries(FIGURES).map(([id, v]) => ({ id, label: v.label })) },
-      { key: "sky", type: "chips", label: "하늘", options: Object.entries(SKIES).map(([id, v]) => ({ id, label: v.label })) },
+      { key: "sky", type: "chips", label: "하늘", options: Object.entries(SKIES).map(([id, v]) => ({ id, label: v.label })), hideIn: ["kyoto", "tokyo"] },
       { key: "label", type: "chips", label: "글자",
         options: [
           { id: "cityTop", label: "도시명 좌상단" },
@@ -599,12 +854,17 @@
       { file: "poster/gangneung.jpg", title: "강릉 · 소나무 호수길", caption: "겨울 호수는 조용히 도시를 품는다.", pos: "center 40%",
         preset: "gangneung", seed: { city: "GANGNEUNG", landmark: "Gyeongpodae pavilion", season: "winter", palette: "indigo", ground: "avenue", figures: "family", sky: "white", label: "cityTop", motion: "still", ratio: "4:5" } },
       { file: "poster/suwon.jpg", title: "수원 · 성곽 판화", caption: "성을 돌면 도시가 한 장이 된다.", pos: "center 45%",
-        preset: "suwon", seed: { city: "SUWON", landmark: "Paldalmun gate and the stone fortress wall of Hwaseong", season: "autumn", palette: "pine", ground: "fortress", figures: "four", sky: "white", label: "cityTop", motion: "leaves", ratio: "4:5" } }
+        preset: "suwon", seed: { city: "SUWON", landmark: "Paldalmun gate and the stone fortress wall of Hwaseong", season: "autumn", palette: "pine", ground: "fortress", figures: "four", sky: "white", label: "cityTop", motion: "leaves", ratio: "4:5" } },
+      { file: "poster/kyoto.jpg", title: "교토 · 펜화 골목", caption: "골목 하나에 도시의 표정이 남는다.", pos: "center 45%",
+        preset: "kyoto", seed: { city: "KYOTO", landmark: "a timber machiya shopfront with a noren curtain and a shrine gate beyond", season: "winter", palette: "indigo", ground: "alley", figures: "four", sky: "white", label: "cityTop", motion: "leaves", ratio: "4:5" } },
+      { file: "poster/tokyo.jpg", title: "도쿄 · 어반 스케치", caption: "겨울 거리는 불빛으로 길을 남긴다.", pos: "center 45%",
+        preset: "tokyo", seed: { city: "TOKYO", landmark: "a shopping street under winter lights with a tower silhouette at its end", season: "winter", palette: "coral", ground: "avenue", figures: "four", sky: "white", label: "cityTop", motion: "still", ratio: "4:5" } }
     ],
 
     /* ---------------- 프롬프트 빌더 ---------------- */
     build: {
       imageEn(ctx) {
+        if (ctx.preset.pen) return PEN.imageEn(ctx);
         if (ctx.preset.engrave) return ENGR.imageEn(ctx);
         const season = SEASONS[ctx.get("season").id];
         const pal = PALETTES[ctx.get("palette").id];
@@ -653,6 +913,7 @@
       },
 
       imageKo(ctx) {
+        if (ctx.preset.pen) return PEN.imageKo(ctx);
         if (ctx.preset.engrave) return ENGR.imageKo(ctx);
         const season = SEASONS[ctx.get("season").id];
         const pal = PALETTES[ctx.get("palette").id];
@@ -701,6 +962,7 @@
       },
 
       motionEn(ctx) {
+        if (ctx.preset.pen) return PEN.motionEn(ctx);
         if (ctx.preset.engrave) return ENGR.motionEn(ctx);
         const season = SEASONS[ctx.get("season").id];
         const motion = ctx.get("motion");
@@ -744,6 +1006,7 @@
       },
 
       motionKo(ctx) {
+        if (ctx.preset.pen) return PEN.motionKo(ctx);
         if (ctx.preset.engrave) return ENGR.motionKo(ctx);
         const season = SEASONS[ctx.get("season").id];
         const motion = ctx.get("motion");
