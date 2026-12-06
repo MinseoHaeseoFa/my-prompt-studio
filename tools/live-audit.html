@@ -131,6 +131,101 @@
       };
       brief.click();
       await wait(40);
+      /* 직접 변경 + 프롬프트 적용 — 08 CALLI 엽서(항아리)에서 기차로 바꾸기 */
+      const setCustom = (key, val) => {
+        const el = d.querySelector(`#customFields [data-custom="${key}"]`);
+        if (!el) { rec.errors.push("missing custom field " + key); return; }
+        el.value = val;
+        el.dispatchEvent(new w.Event("input", { bubbles: true }));
+      };
+      const gp = (k) => (d.querySelector("#pre-" + k) || {}).textContent || "";
+      const statusEl = d.querySelector("#applyStatus");
+      const headEl = d.querySelector("#applyStatusHead");
+      rec.custom = {};
+      d.querySelector('[data-style="calli"]').click();
+      await wait(70);
+      d.querySelector('[data-preset="postcard"]').click();
+      await wait(70);
+      rec.custom.before = { state: statusEl.dataset.state, text: statusEl.textContent };
+      rec.custom.jarInTemplate = /항아리|onggi jar/i.test(gp("imageKo") + gp("imageEn"));
+      setCustom("subject", "항아리 대신 눈밭을 달리는 증기 기차");
+      setCustom("mood", "노을빛 주황과 깊은 남색, 따뜻한 분위기");
+      await wait(150);
+      rec.custom.dirty = {
+        state: statusEl.dataset.state,
+        main: statusEl.textContent,
+        head: headEl ? headEl.textContent : null,
+        btnDirty: d.querySelector("#applyBtn").classList.contains("is-dirty"),
+        title: d.querySelector("#resultTitle").textContent,
+        sub: d.querySelector("#resultSub").textContent
+      };
+      d.querySelector("#applyBtn").click();
+      await wait(150);
+      rec.custom.applying = { state: statusEl.dataset.state, text: statusEl.textContent, btn: d.querySelector("#applyBtn").textContent };
+      await wait(900);
+      const keys = ["imageEn", "imageKo", "motionEn", "motionKo"];
+      rec.custom.applied = {
+        state: statusEl.dataset.state,
+        main: statusEl.textContent,
+        head: headEl ? headEl.textContent : null,
+        btn: d.querySelector("#applyBtn").textContent,
+        hasSubject: keys.map((k) => gp(k).includes("증기 기차")),
+        hasMood: keys.map((k) => gp(k).includes("노을빛 주황")),
+        overrideBlock: keys.map((k) => /USER OVERRIDE|사용자 직접 지정/.test(gp(k))),
+        title: d.querySelector("#resultTitle").textContent,
+        sub: d.querySelector("#resultSub").textContent,
+        flashCount: d.querySelectorAll(".prompt-card.flash").length,
+        jarMentions: keys.slice(0, 2).map((k) => (gp(k).match(/항아리/g) || []).length),
+        voidSentence: keys.map((k) => /do not render it|그리지 마세요/.test(gp(k))),
+        measure: measure(w, d)
+      };
+
+      /* 표시 문구를 넣으면 글자 가드가 그 문구만 허용하도록 바뀌는지 */
+      d.querySelector('[data-style="linni"]').click();
+      await wait(70);
+      setCustom("text", "오늘도 고마워");
+      await wait(150);
+      const note = d.querySelector("#guardCustomNote");
+      rec.customText = {
+        state: statusEl.dataset.state,
+        enGuard: gp("imageEn").includes('user-requested on-screen text "오늘도 고마워"'),
+        koGuard: gp("imageKo").includes('사용자가 요청한 표시 문구 "오늘도 고마워"'),
+        oldGuardGone: !gp("imageKo").includes("이 프롬프트가 이미 요청한 글귀 밖의"),
+        captionReplaced: gp("imageKo").includes("오늘도 고마워") && !gp("imageKo").includes("넘어진 자리에도 꽃은 피어난다"),
+        captionInputMirrored: (d.querySelector('#controlFields [data-text="caption"]') || {}).value === "오늘도 고마워",
+        note: note ? { hidden: note.hidden, text: note.textContent } : null
+      };
+
+      /* 초기화가 직접 입력칸까지 비우는지 */
+      d.querySelector("#resetBtn").click();
+      await wait(120);
+      rec.customReset = {
+        subjectEmpty: d.querySelector('#customFields [data-custom="subject"]').value === "",
+        textEmpty: d.querySelector('#customFields [data-custom="text"]').value === "",
+        promptHasTrain: gp("imageKo").includes("증기 기차"),
+        promptHasOldText: gp("imageKo").includes("오늘도 고마워"),
+        state: statusEl.dataset.state,
+        title: d.querySelector("#resultTitle").textContent
+      };
+
+      /* 글이 없는 스타일(05 MINI)에서도 인물·소품과 표시 문구가 들어가는지 */
+      d.querySelector('[data-style="mini"]').click();
+      await wait(70);
+      setCustom("elements", "작은 고양이, 빨간 머플러, 여행 가방");
+      setCustom("text", "출발");
+      await wait(150);
+      d.querySelector("#applyBtn").click();
+      await wait(900);
+      const miniNote = d.querySelector("#guardCustomNote");
+      rec.customMini = {
+        elementsInAll: ["imageEn", "imageKo", "motionEn", "motionKo"].map((k) => gp(k).includes("빨간 머플러")),
+        textInAll: ["imageEn", "imageKo", "motionEn", "motionKo"].map((k) => gp(k).includes("출발")),
+        customGuard: gp("imageKo").includes('화면의 글자는 사용자가 요청한 표시 문구 "출발"뿐'),
+        noteVisible: miniNote ? !miniNote.hidden : false,
+        state: statusEl.dataset.state,
+        title: d.querySelector("#resultTitle").textContent
+      };
+
       rec.after = measure(w, d);
       rec.promptCards = d.querySelectorAll(".prompt-card").length;
     } catch (e) {

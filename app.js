@@ -31,13 +31,114 @@
 
   /* 스타일이 자기 가드를 정의하면 그것을 씁니다. 캘리그라피(08 CALLI)는 문구와
      낙관의 작가명이 곧 작품이라 '서명 금지' 기본 가드로는 의도한 글씨까지 막힙니다. */
-  function guardText(prompt, lang, style, ctx) {
+  function guardText(prompt, lang, style, ctx, customText) {
     let guard = style && style.textGuard && style.textGuard[lang];
     if (typeof guard === "function") guard = guard(ctx);
+    /* 직접 입력한 표시 문구가 있으면, 기본 가드의 "이미 요청한 글귀 밖 금지"를
+       그 문구만 허용하는 문장으로 바꿔 모순이 생기지 않게 합니다. */
+    if (!guard && customText) guard = customTextGuard(customText, lang);
     guard = guard || TEXT_GUARD[lang];
     if (!prompt) return "";
     if (prompt.indexOf(guard) !== -1) return prompt;
     return prompt.replace(/\s+$/, "") + "\n\n" + guard;
+  }
+
+  /* ---------------- 직접 변경(모든 스타일 공통) ---------------- */
+  /* 스타일 파일(data/*.js)은 건드리지 않고, 엔진에서 네 가지 프롬프트 모두에
+     사용자가 적은 요소를 우선 지시(Override block)로 얹습니다. */
+  const CUSTOM_EMPTY = () => ({ subject: "", elements: "", text: "", mood: "" });
+
+  function customState(ss) {
+    if (!ss.custom) ss.custom = CUSTOM_EMPTY();
+    return ss.custom;
+  }
+
+  function customValues(ss) {
+    const c = (ss && ss.custom) || {};
+    return {
+      subject: String(c.subject || "").trim(),
+      elements: String(c.elements || "").trim(),
+      text: String(c.text || "").trim(),
+      mood: String(c.mood || "").trim()
+    };
+  }
+
+  function customActive(v) {
+    return !!(v.subject || v.elements || v.text || v.mood);
+  }
+
+  function customTextGuard(text, lang) {
+    const q = String(text || "").replace(/"/g, "'").trim();
+    if (lang === "en") {
+      return `No date stamp, no time stamp, no signature, no watermark, no logo, and no @ username or social media handle anywhere in the frame; the only lettering allowed in the frame is the user-requested on-screen text "${q}" exactly as written — no other letters, words or captions.`;
+    }
+    return `화면 안에 날짜·시간·서명·워터마크·로고·@ 계정명을 넣지 마세요. 화면의 글자는 사용자가 요청한 표시 문구 "${q}"뿐이며, 그 밖의 다른 글자·문구·캡션은 넣지 마세요.`;
+  }
+
+  function customBlock(ss, lang) {
+    const v = customValues(ss);
+    if (!customActive(v)) return "";
+    const q = v.text.replace(/"/g, "'").trim();
+    if (lang === "en") {
+      const voids = [];
+      if (v.subject) voids.push("the template's default subject or scene");
+      if (v.elements) voids.push("the template's default props, objects or figures");
+      if (v.mood) voids.push("the template's default colour palette");
+      if (v.text) voids.push("the template's default caption");
+      const lines = [
+        "USER OVERRIDE — HIGHEST PRIORITY. Everything above describes the original preset; where it conflicts with the lines below, it is void for this image."
+      ];
+      if (v.subject) lines.push(`• Main subject, scene and background: ${v.subject}`);
+      if (v.elements) lines.push(`• Figures, characters and props: ${v.elements}`);
+      if (v.text) lines.push(`• Written text: exactly "${q}", spelled as written in its original language, in place of the template's own caption`);
+      if (v.mood) lines.push(`• Colour palette and mood: ${v.mood}`);
+      lines.push(
+        `Build the image from the user-specified elements above. Treat any earlier sentence that specifies ${H.joinEn(
+          voids
+        )} as a description of the original template only, and do not render it. Keep the style's medium, rendering technique, lighting logic, texture and framing rules unchanged.`
+      );
+      if (v.text)
+        lines.push(
+          `The only lettering in the frame is the text given above, spelled exactly as written; if the template elsewhere forbids lettering, this text is the single exception to that rule.`
+        );
+      return lines.join("\n");
+    }
+    const voidsKo = [];
+    if (v.subject) voidsKo.push("템플릿의 기본 피사체·장면");
+    if (v.elements) voidsKo.push("템플릿의 기본 소품·사물·인물");
+    if (v.mood) voidsKo.push("템플릿의 기본 색감");
+    if (v.text) voidsKo.push("템플릿의 기본 글귀");
+    const lines = ["[사용자 직접 지정 — 최우선] 위의 모든 문장은 원본 프리셋의 설명이고, 아래 지정과 어긋나는 부분은 이 그림에서 효력을 잃습니다."];
+    if (v.subject) lines.push(`• 주제·장면/배경: ${v.subject}`);
+    if (v.elements) lines.push(`• 인물·소품: ${v.elements}`);
+    if (v.text) lines.push(`• 적을 글: "${q}" — 적은 그대로, 원래 언어로, 템플릿의 글귀 대신`);
+    if (v.mood) lines.push(`• 색감·분위기: ${v.mood}`);
+    lines.push(
+      `위에서 지정한 요소로 새로 구성하세요. 앞부분에서 ${voidsKo.join(
+        ", "
+      )}를 말한 문장은 원본 템플릿 설명일 뿐이므로, 그 대상은 그리지 마세요. 화풍·재질·묘사 기법·빛의 논리·구도 규칙은 그대로 유지합니다.`
+    );
+    if (v.text)
+      lines.push(
+        "화면의 글자는 위에 적은 문구뿐이며, 적은 그대로 씁니다. 템플릿이 글자를 금지하고 있더라도 이 문구만은 그 규칙의 유일한 예외입니다."
+      );
+    return lines.join("\n");
+  }
+
+  const withCustom = (raw, block) => (block ? String(raw || "").replace(/\s+$/, "") + "\n\n" + block : raw);
+
+  const clip = (s, n) => {
+    const t = String(s || "").replace(/\s+/g, " ").trim();
+    return t.length > n ? t.slice(0, n - 1) + "…" : t;
+  };
+
+  function customSummaryKo(v) {
+    const parts = [];
+    if (v.subject) parts.push("장면: " + clip(v.subject, 24));
+    if (v.elements) parts.push("인물·소품: " + clip(v.elements, 24));
+    if (v.text) parts.push("문구: ‘" + clip(v.text, 18) + "’");
+    if (v.mood) parts.push("색감: " + clip(v.mood, 20));
+    return parts.join(" · ");
   }
 
   let currentId = STYLES.length ? STYLES[0].id : null;
@@ -55,7 +156,8 @@
       scene: "",
       caption: first.caption || "",
       captionTouched: false,
-      c: Object.assign({}, style.defaults, (first.seed || {}))
+      c: Object.assign({}, style.defaults, (first.seed || {})),
+      custom: CUSTOM_EMPTY()
     };
     if (first.object && !first.seed) store[style.id].c.objects = [first.object];
     if (first.color && !first.seed) store[style.id].c.color = first.color;
@@ -312,7 +414,41 @@
        예: 04 ZEN의 굵은 먹붓 카드는 장소·잎·인물·낙엽 칩을 쓰지 않습니다. */
     const usable = style.controls.filter((c) => !(c.hideIn && c.hideIn.includes(ss.presetId)));
     $("#controlFields").innerHTML = usable.map((spec) => renderControl(style, ss, spec)).join("");
+    renderCustomFields();
     syncPressed();
+  }
+
+  /* 모든 스타일 공통 — 템플릿에 없는 장면·인물·소품·표시·색을 직접 적는 영역 */
+  function renderCustomFields() {
+    const box = $("#customFields");
+    if (!box) return;
+    const c = customState(state());
+    box.innerHTML = `<div class="custom-block" id="customBlock">
+      <div class="custom-head">
+        <p class="custom-title"><span aria-hidden="true">✏️</span> 장면 · 인물 · 소품 · 표시 · 색 직접 바꾸기</p>
+        <button type="button" class="mini-btn" id="customClearBtn">입력 비우기</button>
+      </div>
+      <p class="custom-lead">템플릿의 기본 피사체(예: 항아리)가 마음에 안 들면 여기에 적으세요. 비워 두면 템플릿 그대로 나오고, 적은 내용은 <b>모든 스타일의 프롬프트 4종</b>에 함께 반영됩니다.</p>
+      <div class="custom-grid">
+        <label class="custom-field">
+          <span class="f-label">주제 · 장면 / 배경</span>
+          <textarea data-custom="subject" rows="2" maxlength="240" placeholder="예: 항아리 대신 눈밭을 달리는 증기 기차">${esc(c.subject || "")}</textarea>
+        </label>
+        <label class="custom-field">
+          <span class="f-label">인물 · 소품</span>
+          <textarea data-custom="elements" rows="2" maxlength="240" placeholder="예: 작은 고양이, 빨간 머플러, 여행 가방">${esc(c.elements || "")}</textarea>
+        </label>
+        <label class="custom-field">
+          <span class="f-label">표시 문구 / 글귀</span>
+          <textarea data-custom="text" rows="2" maxlength="160" placeholder="예: 화면 표지판·배경 등에 넣을 문구">${esc(c.text || "")}</textarea>
+        </label>
+        <label class="custom-field">
+          <span class="f-label">색감 · 분위기</span>
+          <textarea data-custom="mood" rows="2" maxlength="160" placeholder="예: 노을빛 주황과 깊은 남색, 따뜻한 분위기">${esc(c.mood || "")}</textarea>
+        </label>
+      </div>
+      <p class="custom-foot">화풍·재질·빛은 그대로 두고, 위에 적은 피사체·장면·글귀·색을 템플릿 기본값보다 우선합니다.</p>
+    </div>`;
   }
 
   function syncPressed() {
@@ -392,13 +528,19 @@
   function update() {
     const style = current();
     const ss = state();
-    const ctx = makeCtx(style, ss);
+    const cv = customValues(ss);
+    /* 직접 입력한 표시 문구가 있으면, 글이 있는 스타일(린니·유나·캘리)의 글귀도 그 문구로 바꿔
+       프롬프트 안에 두 가지 다른 글자가 함께 나오는 모순을 막습니다. 저장된 글귀는 건드리지 않습니다. */
+    const buildSs = cv.text ? Object.assign({}, ss, { caption: cv.text, captionTouched: true }) : ss;
+    const ctx = makeCtx(style, buildSs);
+    const blockEn = customBlock(ss, "en");
+    const blockKo = customBlock(ss, "ko");
     try {
       prompts = {
-        imageEn: guardText(style.build.imageEn(ctx), "en", style, ctx),
-        imageKo: guardText(style.build.imageKo(ctx), "ko", style, ctx),
-        motionEn: guardText(style.build.motionEn(ctx), "en", style, ctx),
-        motionKo: guardText(style.build.motionKo(ctx), "ko", style, ctx)
+        imageEn: guardText(withCustom(style.build.imageEn(ctx), blockEn), "en", style, ctx, cv.text),
+        imageKo: guardText(withCustom(style.build.imageKo(ctx), blockKo), "ko", style, ctx, cv.text),
+        motionEn: guardText(withCustom(style.build.motionEn(ctx), blockEn), "en", style, ctx, cv.text),
+        motionKo: guardText(withCustom(style.build.motionKo(ctx), blockKo), "ko", style, ctx, cv.text)
       };
     } catch (err) {
       console.warn("prompt build failed", err);
@@ -422,8 +564,33 @@
       title = `${p.label} · ${o.label}`;
       return true;
     });
-    $("#resultTitle").textContent = `${p.emoji || "✦"} ${title}`;
-    $("#resultSub").textContent = summaryOf(style, ss);
+    const hasCustom = customActive(cv);
+    $("#resultTitle").textContent = `${p.emoji || "✦"} ${title}${hasCustom ? " · 직접 변경" : ""}`;
+    $("#resultSub").textContent = [summaryOf(style, ss), hasCustom ? "✏️ " + customSummaryKo(cv) : ""]
+      .filter(Boolean)
+      .join(" · ");
+
+    /* 하단 가드 안내도 직접 입력한 문구에 맞춰 바꿉니다 — 문구를 넣었는데
+       "다른 글자도 넣지 마세요"만 남아 모순되는 것처럼 읽히는 것을 막습니다. */
+    const guardNote = $("#guardCustomNote");
+    if (guardNote) {
+      if (cv.text) {
+        guardNote.innerHTML = style.textGuard
+          ? `직접 입력한 표시 문구 <b>‘${esc(cv.text)}’</b>가 이 스타일의 글귀로 들어가고, <b>낙관·작가명 규칙은 그대로</b> 유지됩니다.`
+          : `직접 입력한 표시 문구 <b>‘${esc(cv.text)}’</b>만 글자로 허용되고, 다른 글자·서명·워터마크·로고는 계속 금지됩니다.`;
+        guardNote.hidden = false;
+      } else {
+        guardNote.hidden = true;
+        guardNote.textContent = "";
+      }
+    }
+
+    /* 글이 있는 스타일은 글귀 입력칸도 같은 문구를 보여 줘 두 칸이 엇갈리지 않게 합니다. */
+    const captionInput = $('#controlFields [data-text="caption"]');
+    if (captionInput) {
+      const want = cv.text || ss.caption || "";
+      if (captionInput.value !== want) captionInput.value = want;
+    }
 
     const ratioSpec = style.controls.find((c) => c.key === "ratio");
     const ratio = (ratioSpec ? ratioSpec.options : window.MPS.RATIOS).find((r) => r.id === ss.c.ratio);
@@ -439,6 +606,101 @@
       b.classList.remove("done");
       b.textContent = "복사";
     });
+  }
+
+  /* ---------------- 적용 상태 표시 ---------------- */
+  /* 실시간 프리뷰는 그대로 두고, 사용자가 직접 고친 내용을 ‘프롬프트 적용’으로
+     확정했는지를 빌더 하단과 결과 헤더에 함께 보여 줍니다. */
+  let applyState = "clean";
+  let applyTimer = null;
+  const APPLY_TEXT = {
+    clean: {
+      main: "✓ 지금 화면의 설정이 프롬프트 4종에 반영되어 있습니다",
+      head: "✓ 프롬프트 4종 반영 상태"
+    },
+    dirty: {
+      main: "수정 내용이 있습니다 — 아래 '프롬프트 적용'을 눌러 반영하세요",
+      head: "● 적용 대기 — '프롬프트 적용'을 누르세요"
+    },
+    applying: {
+      main: "적용 중… 프롬프트 4종을 다시 쓰고 있습니다",
+      head: "적용 중…"
+    },
+    applied: {
+      main: "✓ 프롬프트 4종에 반영 완료",
+      head: "✓ 프롬프트 4종 반영 완료"
+    }
+  };
+
+  function applyBtnReset() {
+    const btn = $("#applyBtn");
+    if (!btn) return;
+    btn.disabled = false;
+    btn.classList.remove("busy");
+    btn.textContent = "✨ 프롬프트 적용";
+  }
+
+  function setApplyState(next) {
+    applyState = next;
+    const conf = APPLY_TEXT[next] || APPLY_TEXT.clean;
+    const main = $("#applyStatus");
+    const head = $("#applyStatusHead");
+    if (main) {
+      main.textContent = conf.main;
+      main.dataset.state = next;
+    }
+    if (head) {
+      head.textContent = conf.head;
+      head.dataset.state = next;
+    }
+    const btn = $("#applyBtn");
+    if (btn) btn.classList.toggle("is-dirty", next === "dirty");
+  }
+
+  function markDirty() {
+    if (applyState === "applying") {
+      clearTimeout(applyTimer);
+      applyBtnReset();
+    }
+    if (applyState !== "dirty") setApplyState("dirty");
+  }
+
+  function flashPromptCards() {
+    $$(".prompt-card").forEach((card) => {
+      card.classList.remove("flash");
+      void card.offsetWidth;
+      card.classList.add("flash");
+      setTimeout(() => card.classList.remove("flash"), 1600);
+    });
+  }
+
+  function applyPrompts() {
+    if (applyState === "applying") return;
+    clearTimeout(applyTimer);
+    update();
+    setApplyState("applying");
+    const btn = $("#applyBtn");
+    if (btn) {
+      btn.disabled = true;
+      btn.classList.add("busy");
+      btn.textContent = "적용 중…";
+    }
+    applyTimer = setTimeout(() => {
+      applyBtnReset();
+      setApplyState("applied");
+      flashPromptCards();
+      toast("프롬프트 4종에 반영했습니다 ✓");
+      if (window.innerWidth <= 1080) scrollToWork();
+    }, 700);
+  }
+
+  function clearCustomFields() {
+    const ss = state();
+    ss.custom = CUSTOM_EMPTY();
+    $$("#customFields textarea").forEach((t) => (t.value = ""));
+    markDirty();
+    update();
+    toast("직접 변경 입력을 비웠습니다");
   }
 
   /* ---------------- actions ---------------- */
@@ -458,6 +720,7 @@
 
     renderControls();
     update();
+    markDirty();
     if (scroll) scrollToWork();
   }
 
@@ -473,6 +736,7 @@
     if (sample.seed) Object.assign(ss.c, sample.seed);
     renderControls();
     update();
+    markDirty();
     scrollToWork();
     toast(`"${sample.title}" 설정을 불러왔습니다`);
   }
@@ -503,6 +767,7 @@
     }
     renderControls();
     update();
+    markDirty();
     toast("랜덤 영감으로 새 프롬프트를 만들었습니다 ✨");
   }
 
@@ -514,12 +779,14 @@
       scene: "",
       caption: first.caption || "",
       captionTouched: false,
-      c: Object.assign({}, style.defaults, (first.seed || {}))
+      c: Object.assign({}, style.defaults, (first.seed || {})),
+      custom: CUSTOM_EMPTY()
     };
     if (first.object && !first.seed) store[style.id].c.objects = [first.object];
     if (first.color && !first.seed) store[style.id].c.color = first.color;
     renderControls();
     update();
+    markDirty();
     toast(`${style.name} 스타일을 처음 상태로 되돌렸습니다`);
   }
 
@@ -536,7 +803,14 @@
     ss.captionTouched = true;
     const input = $('#controlFields [data-text="caption"]');
     if (input) input.value = ss.caption;
+    const cs = customState(ss);
+    if (cs.text) {
+      cs.text = ss.caption;
+      const ct = $('#customFields [data-custom="text"]');
+      if (ct) ct.value = ss.caption;
+    }
     update();
+    markDirty();
   }
 
   /* ---------------- clipboard ---------------- */
@@ -691,6 +965,7 @@
       scene: ss.scene,
       brief,
       c: JSON.parse(JSON.stringify(ss.c)),
+      custom: Object.assign({}, customState(ss)),
       meta: summaryOf(style, ss),
       prompts: JSON.parse(JSON.stringify(prompts))
     };
@@ -711,7 +986,8 @@
       scene: item.scene || "",
       caption: item.caption || "",
       captionTouched: true,
-      c: Object.assign({}, style.defaults, item.c || {})
+      c: Object.assign({}, style.defaults, item.c || {}),
+      custom: Object.assign(CUSTOM_EMPTY(), item.custom || {})
     };
     brief = !!item.brief;
     $("#briefMode").checked = brief;
@@ -722,6 +998,7 @@
     renderGallery();
     update();
     syncPressed();
+    setApplyState("clean");
     $("#builder").scrollIntoView({ behavior: "smooth", block: "start" });
     toast(`"${item.title}" 프롬프트를 불러왔습니다`);
   }
@@ -749,6 +1026,11 @@
       lines.push(`- 설정: ${item.meta || "-"}`);
       if (item.caption) lines.push(`- 글귀: ${item.caption}`);
       if (item.scene) lines.push(`- 직접 입력한 장면: ${item.scene}`);
+      const cv = item.custom || {};
+      if (cv.subject) lines.push(`- 직접 바꾼 주제·장면: ${cv.subject}`);
+      if (cv.elements) lines.push(`- 직접 바꾼 인물·소품: ${cv.elements}`);
+      if (cv.text) lines.push(`- 직접 바꾼 표시 문구: ${cv.text}`);
+      if (cv.mood) lines.push(`- 직접 바꾼 색감·분위기: ${cv.mood}`);
       lines.push(`- 간결 모드: ${item.brief ? "켜짐" : "꺼짐"}`);
       lines.push("");
       lines.push("### 🖼️ 이미지 프롬프트 (English)");
@@ -830,6 +1112,7 @@
       renderGallery();
       update();
       centerActiveTab();
+      markDirty();
       /* 스타일을 바꾸면 늘 페이지 맨 위에서 새 스타일을 보여줍니다 — 깊이 스크롤한 상태에서
          탭을 눌러도 이전 위치에 머물지 않도록 전환 즉시 최상단으로 올립니다.
          html에 scroll-behavior:smooth가 걸려 있어 behavior를 명시하지 않으면 그 규칙을 따라
@@ -845,6 +1128,11 @@
     });
 
     $("#controlForm").addEventListener("click", (e) => {
+      const clearCustom = e.target.closest("#customClearBtn");
+      if (clearCustom) {
+        clearCustomFields();
+        return;
+      }
       const dice = e.target.closest('[data-action="dice"]');
       if (dice) {
         diceCaption();
@@ -875,17 +1163,33 @@
       }
       syncPressed();
       update();
+      markDirty();
     });
 
     $("#controlForm").addEventListener("input", (e) => {
       const input = e.target;
-      if (!input.dataset || !input.dataset.text) return;
+      if (!input.dataset) return;
+      /* 모든 스타일 공통 ‘직접 바꾸기’ 입력 */
+      if (input.dataset.custom) {
+        customState(state())[input.dataset.custom] = input.value;
+        markDirty();
+        update();
+        return;
+      }
+      if (!input.dataset.text) return;
       const ss = state();
       if (input.dataset.text === "scene") {
         ss.scene = input.value;
       } else if (input.dataset.text === "caption") {
         ss.caption = input.value;
         ss.captionTouched = true;
+        /* 직접 바꾸기 칸의 표시 문구가 켜져 있으면 두 칸을 같이 움직입니다 */
+        const cs = customState(ss);
+        if (cs.text) {
+          cs.text = input.value;
+          const ct = $('#customFields [data-custom="text"]');
+          if (ct && ct.value !== input.value) ct.value = input.value;
+        }
       } else {
         /* 도시명·랜드마크처럼 스타일이 정의한 임의의 텍스트 컨트롤 */
         ss.c[input.dataset.text] = input.value;
@@ -896,9 +1200,11 @@
     $("#briefMode").addEventListener("change", (e) => {
       brief = e.target.checked;
       update();
+      markDirty();
       toast(brief ? "간결 모드로 바꿨습니다" : "상세 모드로 바꿨습니다");
     });
 
+    $("#applyBtn").addEventListener("click", applyPrompts);
     $("#randomBtn").addEventListener("click", randomize);
     $("#resetBtn").addEventListener("click", resetStyle);
     $("#saveBtn").addEventListener("click", saveCurrent);
@@ -1012,6 +1318,7 @@
     renderLibrary();
     bind();
     update();
+    setApplyState("clean");
     syncStickyMetrics();
     window.addEventListener("resize", syncStickyMetrics);
     window.addEventListener("load", syncStickyMetrics);

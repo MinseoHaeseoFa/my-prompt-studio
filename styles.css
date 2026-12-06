@@ -454,6 +454,55 @@ main { display: block; }
 
 .controls-foot { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 2px; }
 
+/* ---------- 직접 변경 (모든 스타일 공통) ---------- */
+.custom-block {
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, rgba(247, 227, 222, .55), rgba(252, 248, 240, .92));
+  padding: 14px 15px 15px;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.custom-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.custom-title { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; line-height: 1.45; }
+.custom-lead { margin: 6px 0 12px; font-size: 11.5px; line-height: 1.62; color: var(--ink-soft); }
+.custom-lead b { color: var(--accent-deep); }
+.custom-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.custom-field { display: block; min-width: 0; }
+.custom-field .f-label { margin-bottom: 5px; font-size: 10.5px; }
+.custom-field textarea {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 8px;
+  background: #fff; font: inherit; font-size: 13px; line-height: 1.55; color: var(--ink);
+  resize: vertical; min-height: 54px;
+}
+.custom-field textarea::placeholder { color: #b3a795; }
+.custom-field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.custom-foot { margin: 10px 0 0; font-size: 10.5px; line-height: 1.55; color: var(--ink-faint); }
+.custom-block .mini-btn { flex: none; }
+
+/* ---------- 적용 상태 ---------- */
+.apply-status {
+  margin: 0; font-size: 12px; line-height: 1.6; color: var(--ink-faint);
+  padding: 7px 10px; border-radius: 8px; border: 1px dashed transparent;
+  transition: color .2s, background .2s, border-color .2s;
+}
+.apply-status[data-state="dirty"] {
+  color: var(--accent-deep); background: rgba(201, 119, 110, .1);
+  border-color: rgba(201, 119, 110, .45); font-weight: 600;
+}
+.apply-status[data-state="applying"] { color: var(--ink-soft); background: rgba(36, 31, 25, .05); border-color: var(--line-strong); }
+.apply-status[data-state="applied"] {
+  color: #3f6b4a; background: rgba(96, 140, 105, .12);
+  border-color: rgba(96, 140, 105, .4); font-weight: 600;
+}
+.apply-status.head { margin: 6px 0 0; padding: 0; border: 0; background: none; font-size: 11.5px; }
+
+.btn-apply.is-dirty { animation: applyPulse 1.8s ease-in-out infinite; }
+.btn-apply.busy { opacity: .85; cursor: progress; }
+.btn-apply:disabled { transform: none; }
+@keyframes applyPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(201, 119, 110, .18); }
+  50% { box-shadow: 0 0 0 7px rgba(201, 119, 110, .06); }
+}
+
 /* ---------- result ---------- */
 .result {
   background: rgba(252, 248, 240, .82); border: 1px solid var(--line-strong);
@@ -509,6 +558,12 @@ main { display: block; }
 }
 .copy-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 .copy-btn.done { background: var(--good); border-color: var(--good); color: #fff; }
+.prompt-card.flash { animation: cardFlash 1.5s ease-out; }
+@keyframes cardFlash {
+  0% { box-shadow: 0 0 0 0 rgba(201, 119, 110, .55); border-color: var(--accent); }
+  30% { box-shadow: 0 0 0 4px rgba(201, 119, 110, .22); border-color: var(--accent); }
+  100% { box-shadow: 0 0 0 0 rgba(201, 119, 110, 0); }
+}
 
 .pc-body {
   margin: 0; padding: 12px 13px 16px; font-family: var(--mono);
@@ -706,6 +761,9 @@ main { display: block; }
   .footer { padding: 34px 16px 22px; }
   .lib-toolbar { flex-direction: column; align-items: flex-start; }
   .toast { bottom: 16px; font-size: 12.5px; padding: 9px 16px; }
+  .custom-grid { grid-template-columns: minmax(0, 1fr); }
+  .btn-apply { flex: 1 1 100%; }
+  .apply-status { font-size: 11.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
