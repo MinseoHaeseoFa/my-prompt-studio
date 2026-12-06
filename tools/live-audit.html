@@ -171,7 +171,10 @@
         btn: d.querySelector("#applyBtn").textContent,
         hasSubject: keys.map((k) => gp(k).includes("증기 기차")),
         hasMood: keys.map((k) => gp(k).includes("노을빛 주황")),
-        overrideBlock: keys.map((k) => /USER OVERRIDE|사용자 직접 지정/.test(gp(k))),
+        /* 옛 방식의 우선지시 블록이 남아 있으면 true — 지금은 네 가지 모두 false 여야 합니다 */
+        overrideBlockLeft: keys.map((k) => /USER OVERRIDE|사용자 직접 지정 — 최우선/.test(gp(k))),
+        jarGone: keys.map((k) => !/항아리/.test(gp(k))),
+        labelReplaced: /소품과 곁들이는 표시\(직접 지정\)/.test(gp("imageKo")),
         title: d.querySelector("#resultTitle").textContent,
         sub: d.querySelector("#resultSub").textContent,
         flashCount: d.querySelectorAll(".prompt-card.flash").length,
