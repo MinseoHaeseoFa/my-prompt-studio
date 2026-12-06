@@ -29,7 +29,7 @@ def main() -> int:
     args = ap.parse_args()
 
     prelude = "globalThis.window = globalThis; window.MPS = window.MPS || {};\n"
-    src = [prelude, (DATA / "registry.js").read_text(encoding="utf-8")]
+    src = [prelude, (DATA / "registry.js").read_text(encoding="utf-8"), (DATA / "custom.js").read_text(encoding="utf-8")]
     for name in STYLE_FILES:
         src.append((DATA / name).read_text(encoding="utf-8"))
     src.append((ROOT / "tools" / "audit_engine.js").read_text(encoding="utf-8"))

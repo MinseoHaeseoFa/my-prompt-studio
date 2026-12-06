@@ -254,6 +254,14 @@
       seed: Object.assign({}, p.seed)
     })),
 
+    /* 직접 변경(custom.js 엔진용) — 배경=장면/배경, 자세와 소품=인물·소품, 채색=색감.
+       대사 문단은 글귀 컨트롤이 같은 값을 쓰므로 따로 바꾸지 않습니다. */
+    customSlots: {
+      subject: { ko: ["배경"], en: ["Background"] },
+      elements: { ko: ["자세와 소품"], en: ["Pose and prop"] },
+      mood: { ko: ["채색"], en: ["Colour"] }
+    },
+
     build: {
       imageEn(ctx) {
         const fmt = ctx.get("format");

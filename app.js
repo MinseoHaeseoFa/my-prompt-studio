@@ -22,110 +22,19 @@
   const KO_NUM = { 1: "한", 2: "두", 3: "세", 4: "네", 5: "다섯", 6: "여섯" };
   const COUNT_KO = (n) => `${KO_NUM[n] || n} 가지`;
 
-  /* 날짜·서명·@계정 워터마크 금지 — 스타일 파일이 빠뜨려도 엔진이 네 가지 모두에 마지막으로 붙입니다.
-     글귀(캡션)는 스타일이 의도적으로 그리는 것이라 "위에서 요청한 글귀 외"로 한정합니다. */
-  const TEXT_GUARD = {
-    en: "No date stamp, no time stamp, no signature, no watermark, no logo, and no @ username or social media handle anywhere in the frame; no text beyond the caption this prompt already asks for.",
-    ko: "화면 안에 날짜·시간·서명·워터마크·로고·@ 계정명을 넣지 마세요. 이 프롬프트가 이미 요청한 글귀 밖의 다른 글자도 넣지 마세요."
-  };
-
-  /* 스타일이 자기 가드를 정의하면 그것을 씁니다. 캘리그라피(08 CALLI)는 문구와
-     낙관의 작가명이 곧 작품이라 '서명 금지' 기본 가드로는 의도한 글씨까지 막힙니다. */
-  function guardText(prompt, lang, style, ctx, customText) {
-    let guard = style && style.textGuard && style.textGuard[lang];
-    if (typeof guard === "function") guard = guard(ctx);
-    /* 직접 입력한 표시 문구가 있으면, 기본 가드의 "이미 요청한 글귀 밖 금지"를
-       그 문구만 허용하는 문장으로 바꿔 모순이 생기지 않게 합니다. */
-    if (!guard && customText) guard = customTextGuard(customText, lang);
-    guard = guard || TEXT_GUARD[lang];
-    if (!prompt) return "";
-    if (prompt.indexOf(guard) !== -1) return prompt;
-    return prompt.replace(/\s+$/, "") + "\n\n" + guard;
-  }
-
-  /* ---------------- 직접 변경(모든 스타일 공통) ---------------- */
-  /* 스타일 파일(data/*.js)은 건드리지 않고, 엔진에서 네 가지 프롬프트 모두에
-     사용자가 적은 요소를 우선 지시(Override block)로 얹습니다. */
-  const CUSTOM_EMPTY = () => ({ subject: "", elements: "", text: "", mood: "" });
+  /* 직접 변경(모든 스타일 공통) — data/custom.js 의 엔진이 맡습니다.
+     사용자가 적은 내용은 프롬프트 끝에 덧붙이지 않고, 그 내용을 맡은 본문 문단을
+     찾아 문단 자체를 바꿔치기합니다(모순 없는 한 덩어리). */
+  const CUSTOM = window.MPS.custom;
+  const CUSTOM_EMPTY = () => CUSTOM.empty();
 
   function customState(ss) {
     if (!ss.custom) ss.custom = CUSTOM_EMPTY();
     return ss.custom;
   }
 
-  function customValues(ss) {
-    const c = (ss && ss.custom) || {};
-    return {
-      subject: String(c.subject || "").trim(),
-      elements: String(c.elements || "").trim(),
-      text: String(c.text || "").trim(),
-      mood: String(c.mood || "").trim()
-    };
-  }
-
-  function customActive(v) {
-    return !!(v.subject || v.elements || v.text || v.mood);
-  }
-
-  function customTextGuard(text, lang) {
-    const q = String(text || "").replace(/"/g, "'").trim();
-    if (lang === "en") {
-      return `No date stamp, no time stamp, no signature, no watermark, no logo, and no @ username or social media handle anywhere in the frame; the only lettering allowed in the frame is the user-requested on-screen text "${q}" exactly as written — no other letters, words or captions.`;
-    }
-    return `화면 안에 날짜·시간·서명·워터마크·로고·@ 계정명을 넣지 마세요. 화면의 글자는 사용자가 요청한 표시 문구 "${q}"뿐이며, 그 밖의 다른 글자·문구·캡션은 넣지 마세요.`;
-  }
-
-  function customBlock(ss, lang) {
-    const v = customValues(ss);
-    if (!customActive(v)) return "";
-    const q = v.text.replace(/"/g, "'").trim();
-    if (lang === "en") {
-      const voids = [];
-      if (v.subject) voids.push("the template's default subject or scene");
-      if (v.elements) voids.push("the template's default props, objects or figures");
-      if (v.mood) voids.push("the template's default colour palette");
-      if (v.text) voids.push("the template's default caption");
-      const lines = [
-        "USER OVERRIDE — HIGHEST PRIORITY. Everything above describes the original preset; where it conflicts with the lines below, it is void for this image."
-      ];
-      if (v.subject) lines.push(`• Main subject, scene and background: ${v.subject}`);
-      if (v.elements) lines.push(`• Figures, characters and props: ${v.elements}`);
-      if (v.text) lines.push(`• Written text: exactly "${q}", spelled as written in its original language, in place of the template's own caption`);
-      if (v.mood) lines.push(`• Colour palette and mood: ${v.mood}`);
-      lines.push(
-        `Build the image from the user-specified elements above. Treat any earlier sentence that specifies ${H.joinEn(
-          voids
-        )} as a description of the original template only, and do not render it. Keep the style's medium, rendering technique, lighting logic, texture and framing rules unchanged.`
-      );
-      if (v.text)
-        lines.push(
-          `The only lettering in the frame is the text given above, spelled exactly as written; if the template elsewhere forbids lettering, this text is the single exception to that rule.`
-        );
-      return lines.join("\n");
-    }
-    const voidsKo = [];
-    if (v.subject) voidsKo.push("템플릿의 기본 피사체·장면");
-    if (v.elements) voidsKo.push("템플릿의 기본 소품·사물·인물");
-    if (v.mood) voidsKo.push("템플릿의 기본 색감");
-    if (v.text) voidsKo.push("템플릿의 기본 글귀");
-    const lines = ["[사용자 직접 지정 — 최우선] 위의 모든 문장은 원본 프리셋의 설명이고, 아래 지정과 어긋나는 부분은 이 그림에서 효력을 잃습니다."];
-    if (v.subject) lines.push(`• 주제·장면/배경: ${v.subject}`);
-    if (v.elements) lines.push(`• 인물·소품: ${v.elements}`);
-    if (v.text) lines.push(`• 적을 글: "${q}" — 적은 그대로, 원래 언어로, 템플릿의 글귀 대신`);
-    if (v.mood) lines.push(`• 색감·분위기: ${v.mood}`);
-    lines.push(
-      `위에서 지정한 요소로 새로 구성하세요. 앞부분에서 ${voidsKo.join(
-        ", "
-      )}를 말한 문장은 원본 템플릿 설명일 뿐이므로, 그 대상은 그리지 마세요. 화풍·재질·묘사 기법·빛의 논리·구도 규칙은 그대로 유지합니다.`
-    );
-    if (v.text)
-      lines.push(
-        "화면의 글자는 위에 적은 문구뿐이며, 적은 그대로 씁니다. 템플릿이 글자를 금지하고 있더라도 이 문구만은 그 규칙의 유일한 예외입니다."
-      );
-    return lines.join("\n");
-  }
-
-  const withCustom = (raw, block) => (block ? String(raw || "").replace(/\s+$/, "") + "\n\n" + block : raw);
+  const customValues = (ss) => CUSTOM.values(ss);
+  const customActive = (v) => CUSTOM.active(v);
 
   const clip = (s, n) => {
     const t = String(s || "").replace(/\s+/g, " ").trim();
@@ -185,7 +94,7 @@
   }
 
   /* ---------------- context for style builders ---------------- */
-  function makeCtx(style, ss) {
+  function makeCtx(style, ss, briefMode) {
     const ctrls = {};
     style.controls.forEach((c) => (ctrls[c.key] = c));
 
@@ -224,7 +133,7 @@
       st: ss,
       style,
       preset,
-      brief,
+      brief: briefMode === undefined ? brief : briefMode,
       get,
       list,
       text,
@@ -428,7 +337,7 @@
         <p class="custom-title"><span aria-hidden="true">✏️</span> 장면 · 인물 · 소품 · 표시 · 색 직접 바꾸기</p>
         <button type="button" class="mini-btn" id="customClearBtn">입력 비우기</button>
       </div>
-      <p class="custom-lead">템플릿의 기본 피사체(예: 항아리)가 마음에 안 들면 여기에 적으세요. 비워 두면 템플릿 그대로 나오고, 적은 내용은 <b>모든 스타일의 프롬프트 4종</b>에 함께 반영됩니다.</p>
+      <p class="custom-lead">템플릿의 기본 피사체(예: 항아리)가 마음에 안 들면 여기에 적으세요. 비워 두면 템플릿 그대로 나오고, 적으면 <b>그 내용을 맡은 본문 문단이 사라지고 적은 내용으로 바뀝니다</b> — 프롬프트 4종 모두, 앞뒤가 어긋나지 않는 한 덩어리로 나옵니다. "항아리 대신 노란 호박으로 변경"처럼 적어도 '노란 호박'만 남깁니다.</p>
       <div class="custom-grid">
         <label class="custom-field">
           <span class="f-label">주제 · 장면 / 배경</span>
@@ -447,7 +356,7 @@
           <textarea data-custom="mood" rows="2" maxlength="160" placeholder="예: 노을빛 주황과 깊은 남색, 따뜻한 분위기">${esc(c.mood || "")}</textarea>
         </label>
       </div>
-      <p class="custom-foot">화풍·재질·빛은 그대로 두고, 위에 적은 피사체·장면·글귀·색을 템플릿 기본값보다 우선합니다.</p>
+      <p class="custom-foot">화풍·재질·빛·구도 규칙은 그대로 두고, 위에 적은 장면·인물·소품·글씨·색이 원래 프리셋의 해당 문단을 대신합니다. 간결 모드에서도 직접 변경을 쓰면 모순이 없도록 전체 문장으로 나옵니다.</p>
     </div>`;
   }
 
@@ -531,16 +440,18 @@
     const cv = customValues(ss);
     /* 직접 입력한 표시 문구가 있으면, 글이 있는 스타일(린니·유나·캘리)의 글귀도 그 문구로 바꿔
        프롬프트 안에 두 가지 다른 글자가 함께 나오는 모순을 막습니다. 저장된 글귀는 건드리지 않습니다. */
-    const buildSs = cv.text ? Object.assign({}, ss, { caption: cv.text, captionTouched: true }) : ss;
-    const ctx = makeCtx(style, buildSs);
-    const blockEn = customBlock(ss, "en");
-    const blockKo = customBlock(ss, "ko");
+    const buildSs = cv.text && CUSTOM.hasCaption(style) ? Object.assign({}, ss, { caption: cv.text, captionTouched: true }) : ss;
+    /* 직접 변경이 있으면 간결 모드에서도 본문을 바꿔치기한 전체 문장으로 씁니다 —
+       짧은 버전은 프리셋 문장을 한 줄로 이어 붙인 것이라, 바꾼 곳과 옛 문장이 섞이면
+       바로 모순이 됩니다. */
+    const briefOverride = brief && customActive(cv);
+    const ctx = makeCtx(style, buildSs, briefOverride ? false : undefined);
     try {
       prompts = {
-        imageEn: guardText(withCustom(style.build.imageEn(ctx), blockEn), "en", style, ctx, cv.text),
-        imageKo: guardText(withCustom(style.build.imageKo(ctx), blockKo), "ko", style, ctx, cv.text),
-        motionEn: guardText(withCustom(style.build.motionEn(ctx), blockEn), "en", style, ctx, cv.text),
-        motionKo: guardText(withCustom(style.build.motionKo(ctx), blockKo), "ko", style, ctx, cv.text)
+        imageEn: CUSTOM.finish(style, style.build.imageEn(ctx), "image", "en", cv, ctx),
+        imageKo: CUSTOM.finish(style, style.build.imageKo(ctx), "image", "ko", cv, ctx),
+        motionEn: CUSTOM.finish(style, style.build.motionEn(ctx), "motion", "en", cv, ctx),
+        motionKo: CUSTOM.finish(style, style.build.motionKo(ctx), "motion", "ko", cv, ctx)
       };
     } catch (err) {
       console.warn("prompt build failed", err);

@@ -67,11 +67,12 @@
 
   function build(style, ss, brief) {
     const ctx = makeCtx(style, ss, brief);
+    const v = ss.custom || (window.MPS.custom ? window.MPS.custom.empty() : {});
     return {
-      imageEn: guardText(style.build.imageEn(ctx), "en", style, ctx),
-      imageKo: guardText(style.build.imageKo(ctx), "ko", style, ctx),
-      motionEn: guardText(style.build.motionEn(ctx), "en", style, ctx),
-      motionKo: guardText(style.build.motionKo(ctx), "ko", style, ctx)
+      imageEn: window.MPS.custom.finish(style, style.build.imageEn(ctx), "image", "en", v, ctx),
+      imageKo: window.MPS.custom.finish(style, style.build.imageKo(ctx), "image", "ko", v, ctx),
+      motionEn: window.MPS.custom.finish(style, style.build.motionEn(ctx), "motion", "en", v, ctx),
+      motionKo: window.MPS.custom.finish(style, style.build.motionKo(ctx), "motion", "ko", v, ctx)
     };
   }
 

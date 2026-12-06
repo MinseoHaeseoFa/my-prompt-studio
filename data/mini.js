@@ -486,6 +486,58 @@
     ],
 
     /* ---------------- 프롬프트 빌더 ---------------- */
+    /* 직접 변경(custom.js 엔진용) — 장면 지시=인형이 하는 동작, 소품=소품, 세트와 빛=배경색·빛.
+       세트 규칙(이음새 없는 단색 배경)은 이 스타일의 뼈대라 keep 으로 남깁니다. */
+    customSlots: {
+      subject: { ko: ["장면 지시"], en: ["Scene direction"] },
+      elements: { ko: ["소품"], en: ["Prop"] },
+      mood: {
+        ko: ["세트와 빛"],
+        en: ["Set and light"],
+        keep: {
+          ko: "배경은 이음새 없이 이어지고, 지평선도 벽 이음새도 바닥 질감도 없습니다.",
+          en: "the backdrop stays seamless, with no horizon, no wall seam and no floor texture."
+        }
+      },
+      text: {
+        insert: { ko: "글씨", en: "Lettering" },
+        template: {
+          ko: (v) => `글씨: 세트 한쪽에 "${v}"를 작게 넣고, 그 밖의 글자는 넣지 않습니다.`,
+          en: (v) => `Lettering: the words "${v}" small on one side of the set, and nothing else written.`
+        }
+      },
+      motionFix: {
+        ko: [
+          {
+            when: ["elements"],
+            label: "보행",
+            text:
+              "보행: 진짜 8동작 사이클 — contact, down, passing, up, 그리고 반대발 contact. 뒤꿈치가 땅에 닿으면 딛는 동안 그대로 고정되고 발끝이 마지막에 떨어집니다. 몸의 상하 흔들림은 1.5px을 넘지 않고, 팔은 반대로 흔들리며 코트 자락과 머리카락은 한 프레임 늦게 따라옵니다. 지정한 소품은 인형에 붙은 채 함께 움직이고, 발밑에서 미끄러지지 않습니다."
+          }
+        ],
+        en: [
+          {
+            when: ["elements"],
+            label: "Gait",
+            text:
+              "Gait: a real eight-phase walk — contact, down, passing, up, then contact on the other foot. The heel plants and stays locked through the stance, the toe peels off last, and the body bobs no more than 1.5 px. Arms counter-swing and the coat hem and hair lag a frame behind. The specified props ride along with the figure and never slide."
+          }
+        ]
+      },
+      ban: {
+        text: {
+          ko: [
+            ["모든 글자, ", "지정한 문구 밖의 모든 글자, "],
+            ["모든 글자 추가를 금지합니다", "지정한 문구 밖의 글자 추가를 금지합니다"]
+          ],
+          en: [
+            ["any lettering, ", "any lettering beyond the specified phrase, "],
+            ["no text of any kind", "no text beyond the specified phrase"]
+          ]
+        }
+      }
+    },
+
     build: {
       imageEn(ctx) {
         const fig = FIGURES[ctx.get("figure").id];

@@ -478,6 +478,31 @@
     ],
 
     /* ---------------- 프롬프트 빌더 ---------------- */
+    /* 직접 변경(custom.js 엔진용) — 장면=곳과 날씨, 인물=초상의 주인공, 색과 빛=팔레트.
+       인물을 바꾸면 출력 문단의 '단일 인물'도 함께 정리합니다. */
+    customSlots: {
+      subject: { ko: ["장면"], en: ["Scene"] },
+      elements: { ko: ["인물"], en: ["Subject"] },
+      mood: { ko: ["색과 빛"], en: ["Colour and light"] },
+      text: {
+        insert: { ko: "글씨", en: "Lettering" },
+        template: {
+          ko: (v) => `글씨: "${v}" 한 줄을 종이 아래 빈 자리에 연필로 작게 넣고, 그 밖의 글자는 넣지 않습니다.`,
+          en: (v) => `Lettering: one small pencil line reading "${v}" in the empty lower margin; no other writing.`
+        }
+      },
+      ban: {
+        elements: {
+          ko: [["단일 인물, ", ""]],
+          en: [["single person, ", ""], ["two figures, ", ""]]
+        },
+        text: {
+          ko: [["모든 글자 추가를 금지합니다", "지정한 문구 밖의 글자 추가를 금지합니다"]],
+          en: [["no text of any kind", "no text beyond the specified phrase"]]
+        }
+      }
+    },
+
     build: {
       imageEn(ctx) {
         const subj = SUBJECTS[ctx.get("subject").id];

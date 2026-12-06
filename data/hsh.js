@@ -326,6 +326,34 @@
         preset: "wisteria-walk", seed: { motion: "walk", curtain: "wisteria", cast: "girl", companion: "puppy", ground: "gravel", palette: "auto", ratio: "9:16", light: "overcast", particle: "some" } }
     ],
 
+    /* 직접 변경(custom.js 엔진용) — 하단 문단이 지면과 인물·동반 동물을 함께 맡습니다.
+       글자가 없는 스타일이라, 표시 문구를 적으면 글씨 문단을 새로 넣고 마지막
+       문단의 '글자 없음' 금지를 그 문구만 허용하는 문장으로 바꿉니다. */
+    customSlots: {
+      subject: { ko: ["하단"], en: ["Lower band"] },
+      elements: { ko: ["하단"], en: ["Lower band"] },
+      mood: { ko: ["팔레트"], en: ["Palette"] },
+      text: {
+        insert: { ko: "글씨", en: "Lettering" },
+        template: {
+          ko: (v) => `글씨: 손글씨로 "${v}" 한 줄을 남기고, 그 밖의 글자는 넣지 않습니다.`,
+          en: (v) => `Lettering: one hand-lettered line reading "${v}", and no other lettering.`
+        }
+      },
+      ban: {
+        text: {
+          ko: [
+            ["글자·레터링·워터마크·서명·액자·테두리 없음", "글자는 지정한 문구 한 줄뿐이고, 그 밖의 레터링·워터마크·서명·액자·테두리는 없습니다"],
+            ["글자·장면 전환은 모두 금지합니다", "지정한 문구 밖의 글자와 장면 전환은 모두 금지합니다"]
+          ],
+          en: [
+            ["No text, no letters, no watermark, no signature, no frame, no border.", "The only lettering is the one hand-lettered line given above; no other text, watermark, signature, frame or border."],
+            ["no text, no transitions between shots", "no text beyond the one hand-lettered line, no transitions between shots"]
+          ]
+        }
+      }
+    },
+
     build: {
       imageEn(ctx) {
         const cur = ctx.get("curtain");

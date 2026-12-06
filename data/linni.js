@@ -404,6 +404,57 @@
     ],
 
     /* ---------------- 프롬프트 빌더 ---------------- */
+    /* 직접 변경(custom.js 엔진용) — 구도 문단이 장면과 칸 연출을 함께 맡습니다.
+       칸 형식(가로 5칸)은 이 스타일의 뼈대라 keep 으로 남기고, 그 뒤 장면 설명을
+       사용자가 적은 내용으로 바꿔치기합니다. */
+    customSlots: {
+      subject: {
+        ko: ["구도"],
+        en: ["Composition"],
+        keep: {
+          ko: "가로 5칸 연속. 칸을 나누는 선은 긋지 않고 종이 여백으로만 구분합니다.",
+          en: "five panels in one wide horizontal strip, read left to right, with the gutters kept as empty paper."
+        }
+      },
+      elements: {
+        ko: ["상징 오브젝트"],
+        en: [],
+        starts: { en: ["Only these symbolic objects appear"] }
+      },
+      mood: { ko: ["색"], en: ["Palette"] },
+      /* 영상 — 프리셋의 오브젝트와 포인트 컬러를 가리키던 두 문단만 지정 내용에 맞춰 씁니다. */
+      motionFix: {
+        ko: [
+          {
+            when: ["subject", "elements"],
+            label: "미세 움직임은 이것뿐입니다",
+            text:
+              "미세 움직임은 이것뿐입니다: 지정한 요소에만 — 인물이 2.5초에 걸쳐 한 번 숨을 쉬고(어깨가 1~2px), 2초 부근에 한 번 눈을 깜빡이며, 소품은 2px 이내로 한 번 흔들립니다. 빛 속 먼지 한 점이 천천히 흘러갑니다."
+          },
+          {
+            when: ["mood"],
+            label: "질감",
+            text:
+              "질감: 종이 섬유 결와 크림색(#F6EEE0)은 실제 종이를 촬영한 것처럼 완전히 고정됩니다. 잉크선만 2프레임 간격으로 다시 그려져 1px 이내로 미세하게 떨립니다(보일링). 포인트 컬러 면적은 깜빡이거나 밝아지지 않습니다."
+          }
+        ],
+        en: [
+          {
+            when: ["subject", "elements"],
+            label: "Micro-motion, and only this",
+            text:
+              "Micro-motion, and only this: the figure breathes once (shoulders rise 1–2 px over 2.5 s and settle) and blinks once around the 2-second mark; the specified props sway no more than 2 px, once per loop; a single dust mote drifts through the light."
+          },
+          {
+            when: ["mood"],
+            label: "Texture",
+            text:
+              "Texture: the paper grain and the cream tone (#F6EEE0) stay perfectly fixed, like a photographed sheet of paper. The ink lines may boil — redrawn on twos with a jitter of no more than one pixel. The accent colour area does not flicker or brighten."
+          }
+        ]
+      }
+    },
+
     build: {
       imageEn(ctx) {
         const comp = ctx.get("composition");

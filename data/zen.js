@@ -568,6 +568,33 @@
     ],
 
     /* ---------------- 프롬프트 빌더 ---------------- */
+    /* 직접 변경(custom.js 엔진용) — '장면 지시'가 그 그림의 장면을 한 줄로 정합니다.
+       인물=사람·동물, 색=잎과 인물 옷 색. 나무·바닥은 이 화풍의 뼈대라 건드리지 않습니다. */
+    customSlots: {
+      subject: { ko: ["장면 지시", "장면"], en: ["Scene direction", "Scene"] },
+      elements: { ko: ["인물"], en: ["Figures"] },
+      mood: { ko: ["색"], en: ["Colour"] },
+      text: {
+        insert: { ko: "글씨", en: "Lettering" },
+        template: {
+          ko: (v) => `글씨: "${v}" 한 줄을 같은 먹선으로 작게 넣고, 그 밖의 글자는 넣지 않습니다.`,
+          en: (v) => `Lettering: one short line reading "${v}", drawn in the same ink line; no other lettering.`
+        }
+      },
+      ban: {
+        text: {
+          ko: [
+            ["인물·소품 추가·글자를 금지합니다", "인물·소품 추가와 지정한 문구 밖의 글자를 금지합니다"],
+            ["새 인물·글자 추가는 모두 금지합니다", "새 인물과 지정한 문구 밖의 글자 추가는 모두 금지합니다"]
+          ],
+          en: [
+            ["no added characters or objects, no text.", "no added characters or objects, and no text beyond the specified line."],
+            ["no new characters, no added text.", "no new characters, and no text beyond the specified line."]
+          ]
+        }
+      }
+    },
+
     build: {
       imageEn(ctx) {
         if (ctx.preset.bold) return BOLD.imageEn(ctx);

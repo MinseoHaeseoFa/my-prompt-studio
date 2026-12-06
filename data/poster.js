@@ -862,6 +862,29 @@
     ],
 
     /* ---------------- 프롬프트 빌더 ---------------- */
+    /* 직접 변경(custom.js 엔진용) — 주제=도시와 랜드마크, 인물=행인, 색=플랫 팔레트,
+       글자=좌상단 도시명 자리. 주제를 바꾸고 표시 문구를 적지 않으면 예전 도시명이
+       남아 어긋나므로 그때는 글자 문단을 함께 던집니다(dropUnless). */
+    customSlots: {
+      subject: {
+        ko: ["주제"],
+        en: ["Subject"],
+        drop: { ko: ["글자"], en: ["Lettering"] },
+        dropUnless: "text",
+        dropAlways: { ko: ["장면 지시"], en: ["Scene direction"] }
+      },
+      elements: { ko: ["인물", "사람"], en: ["Figures", "People"] },
+      mood: { ko: ["색", "잉크와 종이"], en: ["Colour", "Ink and paper"] },
+      text: {
+        ko: ["글자"],
+        en: ["Lettering"],
+        template: {
+          ko: (v) => `글자(직접 지정): "${v}"를 포스터의 유일한 글자로 넣습니다 — 좌상단에 작게, 자간을 조금 벌리고 주변에 넉넉한 여백을 두고. 모든 표지판·현판·간판은 비워 둡니다.`,
+          en: (v) => `Lettering (user-specified): set "${v}" as the poster's only lettering — small at the upper left, a little letter-spaced, with ample clearance; every sign and plaque stays blank.`
+        }
+      }
+    },
+
     build: {
       imageEn(ctx) {
         if (ctx.preset.pen) return PEN.imageEn(ctx);

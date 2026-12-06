@@ -343,6 +343,52 @@
     })),
 
     /* ---------------- 프롬프트 빌더 ---------------- */
+    /* 직접 변경(custom.js 엔진용) — 장면 지시=아이가 놓인 자세와 자리, 진짜 울 소품=얹는 소품,
+       울 색=소품의 유일한 색. 글자가 없는 스타일이라 표시 문구를 적으면 글씨 문단을 넣고
+       '글자 없음' 금지를 그 문구만 허용하는 문장으로 바꿉니다. */
+    customSlots: {
+      subject: { ko: ["장면 지시"], en: ["Scene direction"] },
+      elements: { ko: ["진짜 울 소품"], en: ["Real wool"] },
+      mood: { ko: ["울 색"], en: ["Colour of the wool"] },
+      text: {
+        insert: { ko: "글씨", en: "Lettering" },
+        template: {
+          ko: (v) => `글씨: "${v}" 한 줄을 빈 종이 쪽에 연필로 작게 넣고, 그 밖의 글자는 넣지 않습니다.`,
+          en: (v) => `Lettering: one pencil line reading "${v}" in the empty paper; no other lettering.`
+        }
+      },
+      motionFix: {
+        ko: [
+          {
+            when: ["elements"],
+            label: "물리적으로 고정되는 것",
+            text:
+              "물리적으로 고정되는 것: 종이와 얹은 소품은 완전히 멈춰 있습니다. 섬유가 바스락거리지 않고, 형태가 변하지 않으며, 종이 위 그림자도 고정입니다. 스톱모션도, 소품을 옮기는 손도, 종이가 미끄러지는 것도 없습니다."
+          }
+        ],
+        en: [
+          {
+            when: ["elements"],
+            label: "What stays physical",
+            text:
+              "What stays physical: the paper and everything laid on it hold perfectly still. The fibres never rustle, shapes never change, and the shadow stays fixed. No stop-motion, no hand moving a prop, no paper sliding."
+          }
+        ]
+      },
+      ban: {
+        text: {
+          ko: [
+            ["글자·손글씨·숫자·날짜·캡션·서명·워터마크·로고, ", "지정한 문구 밖의 글자·숫자·날짜·캡션·서명·워터마크·로고, "],
+            ["플래시 금지, 글자 금지", "플래시 금지, 지정한 문구 밖의 글자 금지"]
+          ],
+          en: [
+            ["any lettering, handwriting, numbers, dates, captions, signatures, watermarks or logos", "any lettering, handwriting, numbers, dates or captions other than the specified phrase, and no signatures, watermarks or logos"],
+            ["no text.", "no text beyond the specified phrase."]
+          ]
+        }
+      }
+    },
+
     build: {
       imageEn(ctx) {
         const fig = FIGURES[ctx.get("figure").id];
