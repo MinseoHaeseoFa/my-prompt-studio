@@ -122,31 +122,36 @@
       label: "가로수 대로",
       en: "one continuous civic avenue with a low stone kerb, a curved garden path leading the eye toward the focal entrance",
       ko: "낮은 돌 턱이 이어지는 하나의 가로수 대로, 시선을 중심 입구로 끌고 가는 곡선 정원길",
-      short: "a leafy civic avenue"
+      short: "a leafy civic avenue",
+      shortKo: "가로수 대로"
     },
     riverside: {
       label: "강변 산책로",
       en: "a riverside promenade with a thin railing and a low embankment, the water drawn with a few rhythmic horizontal strokes",
       ko: "가는 난간과 낮은 제방이 있는 강변 산책로, 물은 리듬 있는 가로획 몇 줄로",
-      short: "a riverside promenade"
+      short: "a riverside promenade",
+      shortKo: "강변 산책로"
     },
     plaza: {
       label: "광장",
       en: "a broad paved plaza of regular stone joints, planters and low bollards keeping the scale",
       ko: "규칙적인 돌 이음선이 깔린 넓은 광장, 화분과 낮은 볼라드가 규모를 잡아 주는",
-      short: "a broad stone plaza"
+      short: "a broad stone plaza",
+      shortKo: "넓은 돌광장"
     },
     alley: {
       label: "골목길",
       en: "a narrow old alley whose stone paving and low walls step down between the buildings",
       ko: "건물 사이로 낮은 담장과 돌바닥이 계단처럼 이어지는 좁은 옛 골목",
-      short: "a narrow old alley"
+      short: "a narrow old alley",
+      shortKo: "좁은 옛 골목"
     },
     fortress: {
       label: "성곽길",
       en: "a curving stone fortress path with a low crenellated parapet running along one side, the paving leading around the wall to the focal gate",
       ko: "한쪽으로 낮은 여장이 이어지는 굽은 성곽 돌길, 바닥이 담장을 돌아 중심 대문으로 이어지는",
-      short: "a curving fortress path"
+      short: "a curving fortress path",
+      shortKo: "굽은 성곽 돌길"
     }
   };
 
@@ -364,6 +369,40 @@
         ko: "겨울 저녁의 상가 거리, 따뜻한 전구를 감은 앙상한 가로수, 왼쪽의 밝은 상점 창, 거리 끝의 탑 실루엣"
       },
       seed: { city: "TOKYO", landmark: "a shopping street under winter lights with a tower silhouette at its end", season: "winter", palette: "coral", ground: "avenue", figures: "four", sky: "white", label: "cityTop", motion: "still", ratio: "4:5" }
+    },
+    {
+      /* 사진 × 기하 변형 — 위 절반 실제 사진, 아래 절반 색면 추상.
+         duo: true 이면 아래 DUO 빌더가 4종 프롬프트를 대신 씁니다. */
+      id: "duo",
+      emoji: "🪞",
+      label: "사진 × 기하 대조",
+      thumb: "poster/duo.jpg",
+      thumbPos: "center 42%",
+      caption: "같은 자리를 두 번 본다.",
+      captions: ["같은 자리를 두 번 본다.", "풍경은 반쯤 기억으로 남는다.", "도시는 사진과 색으로 나뉜다."],
+      duo: true,
+      scene: {
+        en: "the same city view on both halves — a real photograph above, its shapes reduced to soft colour fields below, meeting without a seam",
+        ko: "위아래가 같은 도시 풍경 — 위는 실제 사진, 아래는 그 형태를 부드러운 색면으로 줄인 추상, 이음선 없이 맞닿아 있습니다"
+      },
+      seed: { city: "HALONG", landmark: "limestone karst hills rising from a calm bay with one small boat crossing the water", season: "summer", palette: "coral", ground: "riverside", figures: "none", sky: "pale", label: "none", motion: "still", ratio: "4:5" }
+    },
+    {
+      /* 보태니컬 라인 변형 — 가는 잉크선 + 플랫 채색, 도시의 식물이 화면을 감쌈.
+         bota: true 이면 아래 BOTA 빌더가 4종 프롬프트를 대신 씁니다. */
+      id: "botanical",
+      emoji: "🌱",
+      label: "보태니컬 라인",
+      thumb: "poster/botanical.jpg",
+      thumbPos: "center 42%",
+      caption: "도시의 풍경을, 한 장의 식물 도감처럼.",
+      captions: ["도시의 풍경을, 한 장의 식물 도감처럼.", "가는 선 하나에 도시가 담긴다.", "잎과 건물이 같은 종이 위에."],
+      bota: true,
+      scene: {
+        en: "the focal landmark in the middle distance, local buildings at their real proportions, and the city's own plants and flowers framing the view from the corners",
+        ko: "중간 거리에 중심 랜드마크, 실제 비례 그대로의 지역 건물, 그리고 모서리에서 화면을 감싸는 그 도시의 식물과 꽃"
+      },
+      seed: { city: "TOKYO", landmark: "Senso-ji temple gate with its five-storey pagoda behind it", season: "spring", palette: "sage", ground: "alley", figures: "couple", sky: "white", label: "cityTop", motion: "leaves", ratio: "4:5" }
     }
   ];
 
@@ -472,7 +511,9 @@
           motion.id === "pan"
             ? `The whole sheet slides sideways three percent like a camera passing a framed print; the carving stays rigid.`
             : motion.id === "breathe"
-              ? `An almost imperceptible two percent push-in while one pedestrian takes a single step.`
+              ? (ctx.get("figures").id === "none"
+                  ? `An almost imperceptible two percent push-in over the still print.`
+                  : `An almost imperceptible two percent push-in while one pedestrian takes a single step.`)
               : motion.id === "still"
                 ? `The print holds completely still.`
                 : `Locked camera; ${season.driftEn} across the unprinted white sky.`,
@@ -511,7 +552,9 @@
           motion.id === "pan"
             ? `액자에 걸린 판화 앞을 지나가는 카메라처럼 종이 전체가 3퍼센트 옆으로 흐르고, 조각은 단단히 고정됩니다.`
             : motion.id === "breathe"
-              ? `거의 느껴지지 않는 2퍼센트 푸시인, 행인 하나가 한 걸음 딛는 동안.`
+              ? (ctx.get("figures").id === "none"
+                  ? `거의 느껴지지 않는 2퍼센트 푸시인, 멈춰 있는 판화 위에서.`
+                  : `거의 느껴지지 않는 2퍼센트 푸시인, 행인 하나가 한 걸음 딛는 동안.`)
               : motion.id === "still"
                 ? `판화가 완전히 멈춰 있습니다.`
                 : `카메라 고정, ${season.driftKo}이 인쇄되지 않은 흰 하늘을 가로지릅니다.`,
@@ -757,6 +800,284 @@
     }
   };
 
+  /* ---------- 사진 × 기하 변형 (duo: true 프리셋 전용) ----------
+     위 절반은 실제 사진, 아래 절반은 같은 장면을 부드러운 색면과 단순한
+     기하 형태로 줄인 추상. 이음선도 구분선도 없이 한 장으로 붙고 글자는 없다. */
+  const DUO = {
+    imageEn(ctx) {
+      const season = SEASONS[ctx.get("season").id];
+      const ground = GROUNDS[ctx.get("ground").id];
+      const figs = PEN_FIGS[ctx.get("figures") ? ctx.get("figures").id : "none"] || PEN_FIGS.none;
+      const ratio = ctx.get("ratio");
+      const landmark = ctx.text("landmark").trim() || "the city's best-known view";
+      const sceneEn = ctx.scene("en");
+
+      if (ctx.brief) {
+        return [
+          `A two-part city diptych, ${ratio.en}: a real photograph above and the same view reduced to soft flat colour below, one sheet with no seam and no lettering.`,
+          `Subject: ${landmark}, reached along ${ground.short}.`,
+          `Upper half: a true photograph — natural light, real lens, steady depth of field.`,
+          `Lower half: the same silhouettes as broad soft-edged colour fields and simple bands, no outline, no texture, unpainted areas left pure white.`,
+          `Season: ${season.short}, carried in the photograph's own light. ${H.cap(figs.en)}.`,
+          `No text, no border, no frame.`
+        ].join(" ");
+      }
+
+      return [
+        `A two-part city diptych on one sheet — the upper half a real photograph, the lower half the same view rebuilt as soft flat colour and simple geometry, the halves meeting edge to edge with no gap, no divider and no frame.`,
+        `Subject: ${landmark} — the view a visitor would stop for, seen from ${ground.short}.`,
+        `Upper half, photograph: a real photographic image, natural light, true perspective, believable depth of field and fine grain, the season's own colour and the real texture of every surface. It is a photograph, not a drawing.`,
+        `Lower half, abstraction: the same composition reduced to a few broad, soft-edged colour fields and simple bands — the curve of the skyline, the line of the water or road, one upright mass, one small shape where a boat rested on the water. Edges are airbrushed soft, each field holds a slight internal gradient, and there is no outline, no hatching, no texture and no detail. Where the abstraction has nothing to say, the area stays pure white #FFFFFF.`,
+        `Palette: ${season.toneEn}, carried from the photograph into the lower half and kept muted — no colour that is not already in the picture.`,
+        `Join: the photograph's main horizontal continues into the abstraction at the same height, so the two halves read as one view rather than two pictures glued together.`,
+        `Season: ${season.short} — its light, its colours and its foliage kept exactly as the photograph has them.`,
+        `Figures: ${figs.en}.`,
+        `Lettering: none at all — no city name, no caption, no date, no logo, no signature and no watermark.`,
+        `Scene direction: ${H.cap(H.stripDot(sceneEn))}.`,
+        `Mood: quiet and slightly nostalgic — a travel note where an image and its memory sit side by side.`,
+        `Output: one finished diptych, ${ratio.en}, high resolution, true photographic grain above and a matte printed flatness below.`,
+        `Avoid: any text or lettering, borders, frames, divider lines, drop shadows, torn-paper collage, two unrelated pictures, 3D render, neon or oversaturated colour, painted detail in the lower half, logos, signatures and watermarks.`
+      ].join("\n\n");
+    },
+
+    imageKo(ctx) {
+      const season = SEASONS[ctx.get("season").id];
+      const ground = GROUNDS[ctx.get("ground").id];
+      const figs = PEN_FIGS[ctx.get("figures") ? ctx.get("figures").id : "none"] || PEN_FIGS.none;
+      const ratio = ctx.get("ratio");
+      const landmark = ctx.text("landmark").trim() || "그 도시에서 가장 많이 찾는 풍경";
+      const sceneKo = ctx.scene("ko");
+
+      if (ctx.brief) {
+        return [
+          `위아래 두 칸으로 나뉜 도시 대조 그림, ${ratio.ko}. 위는 실제 사진, 아래는 같은 풍경을 부드러운 플랫 색면으로 줄인 추상, 한 장에 이음선도 글자도 없이.`,
+          `주제: ${landmark}, ${ground.shortKo}에서 바라본.`,
+          `윗절반: 자연광·실제 렌즈·고른 심도의 진짜 사진.`,
+          `아랫절반: 같은 실루엣을 넓고 부드러운 가장자리의 색면과 단순한 띠로, 윤곽선도 질감도 없이, 빈 자리는 순백.`,
+          `계절: ${season.label}, 사진의 빛에 그대로. ${figs.ko}.`,
+          `글자·테두리·액자 없음.`
+        ].join(" ");
+      }
+
+      return [
+        `한 장 위에 위아래로 나뉜 도시 대조 그림 — 위 절반은 실제 사진, 아래 절반은 같은 풍경을 부드러운 플랫 색면과 단순한 기하 형태로 다시 지은 추상, 두 절반은 틈이나 구분선 없이 가장자리를 맞대어 붙습니다.`,
+        `주제: ${landmark} — 여행자가 멈춰 서서 보는 그 풍경, ${ground.shortKo}에서 바라본.`,
+        `위 절반, 사진: 자연광의 실제 사진입니다. 실제 렌즈의 원근과 믿을 만한 심도, 고운 입자, 계절 본래의 색과 각 표면의 진짜 질감. 그림이 아니라 사진입니다.`,
+        `아래 절반, 추상: 같은 구도를 넓고 부드러운 색면 몇 개와 단순한 띠로 줄입니다 — 스카이라인의 곡선, 물이나 길의 선, 세로로 선 덩어리 하나, 배가 머물던 자리의 작은 모양 하나. 가장자리는 에어브러시처럼 부드럽고 색면마다 옅은 그라데이션이 도는 대신 윤곽선도 해칭도 질감도 세부도 없습니다. 추상이 할 말이 없는 자리는 순백 #FFFFFF로 비워 둡니다.`,
+        `색: ${season.toneKo}. 사진에서 그대로 옮겨 아래 절반에 절제되게 쓰고, 사진에 없는 색은 넣지 않습니다.`,
+        `이음: 사진의 주된 수평선이 같은 높이로 추상까지 이어져, 두 장을 붙인 것이 아니라 한 풍경으로 읽힙니다.`,
+        `계절: ${season.label} — 사진이 가진 빛과 색, 나뭇잎을 그대로 두고, 일부러 다른 계절처럼 바꾸지 않습니다.`,
+        `인물: ${figs.ko}.`,
+        `글자: 전혀 넣지 않습니다 — 도시 이름도, 캡션도, 날짜도, 로고·서명·워터마크도 없습니다.`,
+        `장면 지시: ${H.stripDot(sceneKo)}.`,
+        `분위기: 조용하고 조금은 그리운 — 이미지와 그 이미지의 기억이 나란히 놓인 여행 노트.`,
+        `출력: 완성된 대조 그림 한 장, ${ratio.ko}, 고해상도, 위는 진짜 사진 입자, 아래는 무광 인쇄처럼 평평하게.`,
+        `금지: 글자와 레터링 전부, 테두리·액자·구분선·그림자, 찢은 종이 콜라주, 서로 다른 두 장면, 3D 렌더, 형광·과채도, 아래 절반의 그림 같은 묘사, 로고·서명·워터마크.`
+      ].join("\n\n");
+    },
+
+    motionEn(ctx) {
+      const motion = ctx.get("motion");
+      const ratio = ctx.get("ratio");
+      const line = motion.id === "pan"
+        ? "The whole sheet slides sideways by three percent like a camera passing a framed print; both halves stay rigid."
+        : motion.id === "breathe"
+          ? "An extremely slow push-in of two percent, with nothing inside either half changing shape."
+          : motion.id === "still"
+            ? "The diptych holds completely still, like a sheet on a wall."
+            : "Locked camera; a few leaves drift down through the photograph's air while the abstraction below stays perfectly still.";
+
+      if (ctx.brief) {
+        return [
+          `6-second seamless loop at 24 fps, ${ratio.en}: the same photo-and-colour diptych held still.`,
+          line,
+          `Both halves keep their shapes and colours; first and last frame identical. No text, no watermark.`
+        ].join(" ");
+      }
+
+      return [
+        `Animate the diptych into a 6-second seamless loop at 24 fps — flat 2D life over a still picture, never a 3D camera move and never a morph.`,
+        `Camera and motion: ${line}`,
+        `Stability: the photograph's subjects and the abstraction's colour fields keep their exact edges; nothing re-flows, nothing melts from one half into the other, and the join line never shifts.`,
+        `Colour: the photograph's light and the flat fields stay constant — no brightness pulse, no hue shift, no new gradient.`,
+        `Loop: last frame identical to the first, restart invisible. No fade, no title card, no logo, no sound, no added text of any kind.`
+      ].join("\n\n");
+    },
+
+    motionKo(ctx) {
+      const motion = ctx.get("motion");
+      const ratio = ctx.get("ratio");
+      const line = motion.id === "pan"
+        ? "액자에 건 그림 앞을 지나가는 카메라처럼 종이 전체가 3퍼센트 옆으로 흐르고, 두 절반의 형태는 단단히 고정됩니다."
+        : motion.id === "breathe"
+          ? "거의 느껴지지 않는 2퍼센트 푸시인, 두 절반 안에서 형태가 변하는 것은 없습니다."
+          : motion.id === "still"
+            ? "벽에 걸린 종이처럼 대조 그림이 완전히 멈춰 있습니다."
+            : "카메라 고정, 사진 쪽 허공으로 잎 몇 장이 내려오고 아래 추상은 완전히 멈춰 있습니다.";
+
+      if (ctx.brief) {
+        return [
+          `${ratio.ko}, 6초 무한 반복, 24fps: 같은 사진·색면 대조 그림을 그대로 둔 채.`,
+          line,
+          `두 절반의 형태와 색이 그대로이고 첫 프레임과 마지막 프레임이 같습니다. 글자·워터마크 없음.`
+        ].join(" ");
+      }
+
+      return [
+        `대조 그림을 6초 무한 반복 영상으로 만듭니다. 24fps, 멈춰 있는 그림 위에 평면 2D 움직임만 얹으며 3D 카메라 이동도 모핑도 아닙니다.`,
+        `카메라와 움직임: ${line}`,
+        `고정: 사진의 피사체와 추상의 색면은 가장자리를 그대로 지키고, 무엇도 다시 흐르거나 한쪽에서 다른 쪽으로 녹아들지 않으며, 두 절반이 만나는 선이 움직이지 않습니다.`,
+        `색: 사진의 빛과 플랫 색면이 일정합니다 — 밝기 맥동도, 색 변화도, 새 그라데이션도 없습니다.`,
+        `루프: 마지막 프레임이 첫 프레임과 같고 반복이 보이지 않습니다. 페이드·타이틀 카드·로고·소리·추가 글자는 없습니다.`
+      ].join("\n\n");
+    }
+  };
+
+  /* ---------- 보태니컬 라인 변형 (bota: true 프리셋 전용) ----------
+     가는 잉크선 하나에 플랫한 채색을 얹고, 도시의 식물을 앞뒤로
+     끌어들인 보태니컬 그림 포스터. 순백 여백과 도시명 한 줄은 그대로. */
+  const BOTA = {
+    imageEn(ctx) {
+      const pal = PALETTES[ctx.get("palette").id];
+      const season = SEASONS[ctx.get("season").id];
+      const ground = GROUNDS[ctx.get("ground").id];
+      const figs = PEN_FIGS[ctx.get("figures") ? ctx.get("figures").id : "four"] || PEN_FIGS.four;
+      const ratio = ctx.get("ratio");
+      const city = labelText(ctx.text("city"));
+      const landmark = ctx.text("landmark").trim() || "the city's best-known view";
+      const showLabel = ctx.get("label").id === "cityTop" && city;
+      const sceneEn = ctx.scene("en");
+
+      if (ctx.brief) {
+        return [
+          `A botanical travel illustration of ${city || "the city"}, ${ratio.en}, drawn by hand in fine line and flat colour on pure-white paper.`,
+          `${H.cap(landmark)} in the middle distance, the buildings around it true to proportion, local plants and flowers framing the view.`,
+          `One fine dark ink contour about 0.4 mm, flat chalky colour inside the shapes, generous untouched white paper.`,
+          `${H.cap(season.canopyEn)}, drawn leaf by leaf. ${H.cap(figs.en)}.`,
+          showLabel ? `Small uppercase "${city}" at the upper left; no other lettering, logos, signatures or watermarks.` : `No lettering, logos, signatures or watermarks.`
+        ].join(" ");
+      }
+
+      return [
+        `A botanical travel illustration of ${city || "a city"} — one city view drawn entirely by hand in fine line and flat colour on pure-white paper. Not a photograph, not a 3D render, not a collage, not a poster mockup.`,
+        `Subject: ${landmark}, seen from ${ground.short}, with the buildings around it kept true to their real proportions, rooflines and materials. Local plants and flowers belong to the picture: stems and leaves enter from the lower corners and one branch reaches down from the top edge, so the view is framed the way a botanical plate frames its subject.`,
+        `Line: one fine dark ink contour of even weight, about 0.4 mm, drawn by hand and kept continuous. Small architectural detail — window mullions, roof tiles, railings, stone joints — is drawn as neat ticks and short curves, and shadow is suggested only by a few close parallel lines. Never a thick or sketchy outline.`,
+        `Colour: flat, slightly chalky colour laid inside the contours and stopped a hair short of the line, so a thread of white paper shows between line and fill — ${pal.en}. About a third of the drawing is coloured; no gradients, no washes, no shading, no highlight.`,
+        `Foliage: ${season.canopyEn}. Draw it leaf by leaf, each leaf a clean outline filled flat with its own shade of green, and let a few leaves overrun the frame edge.`,
+        `Composition: eye level and gently asymmetric, the landmark held in the middle distance, foreground planting low across the bottom, the upper third left as bare white paper.`,
+        `Figures: ${figs.en}.`,
+        `Lettering: ${showLabel ? `only the word "${city}" in small uppercase sans-serif at the upper left, Regular or Medium weight, restrained letter-spacing and ample clearance — discreet, below the drawing's voice. Keep every sign, menu and package blank.` : `none at all; keep every sign, menu and package blank.`}`,
+        `Scene direction: ${H.cap(H.stripDot(sceneEn))}.`,
+        `Paper: pure white #FFFFFF edge to edge — no cream, no parchment texture, no vignette, no border and no frame.`,
+        `Mood: fresh, calm and quietly charming — a hand-drawn botanical guide page about a city, the kind you would frame and keep.`,
+        `Output: one finished illustration, ${ratio.en}, high resolution, crisp fine linework, flat matte colour.`,
+        `Avoid: photography, photorealistic rendering, 3D, thick or wobbly outlines, watercolour bleed, soft gradients, heavy cross-hatching, dark solid masses, neon or oversaturated colour, crowded composition, distorted architecture, borders, frames, logos, signatures, watermarks, and any lettering other than the single city name.`
+      ].join("\n\n");
+    },
+
+    imageKo(ctx) {
+      const pal = PALETTES[ctx.get("palette").id];
+      const season = SEASONS[ctx.get("season").id];
+      const ground = GROUNDS[ctx.get("ground").id] || GROUNDS.avenue;
+      const figs = PEN_FIGS[ctx.get("figures") ? ctx.get("figures").id : "four"] || PEN_FIGS.four;
+      const ratio = ctx.get("ratio");
+      const city = labelText(ctx.text("city"));
+      const landmark = ctx.text("landmark").trim() || "그 도시에서 가장 많이 찾는 풍경";
+      const showLabel = ctx.get("label").id === "cityTop" && city;
+      const sceneKo = ctx.scene("ko");
+
+      if (ctx.brief) {
+        return [
+          `순백 종이 위에 가는 선과 플랫 채색으로 손으로 그린 ${city || "한 도시"}의 보태니컬 그림 포스터, ${ratio.ko}.`,
+          `${H.cap(landmark)}${H.josa(landmark, "을", "를")} 중간 거리에, 주변 건물은 실제 비례로, 지역의 식물과 꽃이 화면을 감싸며.`,
+          `약 0.4mm의 가는 먹선 하나, 형태 안쪽에 플랫하고 조금 분필 같은 색, 흰 종이는 넉넉히.`,
+          `${season.canopyKo}, 잎 하나하나 그대로. ${figs.ko}.`,
+          showLabel ? `좌상단에 작은 대문자 "${city}", 그 외 글자·로고·서명·워터마크 금지.` : `글자·로고·서명·워터마크 금지.`
+        ].join(" ");
+      }
+
+      return [
+        `${city || "어떤 도시"}의 보태니컬 그림 포스터 — 순백 종이 위에 가는 선과 플랫 채색으로 처음부터 끝까지 손으로 그린 그림입니다. 사진도, 3D 렌더도, 콜라주도, 포스터 시안도 아닙니다.`,
+        `주제: ${landmark}${H.josa(landmark, "을", "를")} ${ground.shortKo}에서 바라본 구도로, 주변 건물은 실제 비례와 지붕선, 재료를 지킵니다. 지역의 식물과 꽃이 그림의 일부가 됩니다 — 아래 두 모서리에서 줄기와 잎이 들어오고 위 가장자리에서 가지 하나가 내려와, 식물 도감이 주제를 감싸듯 풍경을 감쌉니다.`,
+        `선: 굵기가 거의 변하지 않는 약 0.4mm의 가는 먹선 하나를 손으로 이어 그립니다. 창살·기와·난간·돌 이음선 같은 작은 건축 디테일은 가지런한 짧은 선과 작은 곡선으로, 그림자는 가까운 평행선 몇 줄로만 냅니다. 두껍거나 스케치처럼 거친 외곽선은 없습니다.`,
+        `색: 형태 안쪽에 플랫하고 조금 분필 같은 색을 채우되 선에 닿기 직전에서 멈춰, 선과 색 사이로 흰 종이가 실오라기처럼 비칩니다 — ${pal.ko}. 그림의 3분의 1 정도만 칠하고, 그라데이션도 수채 번짐도 명암도 하이라이트도 없습니다.`,
+        `식물: ${season.canopyKo}. 잎 하나하나를 깨끗한 윤곽과 제 색의 플랫 채색으로 그리고, 잎 몇 장은 화면 가장자리를 넘어가게 둡니다.`,
+        `구도: 눈높이의 완만한 비대칭, 랜드마크는 중간 거리에, 전경의 식물은 아래쪽에 낮게, 위 3분의 1은 빈 흰 종이로.`,
+        `인물: ${figs.ko}.`,
+        `글자: ${showLabel ? `좌상단에 도시 이름 "${city}"${H.josa(city, "을", "를")} 작은 대문자 산세리프, Regular 또는 Medium, 자간을 조금 벌려 주변을 비우고 넣습니다. 그림보다 낮은 목소리로, 표지판·메뉴·포장은 모두 비워 둡니다.` : `글자를 전혀 넣지 않고, 모든 표지판·메뉴·포장을 비워 둡니다.`}`,
+        `장면 지시: ${H.stripDot(sceneKo)}.`,
+        `종이: 가장자리까지 순백 #FFFFFF — 크림지도, 양피지 질감도, 비네팅도, 테두리·액자도 없습니다.`,
+        `분위기: 산뜻하고 차분하며 은근히 매력적인 — 도시를 다룬 보태니컬 도감 한 장, 액자에 넣어 두고 싶은 그림.`,
+        `출력: 완성된 일러스트 한 장, ${ratio.ko}, 고해상도, 또렷한 가는 선, 플랫 무광 채색.`,
+        `금지: 사진, 사실적 렌더링, 3D, 두껍거나 흔들리는 외곽선, 수채 번짐, 부드러운 그라데이션, 진한 교차 해칭, 검은 덩어리, 형광·과채도, 빽빽한 구성, 왜곡된 건축, 테두리·액자, 로고·서명·워터마크, 그리고 도시 이름 한 줄 외의 모든 글자.`
+      ].join("\n\n");
+    },
+
+    motionEn(ctx) {
+      const motion = ctx.get("motion");
+      const season = SEASONS[ctx.get("season").id];
+      const ratio = ctx.get("ratio");
+      const city = labelText(ctx.text("city"));
+      const showLabel = ctx.get("label").id === "cityTop" && city;
+      const line = motion.id === "pan"
+        ? "The whole sheet glides sideways by three percent, like a camera passing a framed botanical plate; the drawing stays rigid."
+        : motion.id === "breathe"
+          ? "An almost imperceptible push-in of two percent over the still illustration."
+          : motion.id === "still"
+            ? "The illustration holds completely still."
+            : `Locked camera; the drawn leaves stir as one slow wave and ${season.driftEn}.`;
+
+      if (ctx.brief) {
+        return [
+          `6-second seamless loop at 24 fps, ${ratio.en}: the same botanical line illustration animated in flat 2D.`,
+          line,
+          `Line and flat colour never boil or shift; the white paper stays pure. First and last frame identical.`,
+          showLabel ? `The only lettering is the city name already drawn; no other text, no watermark.` : `No text, no watermark.`
+        ].join(" ");
+      }
+
+      return [
+        `Animate the finished illustration into a 6-second seamless loop at 24 fps — flat 2D motion over a still drawing, never a 3D camera move and never a morph.`,
+        `Camera and motion: ${line}`,
+        `Stability: the fine contour and the flat colour fields keep their exact edges; no line redraws itself, no colour creeps past its outline, and the white paper stays exactly #FFFFFF in every frame.`,
+        `Loop: last frame identical to the first, restart invisible. No fade, no title card, no logo, no sound, no added elements.`,
+        `Guardrails: no 3D, no lighting change, no moving shadows and no added text${showLabel ? " beyond the single city name already drawn" : " of any kind"}.`
+      ].join("\n\n");
+    },
+
+    motionKo(ctx) {
+      const motion = ctx.get("motion");
+      const season = SEASONS[ctx.get("season").id];
+      const ratio = ctx.get("ratio");
+      const city = labelText(ctx.text("city"));
+      const showLabel = ctx.get("label").id === "cityTop" && city;
+      const line = motion.id === "pan"
+        ? "액자에 건 식물 도감 앞을 지나가는 카메라처럼 종이 전체가 3퍼센트 옆으로 흐르고, 그림은 단단히 고정됩니다."
+        : motion.id === "breathe"
+          ? "멈춰 있는 그림 위로 거의 느껴지지 않는 2퍼센트 푸시인."
+          : motion.id === "still"
+            ? "그림이 완전히 멈춰 있습니다."
+            : `카메라 고정, 그린 잎들이 한 번의 느린 파동으로 흔들리고 ${season.driftKo}.`;
+
+      if (ctx.brief) {
+        return [
+          `${ratio.ko}, 6초 무한 반복, 24fps: 같은 보태니컬 라인 그림을 평면 2D로.`,
+          line,
+          `가는 선과 플랫 채색은 끓거나 밀리지 않고 흰 종이는 순백 그대로. 첫 프레임과 마지막 프레임 동일.`,
+          showLabel ? `글자는 이미 그린 도시 이름 하나뿐, 그 외 텍스트와 워터마크는 없습니다.` : `글자·워터마크 없음.`
+        ].join(" ");
+      }
+
+      return [
+        `완성된 그림을 6초 무한 반복 영상으로 만듭니다. 24fps, 멈춰 있는 그림 위에 평면 2D 움직임만 얹으며 3D 카메라 이동도 모핑도 아닙니다.`,
+        `카메라와 움직임: ${line}`,
+        `고정: 가는 윤곽선과 플랫 색면은 가장자리를 그대로 지킵니다. 선이 다시 그려지거나 색이 윤곽 밖으로 기어나오지 않고, 흰 종이는 모든 프레임에서 정확히 #FFFFFF입니다.`,
+        `루프: 마지막 프레임이 첫 프레임과 같고 반복이 보이지 않습니다. 페이드·타이틀 카드·로고·소리·새 요소는 없습니다.`,
+        `가드레일: 3D·조명 변화·그림자 이동 금지, ${showLabel ? "이미 그린 도시 이름 한 줄 외에는 아무 글자도 넣지 않습니다." : "글자는 아무것도 넣지 않습니다."}`
+      ].join("\n\n");
+    }
+  };
+
   MPS.register({
     id: "poster",
     order: 7,
@@ -769,7 +1090,7 @@
     ink: "#241f19",
     tagline: "한 도시를, 한 장의 선으로",
     summary:
-      "순백 종이 위에 짙은 남색 펜선으로 그린 도시 포스터. 랜드마크 셋을 하나의 가로수 대로로 이어 붙이고, 그 도시에서 가져온 플랫 컬러를 아껴 얹습니다. 하늘은 종이 그대로 비우고, 도시 이름만 좌상단에 작은 대문자로. 영상은 잎이 흔들리는 6초 루프. 변형 카드까지 함께 — '수원 · 성곽 판화'는 화이트 라인 목판화로, '교토 · 펜화 골목'은 버건디 잉크 한 색의 가는 펜선과 판화식 해칭으로, '도쿄 · 어반 스케치'는 검은 펜선 위에 투명 수채를 한두 번 얹어 순백 여백과 함께 그립니다.",
+      "순백 종이 위에 짙은 남색 펜선으로 그린 도시 포스터. 랜드마크 셋을 하나의 가로수 대로로 이어 붙이고, 그 도시에서 가져온 플랫 컬러를 아껴 얹습니다. 하늘은 종이 그대로 비우고, 도시 이름만 좌상단에 작은 대문자로. 영상은 잎이 흔들리는 6초 루프. 변형 카드까지 함께 — '수원 · 성곽 판화'는 화이트 라인 목판화로, '교토 · 펜화 골목'은 버건디 잉크 한 색의 가는 펜선과 판화식 해칭으로, '도쿄 · 어반 스케치'는 검은 펜선 위에 투명 수채를 한두 번 얹어 순백 여백과 함께 그립니다. 그리고 '사진 × 기하 대조'는 위 절반이 실제 사진, 아래 절반이 같은 장면을 부드러운 색면으로 줄인 추상이고(글자 없음), '보태니컬 라인'은 가는 먹선 하나에 플랫 채색을 얹고 도시의 식물이 화면을 감싸는 그림 포스터입니다.",
     hero: { src: "poster/seoul.jpg", alt: "경복궁과 남산서울타워를 한 대로로 이은 서울 펜 드로잉 포스터", pos: "center 40%" },
     facts: [
       { k: "종이", v: "순백 #FFFFFF", d: "하늘 여백 35% 이상" },
@@ -779,11 +1100,11 @@
     ],
     dna: [
       { tag: "01 · 종이", title: "순백, 그림자 없이", swatch: "#FFFFFF",
-        body: "바탕은 크림이 섞이지 않은 순백입니다. 하늘은 화면의 3분의 1 이상을 아무것도 없이 비우고, 어디에도 종이 질감이나 비네팅, 바닥 그림자를 넣지 않습니다. 이 여백이 선화를 포스터처럼 만듭니다.",
-        spec: "배경 #FFFFFF · 하늘 여백 35% 이상 · 질감 0 · 그림자 0" },
+        body: "바탕은 크림이 섞이지 않은 순백입니다. 하늘은 화면의 3분의 1 이상을 아무것도 없이 비우고, 어디에도 종이 질감이나 비네팅, 바닥 그림자를 넣지 않습니다. 이 여백이 선화를 포스터처럼 만듭니다. 예외는 '사진 × 기하 대조' 카드 하나뿐 — 위 절반은 실제 사진이 차지하고, 아래 절반의 빈 자리와 나머지 모든 카드는 순백 그대로입니다.",
+        spec: "배경 #FFFFFF · 하늘 여백 35% 이상 · 질감 0 · 그림자 0 · 사진은 '사진 × 기하' 위 절반만" },
       { tag: "02 · 선", title: "펜선 하나, 세 가지 결", swatch: "#334C7A",
-        body: "기본 카드의 모든 형태는 0.4~0.8px의 짙은 남색 펜선 하나로 그립니다. 선 굵기는 거의 변하지 않고, 기와의 물결·창살·난간·돌 이음선은 같은 치수로 반복해 그립니다. 넓은 면의 해칭은 피하고, 명암은 선의 밀도로만 냅니다. 변형 카드는 선의 결이 다릅니다 — '성곽 판화'는 짙은 잉크 덩어리를 파고든 흰 선, '펜화 골목'은 버건디 한 색의 가는 펜선과 고운 판화식 해칭, '어반 스케치'는 검정 피그먼트 펜의 느슨한 외곽선입니다.",
-        spec: "기본 남색 #334C7A · 변형 = 판화(흰 선) / 펜화(버건디) / 스케치(검정 펜)" },
+        body: "기본 카드의 모든 형태는 0.4~0.8px의 짙은 남색 펜선 하나로 그립니다. 선 굵기는 거의 변하지 않고, 기와의 물결·창살·난간·돌 이음선은 같은 치수로 반복해 그립니다. 넓은 면의 해칭은 피하고, 명암은 선의 밀도로만 냅니다. 변형 카드는 선의 결이 다릅니다 — '성곽 판화'는 짙은 잉크 덩어리를 파고든 흰 선, '펜화 골목'은 버건디 한 색의 가는 펜선과 고운 판화식 해칭, '어반 스케치'는 검정 피그먼트 펜의 느슨한 외곽선, '보태니컬 라인'은 약 0.4mm의 가는 먹선 하나로 잎 하나까지 또렷한 윤곽을 긋습니다.",
+        spec: "기본 남색 #334C7A · 변형 = 판화(흰 선) / 펜화(버건디) / 스케치(검정 펜) / 보태니컬(가는 먹선)" },
       { tag: "03 · 구도", title: "랜드마크 셋, 한 줄 대로", swatch: "#5C7D74",
         body: "중심 랜드마크 하나를 크게 두고, 도시에서 알아볼 만한 두 곳을 자동으로 골라 옆에 세웁니다. 셋은 하나의 대로와 공유 지면으로 이어지고, 높이·간격·겹침을 조금씩 달리해 리듬을 만듭니다. 하늘에 스카이라인을 층층이 쌓지 않습니다.",
         spec: "중심 1 + 보조 2 · 공유 지면 1 · 스카이라인 적층 금지" },
@@ -791,8 +1112,8 @@
         body: "시점은 사람의 눈높이, 구도는 좌우 비대칭입니다. 중심 랜드마크는 한쪽으로 치우쳐 크게 앉고, 곡선 정원길 하나가 시선을 중심 입구로 끌고 갑니다. 원근은 살짝 눌러 평면에 가깝게 하되, 건물은 믿을 만하게 남깁니다.",
         spec: "눈높이 · 좌우 비대칭 · 곡선 유도선 1개 · 원근 완만하게" },
       { tag: "05 · 채색", title: "목적지에서 온 플랫 컬러", swatch: "#C9642F",
-        body: "색은 물감이 아니라 인쇄 잉크처럼 플랫합니다. 그 도시에서 연상되는 두세 색만, 면적의 4분의 1에서 3분의 1 정도에 얹습니다. 그라데이션도 번짐도 없고, 색과 색 사이는 선으로 끊니다. 변형 카드는 색의 방식이 다릅니다 — '성곽 판화'는 짙은 잉크 하나에 강조색 한 접, '펜화 골목'은 버건디 한 색(면적 10분의 1 이하), '어반 스케치'는 투명 수채를 형태마다 한두 번 얇게 펴서 선과 색 사이로 흰 종이가 숨 쉬게 합니다.",
-        spec: "기본 플랫 2~3색 · 변형 = 판화 2잉크 / 펜화 1잉크 / 스케치 수채 3~4색" },
+        body: "색은 물감이 아니라 인쇄 잉크처럼 플랫합니다. 그 도시에서 연상되는 두세 색만, 면적의 4분의 1에서 3분의 1 정도에 얹습니다. 그라데이션도 번짐도 없고, 색과 색 사이는 선으로 끊니다. 변형 카드는 색의 방식이 다릅니다 — '성곽 판화'는 짙은 잉크 하나에 강조색 한 접, '펜화 골목'은 버건디 한 색(면적 10분의 1 이하), '어반 스케치'는 투명 수채를 형태마다 한두 번 얇게 펴서 선과 색 사이로 흰 종이가 숨 쉬게 하고, '보태니컬 라인'은 선 안쪽에 분필 같은 플랫 색을 선에 닿기 직전에서 멈춰 칠합니다. '사진 × 기하'는 색을 새로 고르지 않고 사진에서 옮겨 온 색만 씁니다.",
+        spec: "기본 플랫 2~3색 · 변형 = 판화 2잉크 / 펜화 1잉크 / 스케치 수채 3~4색 / 보태니컬 플랫 / 사진×기하 = 사진의 색" },
       { tag: "06 · 식생", title: "장식적인 보태니컬", swatch: "#6F9B6A",
         body: "나무는 사실적 묘사가 아니라 장식적인 도형입니다. 잎은 동그라미·타원·작은 다발의 반복으로, 관목은 물결 모양 덩어리로 그립니다. 계절에 따라 벚꽃·여름잎·단풍·눈 앉은 가지만 바뀝니다.",
         spec: "잎 = 도형 반복 · 관목 = 덩어리 · 계절색 1색" },
@@ -800,8 +1121,8 @@
         body: "글자는 오직 도시 이름 하나. 좌상단에 작게, 대문자 산세리프, 자간을 조금 벌리고 주변에 넉넉한 여백을 둡니다. 그 밖의 표지판·간판·설명 글자는 비워 두고, 로고·테두리·서명·날짜·@계정명은 넣지 않습니다.",
         spec: "도시명 1줄 좌상단 · 작은 대문자 산세리프 · 그 외 글자 0" },
       { tag: "08 · 금기", title: "사진도, 스카이라인 적층도 없다", swatch: "#A9483C",
-        body: "사진, 3D, 두꺼운 외곽선, 과한 해칭, 형광색, 지나치게 선명한 디지털 광택은 금지입니다. 수채 번짐은 '어반 스케치' 카드에서만 한두 번의 색면으로 허용하고, 다른 카드에서는 금지입니다. 랜드마크를 위로 층층이 쌓아 올리는 스카이라인 구성도 이 포스터의 언어가 아닙니다.",
-        spec: "사진·3D·두꺼운 선 0 · 스카이라인 적층 0 · 수채 = 스케치 카드만" }
+        body: "사진, 3D, 두꺼운 외곽선, 과한 해칭, 형광색, 지나치게 선명한 디지털 광택은 금지입니다. 사진이 허용되는 자리는 '사진 × 기하 대조' 카드의 위 절반 하나뿐이고, 그 아래 추상은 윤곽선도 질감도 없이 색면만 남깁니다. 수채 번짐은 '어반 스케치' 카드에서만 한두 번의 색면으로 허용하고, 다른 카드에서는 금지입니다. 랜드마크를 위로 층층이 쌓아 올리는 스카이라인 구성도 이 포스터의 언어가 아닙니다.",
+        spec: "사진 = 사진×기하 위 절반만 · 3D·두꺼운 선 0 · 스카이라인 적층 0 · 수채 = 스치 카드만" }
     ],
 
     controls: [
@@ -812,11 +1133,12 @@
       { key: "landmark", type: "text", label: "중심 랜드마크", placeholder: "예: Gyeongbokgung Palace main gate",
         hint: "영문 표기를 권합니다. 나머지 두 곳은 도시에 맞춰 자동으로 고릅니다" },
       { key: "season", type: "chips", label: "계절", options: Object.entries(SEASONS).map(([id, v]) => ({ id, label: v.label, hex: v.hex })) },
-      { key: "palette", type: "swatch", label: "플랫 팔레트", options: Object.entries(PALETTES).map(([id, v]) => ({ id, label: v.label, hex: v.hex })), hideIn: ["kyoto", "tokyo"] },
+      { key: "palette", type: "swatch", label: "플랫 팔레트", options: Object.entries(PALETTES).map(([id, v]) => ({ id, label: v.label, hex: v.hex })), hideIn: ["kyoto", "tokyo", "duo"] },
       { key: "ground", type: "chips", label: "지면", options: Object.entries(GROUNDS).map(([id, v]) => ({ id, label: v.label })) },
       { key: "figures", type: "chips", label: "행인", options: Object.entries(FIGURES).map(([id, v]) => ({ id, label: v.label })) },
-      { key: "sky", type: "chips", label: "하늘", options: Object.entries(SKIES).map(([id, v]) => ({ id, label: v.label })), hideIn: ["kyoto", "tokyo"] },
+      { key: "sky", type: "chips", label: "하늘", options: Object.entries(SKIES).map(([id, v]) => ({ id, label: v.label })), hideIn: ["kyoto", "tokyo", "duo", "botanical"] },
       { key: "label", type: "chips", label: "글자",
+        hideIn: ["duo"],
         options: [
           { id: "cityTop", label: "도시명 좌상단" },
           { id: "none", label: "글자 없이" }
@@ -858,7 +1180,11 @@
       { file: "poster/kyoto.jpg", title: "교토 · 펜화 골목", caption: "골목 하나에 도시의 표정이 남는다.", pos: "center 45%",
         preset: "kyoto", seed: { city: "KYOTO", landmark: "a timber machiya shopfront with a noren curtain and a shrine gate beyond", season: "winter", palette: "indigo", ground: "alley", figures: "four", sky: "white", label: "cityTop", motion: "leaves", ratio: "4:5" } },
       { file: "poster/tokyo.jpg", title: "도쿄 · 어반 스케치", caption: "겨울 거리는 불빛으로 길을 남긴다.", pos: "center 45%",
-        preset: "tokyo", seed: { city: "TOKYO", landmark: "a shopping street under winter lights with a tower silhouette at its end", season: "winter", palette: "coral", ground: "avenue", figures: "four", sky: "white", label: "cityTop", motion: "still", ratio: "4:5" } }
+        preset: "tokyo", seed: { city: "TOKYO", landmark: "a shopping street under winter lights with a tower silhouette at its end", season: "winter", palette: "coral", ground: "avenue", figures: "four", sky: "white", label: "cityTop", motion: "still", ratio: "4:5" } },
+      { file: "poster/duo.jpg", title: "사진 × 기하 대조", caption: "같은 자리를 두 번 본다.", pos: "center 42%",
+        preset: "duo", seed: { city: "HALONG", landmark: "limestone karst hills rising from a calm bay with one small boat crossing the water", season: "summer", palette: "coral", ground: "riverside", figures: "none", sky: "pale", label: "none", motion: "still", ratio: "4:5" } },
+      { file: "poster/botanical.jpg", title: "보태니컬 라인", caption: "도시의 풍경을, 한 장의 식물 도감처럼.", pos: "center 42%",
+        preset: "botanical", seed: { city: "TOKYO", landmark: "Senso-ji temple gate with its five-storey pagoda behind it", season: "spring", palette: "sage", ground: "alley", figures: "couple", sky: "white", label: "cityTop", motion: "leaves", ratio: "4:5" } }
     ],
 
     /* ---------------- 프롬프트 빌더 ---------------- */
@@ -887,6 +1213,8 @@
 
     build: {
       imageEn(ctx) {
+        if (ctx.preset.duo) return DUO.imageEn(ctx);
+        if (ctx.preset.bota) return BOTA.imageEn(ctx);
         if (ctx.preset.pen) return PEN.imageEn(ctx);
         if (ctx.preset.engrave) return ENGR.imageEn(ctx);
         const season = SEASONS[ctx.get("season").id];
@@ -936,6 +1264,8 @@
       },
 
       imageKo(ctx) {
+        if (ctx.preset.duo) return DUO.imageKo(ctx);
+        if (ctx.preset.bota) return BOTA.imageKo(ctx);
         if (ctx.preset.pen) return PEN.imageKo(ctx);
         if (ctx.preset.engrave) return ENGR.imageKo(ctx);
         const season = SEASONS[ctx.get("season").id];
@@ -985,6 +1315,8 @@
       },
 
       motionEn(ctx) {
+        if (ctx.preset.duo) return DUO.motionEn(ctx);
+        if (ctx.preset.bota) return BOTA.motionEn(ctx);
         if (ctx.preset.pen) return PEN.motionEn(ctx);
         if (ctx.preset.engrave) return ENGR.motionEn(ctx);
         const season = SEASONS[ctx.get("season").id];
@@ -1029,6 +1361,8 @@
       },
 
       motionKo(ctx) {
+        if (ctx.preset.duo) return DUO.motionKo(ctx);
+        if (ctx.preset.bota) return BOTA.motionKo(ctx);
         if (ctx.preset.pen) return PEN.motionKo(ctx);
         if (ctx.preset.engrave) return ENGR.motionKo(ctx);
         const season = SEASONS[ctx.get("season").id];

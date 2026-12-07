@@ -80,7 +80,9 @@
     { id: "vcols", label: "세로 두 줄", en: "written vertically in two short columns, the right column read first and the left one closing the phrase", ko: "세로 두 줄로, 오른쪽 줄을 먼저 읽고 왼쪽 줄로 문장을 닫는" },
     { id: "block3", label: "세 줄 블록", en: "stacked as a short three-line block, the lines close together as one mass", ko: "세 줄 블록, 세 줄이 가까이 모여 한 덩어리로" },
     { id: "block5", label: "다섯 줄 블록", en: "stacked as a five-line block, the lines close together as one mass", ko: "다섯 줄 블록, 줄이 가까이 모여 한 덩어리로" },
-    { id: "scatter", label: "자유 배치", en: "placed loosely by hand — lines drift, their right edges ragged, one or two characters slightly larger than the rest", ko: "손 가는 대로 놓은 자유 배치 — 줄이 조금씩 흐르고 오른쪽 끝이 들쭉날쭉하며 한두 글자가 조금 크게" }
+    { id: "scatter", label: "자유 배치", en: "placed loosely by hand — lines drift, their right edges ragged, one or two characters slightly larger than the rest", ko: "손 가는 대로 놓은 자유 배치 — 줄이 조금씩 흐르고 오른쪽 끝이 들쭉날쭉하며 한두 글자가 조금 크게" },
+    { id: "bigFirst", label: "첫 단어 크게", en: "the opening word set enormous, and the rest of the phrase carried small and quick beneath it in the same hand, as if the writer pressed hardest on the first word", ko: "첫 단어를 아주 크게, 이어지는 말은 그 아래에 작고 빠르게 — 첫 단어에 가장 힘을 준 같은 손으로" },
+    { id: "interlock", label: "얽힌 자유 구성", en: "set free — characters of very different sizes interlock across the sheet, the largest two pushed out as solid masses and the rest threaded thin between them, with no shared baseline", ko: "크기가 크게 다른 글자들이 지면 위에서 서로 얽히고, 가장 큰 두 덩어리는 검게 밀어내며 나머지는 그 사이로 가늘게 지나가고, 공통 기준선이 없는" }
   ];
 
   /* ---------- 문구 자리 ---------- */
@@ -99,14 +101,14 @@
       en: (name) =>
         `a small square cinnabar-red seal — a hand-carved stamp about 3 percent of the frame width, its edges slightly uneven, carrying the artist name "${name}" cut in Korean characters as a raised white line inside the red field`,
       ko: (name) =>
-        `화면 폭의 3퍼센트 남짓한 작은 정방형 주홍 낙관 — 손으로 새겨 가장자리가 조금 삐뚤고, 붉은 바탕 안에 작가명 "${name}"이 하얀 양각 한글로 들어간 도장`
+        `화면 폭의 3퍼센트 남짓한 작은 정방형 주홍 낙관 — 손으로 새겨 가장자리가 조금 삐뚤고, 붉은 바탕 안에 작가명 "${name}"${H.josa(name, "이", "가")} 하얀 양각 한글로 들어간 도장`
     },
     round: {
       label: "둥근 낙관",
       en: (name) =>
         `a small round cinnabar-red seal about 3 percent of the frame width, stamped once by hand, carrying the artist name "${name}" in Korean characters`,
       ko: (name) =>
-        `화면 폭의 3퍼센트 남짓한 작은 둥근 주홍 낙관 — 손으로 한 번 찍었고, 작가명 "${name}"이 한글로 들어간`
+        `화면 폭의 3퍼센트 남짓한 작은 둥근 주홍 낙관 — 손으로 한 번 찍었고, 작가명 "${name}"${H.josa(name, "이", "가")} 한글로 들어간`
     },
     none: {
       label: "낙관 없이",
@@ -851,6 +853,281 @@
         ko: "글씨는 위쪽 빈 종이에 홀로 앉고, 그려진 거리가 아래 3분의 2를 채웁니다"
       },
       seed: { captionMode: "one", ink: "black", accent: "sage", layout: "top", seal: "square", sealPos: "br", motion: "breathe", ratio: "4:5" }
+    },
+    {
+      id: "classic",
+      emoji: "📜",
+      label: "고서 두 줄",
+      thumb: "calli/classic.jpg",
+      thumbPos: "center 45%",
+      caption: "말은 뜻을 다 담지 못한다",
+      captions: [
+        "말은 뜻을 다 담지 못한다",
+        "들은 것만으로 사람을 다 알 수는 없다",
+        "여백이 있어야 마음이 읽힌다"
+      ],
+      paper: {
+        en: "one sheet of aged hanji the colour of old book paper — warm ochre-beige, its fibres visible and two faint water stains blooming at the edges, no table and no prop",
+        ko: "옛 책 종이 빛으로 익은 한지 한 장 — 따뜻한 오커빛 바탕에 섬유가 보이고 가장자리로 옅은 물 자국 두어 개가 번진, 탁자도 소품도 없는"
+      },
+      medium: {
+        en: "a firm brush with dense lamp-black ink writing two vertical columns of equal height, the characters square and a little heavy, each stroke closed with a thickened press where the brush halted",
+        ko: "진한 등유 먹을 먹인 단단한 붓으로 같은 높이의 세로 두 줄을 내려 쓴 글씨 — 글자는 네모 반듯하고 조금 묵직하며, 붓이 멈춘 획 끝마다 힘이 눌려 굵어진"
+      },
+      props: {
+        en: "no props at all — only the sheet, its faint stains and the thin shadow of its own curling edge",
+        ko: "소품은 전혀 없이, 지면과 옅은 물 자국, 살짝 말린 가장자리의 가는 그림자뿐인"
+      },
+      finish: {
+        en: "a straight-on photograph of the sheet in soft window light, the stains and the fibre true, the paper filling the frame",
+        ko: "부드러운 창빛 아래 지면을 정면에서 찍은 사진, 물 자국과 섬유가 그대로이고 지면이 화면을 채우는"
+      },
+      colourNote: {
+        en: "Colour: the only colour is the aged paper's own ochre and the cinnabar of the seal; the ink stays lamp-black and nothing else is tinted.",
+        ko: "색: 색은 낡은 종이 본래의 오커빛과 낙관의 주홍뿐이고, 먹은 등유 검정 그대로이며 그 밖에는 아무것도 칠하지 않습니다."
+      },
+      scene: {
+        en: "two vertical columns stand side by side at the centre, the right column read first, with wide empty margins left and right",
+        ko: "세로 두 줄이 가운데에 나란히 서고 오른쪽 줄을 먼저 읽으며, 좌우로 넓은 빈 여백이 남습니다"
+      },
+      seed: { captionMode: "vcols", ink: "black", accent: "none", layout: "center", seal: "square", sealPos: "bl", motion: "breathe", ratio: "4:5" }
+    },
+    {
+      id: "leafline",
+      emoji: "🍁",
+      label: "낙엽 줄 글씨",
+      thumb: "calli/leafline.jpg",
+      thumbPos: "center 45%",
+      caption: "낙엽아 천천히 떨어져라",
+      captions: [
+        "낙엽아 천천히 떨어져라",
+        "바람이 지나면 마음도 조금 놓인다",
+        "지는 것도 계절이 하는 일"
+      ],
+      paper: {
+        en: "no paper — the ground is a warm grey plaster wall, softly lit and a little uneven, with one thin taut string stretched horizontally across the middle of the frame",
+        ko: "종이가 아니라, 부드러운 빛이 드는 조금 울퉁불퉁한 회색 회벽 — 화면 가운데를 팽팽한 가는 실 한 줄이 가로지르는"
+      },
+      medium: {
+        en: "a black brush-pen hand written straight onto the wall, rounded and light, the letters of each line gathering closer as the line ends",
+        ko: "벽 위에 바로 쓴 검정 붓펜 손글씨 — 둥글고 힘이 가벼우며 줄 끝으로 갈수록 글자가 조금씩 모이는"
+      },
+      props: {
+        en: "real dried autumn leaves hung from the string on short threads — a rust maple, an ochre ginkgo and one dull red leaf — their curled edges and dry stems catching the light",
+        ko: "실에 짧게 매달린 진짜 마른 가을잎 — 녹빛 단풍잎, 오커빛 은행잎, 칙칙한 붉은 잎 하나 — 말린 가장자리와 마른 잎자루가 빛을 받는"
+      },
+      finish: {
+        en: "a straight-on photograph of the wall in soft daylight, shallow depth of field so the nearest leaves blur, real dry-leaf texture and the faint shadow of the string on the plaster",
+        ko: "부드러운 낮빛 아래 벽을 정면에서 찍은 사진, 가까운 잎은 흐려지는 얕은 심도, 진짜 마른 잎의 질감과 회벽 위 실 그림자"
+      },
+      colourNote: {
+        en: "Colour: the scene keeps the wall's warm grey and the leaves' own rust, ochre and dull red; the lettering is plain black and no other colour is added.",
+        ko: "색: 화면은 회벽의 따뜻한 회색과 잎이 지닌 녹빛·오커·칙칙한 붉은색을 그대로 지니고, 글씨는 검정 그대로이며 다른 색은 더하지 않습니다."
+      },
+      scene: {
+        en: "the phrase is written in two short lines just above the string, and the leaves hang below it at the centre of the wall",
+        ko: "문구가 실 바로 위에 두 줄로 짧게 쓰이고, 실 아래 가운데로 잎이 매달립니다"
+      },
+      seed: { captionMode: "two", ink: "black", accent: "none", layout: "top", seal: "square", sealPos: "br", motion: "drift", ratio: "4:5" }
+    },
+    {
+      id: "chrys",
+      emoji: "🌼",
+      label: "국화 곁들인 붓글씨",
+      thumb: "calli/chrys.jpg",
+      thumbPos: "center 45%",
+      caption: "그러면 이제 시작해 볼까",
+      captions: [
+        "그러면 이제 시작해 볼까",
+        "마음이 가는 대로 살아보자",
+        "오늘의 나를 응원한다"
+      ],
+      paper: {
+        en: "a clean white sheet, smooth and cool, filling the frame with a plain margin all round",
+        ko: "결이 고르고 서늘한 흰 종이 한 장, 사방에 단정한 여백을 두고 화면을 채우는"
+      },
+      medium: {
+        en: "a brush with black ink writing short flowing Hangul lines — characters uneven in size, two or three of them linked in a quick cursive run, the lifted ends splitting dry",
+        ko: "검정 먹을 먹인 붓으로 쓴 짧고 흐르는 한글 — 글자 크기가 고르지 않고 두세 글자가 빠른 흘림으로 이어지며, 들린 획 끝이 건조하게 갈라지는"
+      },
+      props: {
+        en: "one watercolour chrysanthemum at the lower left — coral-red petals tipped with a deeper red around a small yellow-green heart, on a thin dark stem with two narrow leaves — painted wet so the colour bleeds a little into the paper",
+        ko: "왼쪽 아래에 놓인 수채 국화 한 송이 — 연한 노란빛 꽃심 둘레로 산호빛 꽃잎 끝이 더 진한 붉은색으로 번지고, 가는 짙은 줄기에 좁은 잎 두 장이 달린 — 젖은 채로 그려 색이 종이로 살짝 스며든"
+      },
+      finish: {
+        en: "a flat overhead photograph of the sheet in soft even light, the painted petals drying a shade darker at their edges",
+        ko: "부드럽고 고른 빛의 위에서 내려다본 사진, 그린 꽃잎이 마르며 가장자리가 한 톤 진해진"
+      },
+      colourNote: {
+        en: "Colour: the only colour is the chrysanthemum's coral-red watercolour and the deep green of its stem; everything else is ink and white paper.",
+        ko: "색: 색은 국화의 산호빛 수채와 줄기의 짙은 초록뿐이고, 나머지는 먹과 흰 종이입니다."
+      },
+      scene: {
+        en: "the writing fills the upper two thirds of the sheet and the chrysanthemum rises from the lower left, its stem crossing under the last line",
+        ko: "글씨가 지면 위 3분의 2를 채우고, 국화가 왼쪽 아래에서 올라와 줄기가 마지막 줄 아래를 가로지릅니다"
+      },
+      seed: { captionMode: "scatter", ink: "black", accent: "none", layout: "center", seal: "square", sealPos: "br", motion: "still", ratio: "4:5" }
+    },
+    {
+      id: "bigfirst",
+      emoji: "🖊️",
+      label: "대자 붓글씨",
+      thumb: "calli/bigfirst.jpg",
+      thumbPos: "center 45%",
+      caption: "꿈꾸던 어른이 되었나요",
+      captions: [
+        "꿈꾸던 어른이 되었나요",
+        "그때의 나에게 지금을 보여주고 싶다",
+        "아직 늦지 않았다고 말해준다"
+      ],
+      paper: {
+        en: "an off-white sheet of thick calligraphy paper given entirely to the writing, its lower edge just visible with a soft curl",
+        ko: "두꺼운 서예지 한 장 전체를 글씨에 내준 오프화이트 바탕, 아래 가장자리가 살짝 말려 보이는"
+      },
+      medium: {
+        en: "one broad brush heavy with black ink — the opening word pressed out enormous, its strokes wide with a wet blot where the brush rested and dry split ends where it lifted — while the rest of the phrase runs small and quick beneath it in the same hand",
+        ko: "검정 먹을 흠뻑 먹인 넓은 붓 하나 — 첫 단어를 아주 크게 밀어내 획이 넓고 붓이 머문 자리에 먹이 고이며 들린 끝은 건조하게 갈라지고, 이어지는 말은 같은 손으로 그 아래에 작고 빠르게 이어지는"
+      },
+      props: {
+        en: "no props; the bottom third of the sheet is left empty",
+        ko: "소품 없이, 지면 아래 3분의 1을 비워 둔"
+      },
+      finish: {
+        en: "a straight photograph of the sheet in even daylight, the wet blots still slightly glossy and the dry ends pale",
+        ko: "고른 낮빛 아래 지면을 정면에서 찍은 사진, 젖은 자리는 아직 조금 윤이 나고 마른 끝은 옅은"
+      },
+      colourNote: {
+        en: "Colour: ink and the seal's cinnabar only; the paper keeps its own off-white and nothing else is tinted.",
+        ko: "색: 먹과 낙관의 주홍뿐이고, 종이는 본래의 오프화이트 그대로이며 그 밖에는 아무것도 칠하지 않습니다."
+      },
+      scene: {
+        en: "the first word fills the upper left as one broad black mass, the remainder runs small toward the right, and the lower third stays open paper",
+        ko: "첫 단어가 왼쪽 위를 하나의 넓은 검정 덩어리로 채우고, 나머지 말이 오른쪽으로 작게 이어지며, 아래 3분의 1은 빈 종이로 남습니다"
+      },
+      seed: { captionMode: "bigFirst", ink: "black", accent: "none", layout: "left", seal: "square", sealPos: "bl", motion: "brush", ratio: "4:5" }
+    },
+    {
+      id: "overphoto",
+      emoji: "📷",
+      label: "사진 위 손글씨",
+      photoGround: true,
+      thumb: "calli/overphoto.jpg",
+      thumbPos: "center 45%",
+      caption: "기분 좋은 날은 따로 있지 않다",
+      captions: [
+        "기분 좋은 날은 따로 있지 않다",
+        "마음먹기 나름인 하루",
+        "오늘을 좋은 날로 만들면 된다"
+      ],
+      inkNote: {
+        en: "opaque black brush-pen ink, warm and a little soft at the edges, laid straight over the photograph",
+        ko: "사진 위에 바로 얹은 불투명한 검정 붓펜 잉크 — 따뜻하고 가장자리가 조금 부드러운"
+      },
+      paper: {
+        en: "no paper — the ground is a real photograph: a bright snowfield under soft overcast light, one red maple leaf lying on the snow at the lower right, the horizon melted out of focus",
+        ko: "종이가 아니라, 부드러운 흐린 빛 아래 밝은 눈밭을 찍은 실제 사진 — 오른쪽 아래 눈 위에 붉은 단풍잎 한 장이 놓이고 지평선은 초점 밖으로 부드럽게 풀린"
+      },
+      medium: {
+        en: "a black brush-pen hand written straight across the photograph, rounded and springy, the letters swelling and shrinking as the hand moves",
+        ko: "사진 위를 가로질러 바로 쓴 검정 붓펜 손글씨 — 둥글고 탄력 있게, 손이 움직이는 대로 글자가 커졌다 작아지는"
+      },
+      props: {
+        en: "the photograph's own subject only — the red maple leaf and the faint tracks pressed into the snow; nothing is added on top of the picture",
+        ko: "사진이 이미 가진 것뿐 — 붉은 단풍잎과 눈 위에 남은 희미한 발자국이고, 그림 위에 다른 사물을 더하지 않는"
+      },
+      finish: {
+        en: "a photograph with a shallow depth of field, its snow almost white and its highlight soft, the ink sitting crisply on top of it",
+        ko: "얕은 심도의 사진, 눈은 거의 희고 하이라이트는 부드러우며, 그 위에 잉크가 또렷하게 앉은"
+      },
+      colourNote: {
+        en: "Colour: the photograph keeps its own winter palette — snow white, a soft grey sky and one red leaf; the lettering stays black and no other colour is added.",
+        ko: "색: 사진은 겨울의 색을 그대로 지니고 — 눈의 흰색, 부드러운 회색 하늘, 붉은 잎 한 장 — 글씨는 검정 그대로이며 다른 색은 더하지 않습니다."
+      },
+      scene: {
+        en: "the phrase is written in two loose lines across the upper half of the photograph, the red leaf lying alone below at the lower right",
+        ko: "문구가 사진 위쪽 절반을 가로질러 두 줄로 느슨하게 쓰이고, 붉은 잎이 오른쪽 아래에 홀로 놓입니다"
+      },
+      seed: { captionMode: "two", ink: "black", accent: "none", layout: "top", seal: "square", sealPos: "br", motion: "drift", ratio: "4:5" }
+    },
+    {
+      id: "inksea",
+      emoji: "🐙",
+      label: "수묵 바다 생물",
+      thumb: "calli/inksea.jpg",
+      thumbPos: "center 45%",
+      caption: "있으니 당연했고 없으니 소중했다",
+      captions: [
+        "있으니 당연했고 없으니 소중했다",
+        "가진 것에 만족하는 하루",
+        "잃고 나서야 알게 되는 것들"
+      ],
+      inkNote: {
+        en: "dense lamp-black brush ink — the caption in confident downward strokes, and the same ink diluted to pale greys for the creature's wash",
+        ko: "진한 등유 먹 — 캡션은 자신 있게 내려 쓴 획이고, 같은 먹을 옅게 풀어 바다 생물의 담채에 쓰는"
+      },
+      paper: {
+        en: "a warm cream sheet of hanji, a little larger than the painting, kept plain without a mat",
+        ko: "그림보다 조금 큰 따뜻한 크림색 한지 한 장, 매트 없이 단정하게 둔"
+      },
+      medium: {
+        en: "a brush writing the phrase down one side in short vertical strokes, characters uneven and quick, the lifted ends drying out",
+        ko: "한쪽으로 짧은 세로 획을 내려 쓴 붓글씨 — 글자가 고르지 않고 빠르며 들린 끝이 마르는"
+      },
+      props: {
+        en: "one sea creature painted in ink wash at the centre — an octopus, a crab or a prawn — its shape built from a few wet grey washes, the head sharpened with black and the tentacles or claws thinning to pale grey where they trail",
+        ko: "가운데에 먹으로 그린 바다 생물 하나 — 문어나 꽃게, 새우 — 젖은 회색 담채 몇 번으로 형태를 잡고, 머리는 검게 또렷하며 다리나 집게는 끝으로 갈수록 옅은 회색으로 풀리는"
+      },
+      finish: {
+        en: "a straight-on photograph of the sheet on a plain wall, the washes showing their soft drying edges and the paper's warmth holding through",
+        ko: "빈 벽에 붙은 지면을 정면에서 찍은 사진, 담채의 부드러운 마른 가장자리와 종이의 따뜻함이 그대로 보이는"
+      },
+      colourNote: {
+        en: "Colour: the only colour is the ink itself in its greys and the cinnabar of the seal; the paper keeps its cream tone and nothing else is tinted.",
+        ko: "색: 색은 먹이 내는 회색과 낙관의 주홍뿐이고, 종이는 크림색 그대로이며 그 밖에는 아무것도 칠하지 않습니다."
+      },
+      scene: {
+        en: "the ink creature holds the left two thirds of the sheet and the short vertical caption runs down the right, bare paper between them",
+        ko: "먹으로 그린 생물이 왼쪽 3분의 2를 차지하고 오른쪽으로 짧은 세로 캡션이 내려가며, 그 사이는 빈 종이입니다"
+      },
+      seed: { captionMode: "vertical", ink: "black", accent: "none", layout: "side", seal: "square", sealPos: "br", motion: "still", ratio: "4:5" }
+    },
+    {
+      id: "freeform",
+      emoji: "🎇",
+      label: "자유 얽힘 붓글씨",
+      thumb: "calli/freeform.jpg",
+      thumbPos: "center 45%",
+      caption: "소중한 것은 늘 곁에 있었다",
+      captions: [
+        "소중한 것은 늘 곁에 있었다",
+        "당연한 것들이 나를 살게 한다",
+        "없어서 알게 된 마음"
+      ],
+      paper: {
+        en: "a plain white sheet of calligraphy paper, untextured, its edge nowhere drawn",
+        ko: "질감 없이 깨끗한 흰 서예지 한 장, 종이의 경계는 어디에도 그리지 않은"
+      },
+      medium: {
+        en: "one brush working at wildly different sizes — two characters pushed out huge and black, a wet blot pooling where the brush paused, the rest of the phrase threaded between them small and thin — the whole composition set free instead of lined up",
+        ko: "한 붓으로 크기를 크게 달리해 쓴 글씨 — 큰 글자 둘은 검게 밀어내고 붓이 머문 자리에 먹이 고이며, 나머지 말은 그 사이로 작고 가늘게 지나가는, 줄을 맞추지 않고 풀어 놓은 구성"
+      },
+      props: {
+        en: "no props; the composition itself is the picture",
+        ko: "소품 없이, 구성 자체가 그림인"
+      },
+      finish: {
+        en: "a flat overhead scan of the sheet in even light, the wet blots glossy and the thin strokes dry where the ink ran out",
+        ko: "고른 빛으로 지면을 바로 스캔한 듯, 젖은 자리는 윤이 나고 먹이 마른 가는 획은 옅은"
+      },
+      colourNote: {
+        en: "Colour: black ink and the seal's cinnabar only, on plain white paper.",
+        ko: "색: 깨끗한 흰 종이 위 검정 먹과 낙관의 주홍뿐입니다."
+      },
+      scene: {
+        en: "characters of very different sizes interlock across the centre, the two largest masses held low and to the left, the thin ones climbing between them",
+        ko: "크기가 크게 다른 글자들이 가운데에서 서로 얽히고, 가장 큰 두 덩어리는 아래 왼쪽에, 가는 글자들은 그 사이로 올라갑니다"
+      },
+      seed: { captionMode: "interlock", ink: "black", accent: "none", layout: "center", seal: "square", sealPos: "end", motion: "still", ratio: "4:5" }
     }
   ];
 
@@ -871,7 +1148,7 @@
     ink: "#241f19",
     tagline: "한 문장을, 손끝으로",
     summary:
-      "손글씨가 놓인 자리마다 결이 다른 캘리그라피 스타일. 붓펜 엽서, 딥펜 필사, 두꺼운 먹 붓, 찢은 종이 위 데스크 사진, 흑백 필기 영상, 수채 풍경, 무드 콜라주, 미니멀 카드, 크라프트 태그, 흰 천 위 낙관, 그리고 장미를 곁들인 먹글씨·밤하늘과 안개 위 흰 글씨·사다리를 그린 낙서 엽서·캐릭터와 마커 글씨·드라이플라워 카드·여러 색 잉크 노트·수채 정물 그림글씨·그림 위 거리 글씨까지 — 문구와 작가명을 적으면 그 결에 맞는 캘리그라피 프롬프트가 이미지·영상 각 영문·국문으로 나옵니다. 작가명은 붉은 낙관에 새겨집니다.",
+      "손글씨가 놓인 자리마다 결이 다른 캘리그라피 스타일. 붓펜 엽서, 딥펜 필사, 두꺼운 먹 붓, 찢은 종이 위 데스크 사진, 흑백 필기 영상, 수채 풍경, 무드 콜라주, 미니멀 카드, 크라프트 태그, 흰 천 위 낙관, 그리고 장미를 곁들인 먹글씨·밤하늘과 안개 위 흰 글씨·사다리를 그린 낙서 엽서·캐릭터와 마커 글씨·드라이플라워 카드·여러 색 잉크 노트·수채 정물 그림글씨·그림 위 거리 글씨·낡은 한지 위 세로 두 줄·회벽에 매단 낙엽 줄·국화를 곁들인 붓글씨·첫 단어를 크게 쓴 대자 붓글씨·사진 위에 바로 쓴 손글씨·수묵 담채 바다 생물·크기가 얽힌 자유 구성까지 — 문구와 작가명을 적으면 그 결에 맞는 캘리그라피 프롬프트가 이미지·영상 각 영문·국문으로 나옵니다. 작가명은 붉은 낙관에 새겨집니다.",
     hero: { src: "calli/seal.jpg", alt: "흰 무명천 위에 세로로 내려 쓴 검정 붓글씨와 붉은 정방 낙관", pos: "center 45%" },
     facts: [
       { k: "바탕", v: "종이 · 천 · 그림", d: "스타일마다 다른 지면" },
@@ -882,8 +1159,8 @@
     dna: [
       {
         tag: "01 · 바탕", swatch: "#F4E7C6", title: "작품이 놓인 자리",
-        body: "캘리그라피는 글씨만으로 완성되지 않습니다. 연노랑 엽서지, 회색기 도는 한지, 물결진 수제지, 뜯은 크라프트, 흰 무명천, 혹은 그림이 깔린 바탕 — 카드마다 바탕이 먼저 정해지고 그 위에 글씨가 앉습니다. 그림 바탕일 때는 밤하늘·안개 낀 부두·그려 넣은 동네 모통이처럼 하늘이나 빈 종이를 넓게 남겨 글씨가 숨 쉴 자리를 먼저 만들어 둡니다.",
-        spec: "바탕 고정 · 그림 바탕은 빈 하늘/빈 종이 확보 · 탁자·접시 등 다른 사물 배제"
+        body: "캘리그라피는 글씨만으로 완성되지 않습니다. 연노랑 엽서지, 회색기 도는 한지, 옛 책처럼 익은 오커빛 한지, 물결진 수제지, 뜯은 크라프트, 흰 무명천, 회벽, 혹은 그림이나 사진이 깔린 바탕 — 카드마다 바탕이 먼저 정해지고 그 위에 글씨가 앉습니다. 그림·사진 바탕일 때는 밤하늘·안개 낀 부두·그려 넣은 동네 모통이·눈밭 사진처럼 하늘이나 빈 자리를 넓게 남겨 글씨가 숨 쉴 자리를 먼저 만들어 둡니다.",
+        spec: "바탕 고정 · 그림·사진 바탕은 빈 하늘/빈 자리 확보 · 탁자·접시 등 다른 사물 배제"
       },
       {
         tag: "02 · 손", swatch: "#17130F", title: "폰트가 아닌 손",
@@ -902,8 +1179,8 @@
       },
       {
         tag: "05 · 먹빛", swatch: "#26384A", title: "한 가지 먹, 한 가지 온도",
-        body: "기본은 먹 한 색입니다. 순흑은 대비가 세고, 세피아는 오래된 편지처럼 따뜻하고, 청먹은 고이는 자리에 쪽빛이 돌며, 회먹은 종이가 대부분을 빨아들인 듯 부드럽습니다. 색을 더할 때도 꽃잎 한 장, 수채 한 번 정도로 아낍니다. 그림이 깔린 바탕에는 그림 위에 앉는 불투명한 흰 먹을 쓰고, 노트·엽서 카드는 줄마다 다른 색 잉크를 써도 됩니다 — 그 카드에서는 카드가 색을 정합니다.",
-        spec: "기본 단색 먹 · 그림 바탕 = 흰 먹 · 노트·편지 = 여러 색 잉크 · 그라데이션 없음"
+        body: "기본은 먹 한 색입니다. 순흑은 대비가 세고, 세피아는 오래된 편지처럼 따뜻하고, 청먹은 고이는 자리에 쪽빛이 돌며, 회먹은 종이가 대부분을 빨아들인 듯 부드럽습니다. 색을 더할 때도 꽃잎 한 장, 수채 한 번 정도로 아낍니다. 그림이 깔린 바탕에는 그림 위에 앉는 불투명한 흰 먹을 쓰고, 사진 위에는 검정 잉크를 그대로 얹으며, 수묵 카드는 한 먹을 옅게 풀어 담채로 씁니다. 노트·엽서 카드는 줄마다 다른 색 잉크를 써도 됩니다 — 그 카드에서는 카드가 색을 정합니다.",
+        spec: "기본 단색 먹 · 그림 바탕 = 흰 먹 · 사진 바탕 = 검정 잉크 · 수묵 = 담채 · 그라데이션 없음"
       },
       {
         tag: "06 · 낙관", swatch: "#B4342C", title: "벼리, 붉은 인주 한 점",
@@ -912,8 +1189,8 @@
       },
       {
         tag: "07 · 사진과 그림", swatch: "#E1A48D", title: "실사인지 회화인지 먼저",
-        body: "데스크·태그·흑백·낙관·드라이플라워 카드는 실사 사진입니다. 클립·펜촉·삼베끈·마른 꽃·카드가 실제 소품으로 놓이고 빛과 그림자가 진짜입니다. 수채·무드·밤하늘·안개·거리 카드는 그림이며, 수채는 종이가 비치고 디지털 회화는 붓 질감이 보이며 과슈는 붓 끝이 남습니다.",
-        spec: "사진 카드 = 실제 소품·심도·그림자 · 그림 카드 = 수채 번짐·붓 질감"
+        body: "데스크·태그·흑백·낙관·드라이플라워·고서·낙엽 줄 카드는 실사 사진입니다. 클립·펜촉·삼베끈·마른 꽃·마른 낙엽·카드가 실제 소품으로 놓이고 빛과 그림자가 진짜입니다. 수채·무드·밤하늘·안개·거리·국화·수묵 카드는 그림이며, 수채는 종이가 비치고 디지털 회화는 붓 질감이 보이며 과슈는 붓 끝이 남고 수묵은 젖은 담채가 마르며 가장자리가 진해집니다. '사진 위 손글씨'는 바탕 자체가 사진입니다.",
+        spec: "사진 카드 = 실제 소품·심도·그림자 · 그림 카드 = 수채 번짐·붓 질감 · 사진 위 카드 = 사진 + 바로 쓴 잉크"
       },
       {
         tag: "08 · 금기", swatch: "#A9483C", title: "글자와 장식을 더하지 않는다",
@@ -937,10 +1214,10 @@
       },
       { key: "seal", type: "chips", label: "낙관", options: Object.entries(SEALS).map(([id, v]) => ({ id, label: v.label })) },
       { key: "sealPos", type: "chips", label: "낙관 자리", options: Object.entries(SEAL_POS).map(([id, v]) => ({ id, label: v.label })) },
-      /* 밤·안개·노트·편지 카드는 먹빛을 카드가 직접 정합니다(inkNote) — 색 칩을 숨깁니다. */
-      { key: "ink", type: "swatch", label: "먹빛", options: Object.entries(INKS).map(([id, v]) => ({ id, label: v.label, hex: v.hex })), hideIn: ["night", "fog", "character", "notebook"] },
-      /* 그림 바탕·장미·호박·낙서 카드는 색을 카드가 직접 정합니다(colourNote) — 색 칩을 숨깁니다. */
-      { key: "accent", type: "swatch", label: "곁들이는 색", options: Object.entries(ACCENTS).map(([id, v]) => ({ id, label: v.label, hex: v.hex })), hideIn: ["rose", "night", "fog", "doodle", "character", "dryflower", "notebook", "stilllife", "street"] },
+      /* 밤·안개·노트·편지 카드와 사진 위·수묵 카드는 먹빛을 카드가 직접 정합니다(inkNote) — 색 칩을 숨깁니다. */
+      { key: "ink", type: "swatch", label: "먹빛", options: Object.entries(INKS).map(([id, v]) => ({ id, label: v.label, hex: v.hex })), hideIn: ["night", "fog", "character", "notebook", "overphoto", "inksea"] },
+      /* 그림 바탕·장미·호박·낙서·사진·수묵 카드는 색을 카드가 직접 정합니다(colourNote) — 색 칩을 숨깁니다. */
+      { key: "accent", type: "swatch", label: "곁들이는 색", options: Object.entries(ACCENTS).map(([id, v]) => ({ id, label: v.label, hex: v.hex })), hideIn: ["rose", "night", "fog", "doodle", "character", "dryflower", "notebook", "stilllife", "street", "classic", "leafline", "chrys", "bigfirst", "overphoto", "inksea", "freeform"] },
       { key: "layout", type: "chips", label: "문구 자리", options: Object.entries(LAYOUTS).map(([id, v]) => ({ id, label: v.label })) },
       { key: "motion", type: "chips", label: "영상 움직임", options: Object.entries(MOTIONS).map(([id, v]) => ({ id, ...v })) },
       { key: "ratio", type: "chips", label: "화면 비율", options: MPS.RATIOS }
@@ -1020,22 +1297,30 @@
           : accentId === "none"
             ? "Colour: none beyond the ink — no coloured prop, no tint on the paper."
             : `Colour: ${accent.en}. Keep it to that one small area; everything else is ink and the paper's own tone.`;
-        const opening = p.paint
+        const opening = p.photoGround
+          ? "A photograph with Korean calligraphy written straight over it — one finished piece: the picture is a real photograph, and the writing sits on top of it like a note made on the spot. Not a graphic design, not a poster mockup and not a 3D render."
+          : p.paint
           ? "A painted scene with hand-lettered Korean calligraphy laid into it — one finished artwork, not a photograph of paper, not a graphic design and not a 3D render."
           : "A hand-lettered Korean calligraphy piece — one finished work of handwriting, photographed or scanned as a real object, not a graphic design, not a poster mockup and not a 3D render.";
         const handLine = p.evenStroke
           ? "The writing is made by a trained human hand in one sitting: the line width stays even as a felt pen or a fine pen gives it, the spacing between characters is never perfectly even and the baseline drifts by a degree or two. Never a font, never mechanically identical glyphs, never a printed or typeset look."
           : "The writing is made by a trained human hand in one sitting: the stroke weight swells and thins with pressure, the spacing between characters is never perfectly even, the baseline drifts by a degree or two, the ends of strokes taper and split into dry fibres where the tool lifts. Never a font, never mechanically identical glyphs, never a printed or typeset look.";
-        const moodLine = p.paint
+        const moodLine = p.photoGround
+          ? "The piece feels quiet and light — a photograph someone wrote on because the words belonged to that moment."
+          : p.paint
           ? "The whole piece feels quiet, still and unhurried, like a page kept from a picture book."
           : "The whole piece feels quiet, warm and unhurried, made to be kept in a drawer or pinned above a desk.";
-        const textureLine = p.paint
+        const textureLine = p.photoGround
+          ? "the photograph's own grain and depth of field, the ink lying crisply on top of the picture"
+          : p.paint
           ? "the painted ground and its own texture, the opaque ink lying on top of the paint and the lettering sharp against it"
           : "the paper, cloth or painted surface, the ink's sheen and a natural soft shadow where the surface lifts";
 
         if (ctx.brief) {
           return [
-            `A hand-lettered Korean calligraphy piece, ${ratio.en}.`,
+            p.photoGround
+              ? `A photograph with Korean calligraphy written over it, ${ratio.en}.`
+              : `A hand-lettered Korean calligraphy piece, ${ratio.en}.`,
             `Surface: ${p.paper.en}.`,
             `Tool: ${p.medium.en}.`,
             `Write exactly this Korean text and nothing else: "${phrase}" — ${lines.en}, ${layout.en}, ${ink.en}.`,
@@ -1091,22 +1376,30 @@
           : accentId === "none"
             ? "색: 먹 말고는 더하지 않습니다. 색을 띤 소품도, 종이에 깔린 색조도 없습니다."
             : `색: ${accent.ko}. 그 작은 면적 하나에만 머물고, 나머지는 먹과 종이 본래의 빛입니다.`;
-        const openingKo = p.paint
+        const openingKo = p.photoGround
+          ? "사진 위에 한글 캘리그라피를 바로 얹은 한 점 — 그림은 실제 사진이고 글씨는 그 위에 현장에서 적은 메모처럼 앉습니다. 그래픽 디자인도 포스터 시안도 3D 렌더도 아닙니다."
+          : p.paint
           ? "붓글씨를 그림 위에 얹은 완성된 작품 한 점 — 종이를 찍은 사진이 아니라 그림이고, 그래픽 디자인도 3D 렌더도 아닙니다."
           : "손으로 쓴 한글 캘리그라피 작품 한 점 — 실제로 존재하는 물건을 찍거나 스캔한 사진이며, 그래픽 디자인도 포스터 시안도 3D 렌더도 아닙니다.";
         const handLineKo = p.evenStroke
           ? "글씨는 훈련된 사람의 손이 한자리에서 한 번에 쓴 것입니다 — 사인펜이나 가는 펜이 내는 만큼 선 굵기가 고르고, 글자 사이 간격은 완벽하게 고르지 않으며, 가로 기준선은 한두 도씩 흔들립니다. 폰트도, 기계적으로 똑같은 글리프도, 활자처럼 인쇄된 느낌도 절대 아닙니다."
           : "글씨는 훈련된 사람의 손이 한자리에서 한 번에 쓴 것입니다 — 필압에 따라 획의 굵기가 부풀고 가늘어지며, 글자 사이 간격은 완벽하게 고르지 않고, 가로 기준선은 한두 도씩 흔들리며, 도구가 들리는 획 끝은 가늘어지며 건조한 섬유로 갈라집니다. 폰트도, 기계적으로 똑같은 글리프도, 활자처럼 인쇄된 느낌도 절대 아닙니다.";
-        const moodLineKo = p.paint
+        const moodLineKo = p.photoGround
+          ? "전체가 조용하고 가벼운, 그 순간에 어울리는 말이라 사진 위에 적어 둔 듯한 한 점."
+          : p.paint
           ? "전체가 조용하고 멈춰 있으며 서두르지 않은, 그림책의 한 장을 떼어 둔 듯한 작품."
           : "전체가 조용하고 따뜻하며 서두르지 않은, 서랍에 넣어 두거나 책상 위에 붙여 두고 싶은 작품.";
-        const textureLineKo = p.paint
+        const textureLineKo = p.photoGround
+          ? "사진 본래의 입자와 심도, 그 위에 또렷하게 얹힌 잉크까지"
+          : p.paint
           ? "그려진 바탕과 그 질감, 그 위에 앉은 불투명한 글씨 먹, 바탕에서 또렷하게 뜨는 글자까지"
           : "종이·천·그림 바탕의 결, 먹의 윤기, 바탕이 떠 있는 자리의 자연스러운 부드러운 그림자까지";
 
         if (ctx.brief) {
           return [
-            `손으로 쓴 한글 캘리그라피 작품, ${ratio.ko}.`,
+            p.photoGround
+              ? `사진 위에 바로 얹은 한글 캘리그라피, ${ratio.ko}.`
+              : `손으로 쓴 한글 캘리그라피 작품, ${ratio.ko}.`,
             `바탕: ${p.paper.ko}.`,
             `도구: ${p.medium.ko}.`,
             `이 문구를 글자 그대로, 다른 글자 없이 씁니다: "${phrase}" — ${lines.ko}, ${layout.ko}, ${ink.ko}.`,
