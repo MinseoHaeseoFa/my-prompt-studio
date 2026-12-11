@@ -331,7 +331,7 @@
             when: ["subject", "elements"],
             label: "레이어 순서",
             text:
-              "레이어 순서: 아래에서부터 앞쪽 지면, 둘레의 나무와 지형, 중심의 건물, 마지막으로 여행자 순서로 한 겹씩 올라옵니다. 지시한 장면에 없는 대상은 올리지 않습니다."
+              "레이어 순서: 아래에서부터 앞쪽 지면, 둘레의 나무와 지형, 중심의 건물까지 올라오고, 여행자가 있는 장면이면 마지막으로 여행자가 올라옵니다. 지시한 장면에 없는 대상은 올리지 않습니다."
           }
         ],
         en: [
@@ -339,7 +339,7 @@
             when: ["subject", "elements"],
             label: "Layer order",
             text:
-              "Layer order: the near ground rises first, then the trees and terrain around it, then the central building, and last the traveler. No element that is not in the described scene is ever raised."
+              "Layer order: the near ground rises first, then the trees and terrain around it, then the central building, and the traveler last when the scene has one. No element that is not in the described scene is ever raised."
           }
         ]
       },
@@ -432,24 +432,26 @@
       motionEn(ctx) {
         const p = ctx.preset;
         const sky = SKIES[ctx.get("sky").id];
-        const trav = TRAVELERS[ctx.get("traveler").id];
+        const travId = ctx.get("traveler").id;
+        const trav = TRAVELERS[travId];
         const motion = ctx.get("motion");
         const ratio = ctx.get("ratio");
         const build = motion.id === "build";
+        const orderEn = travId === "none" ? p.order.en.replace(", and last the traveler", "") : p.order.en;
 
         if (ctx.brief) {
           return build
             ? [
                 `${ratio.en}, one continuous stop-motion build-up shot, camera locked off.`,
                 `Start: only the sky, the torn paper clouds and the paper sun.`,
-                `Build-up: the paper layers pop up from below one at a time — ${p.order.en} — each with a small bounce and a soft paper shadow, about one layer every 0.6 seconds.`,
-                `Ending: leaves sway slightly, the clouds drift slowly, the final frame holds for two seconds. ${H.cap(trav.short)} stays still.`,
+                `Build-up: the paper layers pop up from below one at a time — ${orderEn} — each with a small bounce and a soft paper shadow, about one layer every 0.6 seconds.`,
+                `Ending: leaves sway slightly, the clouds drift slowly, the final frame holds for two seconds. ${travId === "none" ? "The lowest layer stays empty and still." : H.cap(trav.short) + " stays still."}`,
                 `No camera movement, no cuts, no text, no flags, no watermark.`
               ].join(" ")
             : [
                 `${ratio.en}, six-second seamless loop, camera locked off.`,
                 `${H.cap(motion.en)}.`,
-                `${H.cap(trav.short)} and every paper layer keep their exact positions and shadows.`,
+                `${travId === "none" ? "Every paper layer" : H.cap(trav.short) + " and every paper layer"} keeps its exact position and shadow.`,
                 `First and last frame identical, no cuts, no text, no flags, no watermark.`
               ].join(" ");
         }
@@ -468,10 +470,10 @@
         return [
           `Animate the finished paper-cut artwork into one continuous stop-motion build-up, ${ratio.en}, eight seconds at 24 fps — a real paper construction assembled in front of the camera, never a morph and never a 3D camera move.`,
           `Camera: completely locked off on a tripod. No movement at all — no pan, no tilt, no zoom, no push-in, no parallax, no handheld shake, no cuts, one continuous shot.`,
-          `Layer order: ${p.order.en}.`,
+          `Layer order: ${orderEn}.`,
           `Start (0.0–1.0 s): only the sky bands, the torn paper clouds and the paper sun are on the board; every other layer is absent.`,
           `Build-up (1.0–6.0 s): the sheets arrive from below the frame one at a time, each only after the one before has settled — every sheet pops up with a small bounce, overshoots by about three percent of the frame height, then settles, and a soft paper shadow spreads underneath it. The rhythm is stop-motion: about one layer every 0.6 seconds, no sliding, no cross-fade, no growing or scaling, and no hand or tool ever enters the frame.`,
-          `Ending (6.0–8.0 s): the nearest leaves sway by two or three millimetres once, the torn clouds drift slowly across the sky, ${trav.short} stays completely still, and the last frame holds for the final two seconds.`,
+          `Ending (6.0–8.0 s): the nearest leaves sway by two or three millimetres once, the torn clouds drift slowly across the sky, ${travId === "none" ? "the lowest layer stays empty" : trav.short + " stays completely still"}, and the last frame holds for the final two seconds.`,
           `Light: the daylight stays constant; no flicker, no colour shift and no shadow creeping across the finished build.`,
           `Text: no text, letters, numbers, signs or flags appear at any point, and no watermark or logo is added. Nothing is added beyond the paper layers.`
         ].filter(Boolean).join("\n\n");
@@ -479,24 +481,26 @@
 
       motionKo(ctx) {
         const p = ctx.preset;
-        const trav = TRAVELERS[ctx.get("traveler").id];
+        const travId = ctx.get("traveler").id;
+        const trav = TRAVELERS[travId];
         const motion = ctx.get("motion");
         const ratio = ctx.get("ratio");
         const build = motion.id === "build";
+        const orderKo = travId === "none" ? p.order.ko.replace(", 마지막으로 여행자", "") : p.order.ko;
 
         if (ctx.brief) {
           return build
             ? [
                 `${ratio.ko}, 한 번에 이어지는 스톱모션 적층 장면, 카메라 완전 고정.`,
                 `시작: 하늘과 찢은 종이 구름, 종이 해만 보입니다.`,
-                `적층: 아래에서부터 종이 레이어가 한 겹씩 튀어나옵니다 — ${p.order.ko} — 겹마다 작은 반동과 부드러운 종이 그림자, 0.6초에 한 겹.`,
-                `마무리: 나뭇잎이 살짝 흔들리고 구름이 천천히 흐르며 마지막 프레임을 2초 홀드. ${trav.shortKo}${H.josa(trav.shortKo, "은", "는")} 멈춰 있습니다.`,
+                `적층: 아래에서부터 종이 레이어가 한 겹씩 튀어나옵니다 — ${orderKo} — 겹마다 작은 반동과 부드러운 종이 그림자, 0.6초에 한 겹.`,
+                `마무리: 나뭇잎이 살짝 흔들리고 구름이 천천히 흐르며 마지막 프레임을 2초 홀드. ${travId === "none" ? "가장 앞 겹은 비어 있고 움직이지 않습니다." : trav.shortKo + H.josa(trav.shortKo, "은", "는") + " 멈춰 있습니다."}`,
                 `카메라 이동·컷·글자·깃발·워터마크 없음.`
               ].join(" ")
             : [
                 `${ratio.ko}, 6초 무한 반복, 카메라 완전 고정.`,
                 `${H.cap(motion.ko)}.`,
-                `${trav.shortKo}${H.josa(trav.shortKo, "과", "와")} 모든 종이 겹은 위치와 그림자를 그대로 지킵니다.`,
+                `${travId === "none" ? "모든 종이 겹은" : trav.shortKo + H.josa(trav.shortKo, "과", "와") + " 모든 종이 겹은"} 위치와 그림자를 그대로 지킵니다.`,
                 `첫 프레임과 마지막 프레임 동일, 컷·글자·깃발·워터마크 없음.`
               ].join(" ");
         }
@@ -515,10 +519,10 @@
         return [
           `완성된 종이 공예 작품을 ${ratio.ko} 8초 적층 영상으로 만듭니다. 24fps, 실제 종이 작품을 카메라 앞에서 조립하는 한 번의 연속 장면이며, 모핑도 3D 카메라 이동도 아닙니다.`,
           `카메라: 삼각대에 완전 고정. 팬·틸트·줌·푸시인·시차·핸드헬드 흔들림·컷 없이 한 번에 이어지는 한 장면입니다.`,
-          `레이어 순서: ${p.order.ko}.`,
+          `레이어 순서: ${orderKo}.`,
           `시작 (0.0~1.0초): 하늘 색지 띠와 찢은 종이 구름, 종이 해만 판 위에 있고 다른 겹은 아직 없습니다.`,
           `적층 (1.0~6.0초): 종이 겹이 화면 아래에서부터 한 겹씩 올라오고, 앞 겹이 자리를 잡은 뒤에야 다음 겹이 옵니다. 겹마다 화면 높이의 3퍼센트쯤 튀어올랐다 내려앉는 작은 반동이 있고, 그 아래로 부드러운 종이 그림자가 퍼집니다. 리듬은 스톱모션입니다 — 0.6초에 한 겹, 미끄러지지 않고, 크로스페이드도, 커지거나 작아지는 것도 없으며, 손이나 도구가 화면에 들어오지 않습니다.`,
-          `마무리 (6.0~8.0초): 가장 가까운 잎이 두세 밀리미터 한 번 흔들리고, 찢은 구름이 하늘을 천천히 흐르며, ${trav.shortKo}${H.josa(trav.shortKo, "은", "는")} 완전히 멈춰 있습니다. 마지막 두 초는 마지막 프레임을 그대로 홀드합니다.`,
+          `마무리 (6.0~8.0초): 가장 가까운 잎이 두세 밀리미터 한 번 흔들리고, 찢은 구름이 하늘을 천천히 흐르며, ${travId === "none" ? "가장 앞 겹은 비어 있고 그대로입니다" : trav.shortKo + H.josa(trav.shortKo, "은", "는") + " 완전히 멈춰 있습니다"}. 마지막 두 초는 마지막 프레임을 그대로 홀드합니다.`,
           `빛: 낮빛은 일정합니다. 깜빡임도, 색 변이도, 완성된 적층 위로 그림자가 기어가는 것도 없습니다.`,
           `글자: 화면 어느 순간에도 글자·숫자·간판·깃발이 나타나지 않고, 워터마크나 로고도 더하지 않습니다. 종이 겹 밖의 다른 요소는 더하지 않습니다.`
         ].filter(Boolean).join("\n\n");
