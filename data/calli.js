@@ -1128,6 +1128,83 @@
         ko: "크기가 크게 다른 글자들이 가운데에서 서로 얽히고, 가장 큰 두 덩어리는 아래 왼쪽에, 가는 글자들은 그 사이로 올라갑니다"
       },
       seed: { captionMode: "interlock", ink: "black", accent: "none", layout: "center", seal: "square", sealPos: "end", motion: "still", ratio: "4:5" }
+    },
+    {
+      id: "snowbench",
+      emoji: "🌨️",
+      label: "설경 벤치 캘리",
+      paint: true,
+      thumb: "calli/snowbench.jpg",
+      thumbPos: "center 45%",
+      caption: "눈이 그치면 다시 걸어보자",
+      captions: [
+        "눈이 그치면 다시 걸어보자",
+        "겨울은 천천히 오고 마음도 천천히 녹는다",
+        "소복이 쌓인 하루를 견뎌 낸 나에게"
+      ],
+      paper: {
+        en: "no paper at all — the ground is a painted winter park at dusk: fresh snow lying deep and unmarked across the whole scene, the far edge of the park melting into pale grey mist",
+        ko: "종이가 아니라, 해 질 무렵의 겨울 공원을 그린 바탕 — 장면 전체에 새 눈이 소복하게 쌓여 있고, 공원의 먼 가장자리는 옅은 회색 안개로 풀립니다."
+      },
+      medium: {
+        en: "a brush with black ink writing three short lines straight onto the painting — a clean, upright, deliberately firm hand, the strokes ending square where the brush lifts, and the last line set one step smaller in soft grey ink so it reads as a quiet caption beneath the other two",
+        ko: "그림 위에 바로 쓴 검정 붓글씨 세 줄 — 반듯하고 곧추선, 힘을 주어 또박또박 쓴 손이며 획 끝이 붓이 들린 자리에서 네모지게 끊깁니다. 마지막 한 줄은 한 단계 작게, 부드러운 회색 먹으로 내려앉아 조용한 캡션처럼 읽힙니다"
+      },
+      props: {
+        en: "the painted furniture of the park only — a snow-laden wooden slat bench and a tall vintage cast-iron lamp post standing at the right side, bare thin trees behind them, and a single line of footprints leading away from the bench",
+        ko: "공원이 이미 가진 것뿐 — 오른쪽에 눈을 이고 있는 나무 널 벤치와 키 큰 빈티지 주철 가로등, 그 뒤로 앙상한 나무들, 벤치에서 멀어지는 한 줄의 발자국"
+      },
+      finish: {
+        en: "a soft winter watercolour-and-gouache painting with visible brush texture, a flat even dusk light, and no photographic grain",
+        ko: "붓 질감이 보이는 부드러운 겨울 수채·과슈 그림, 고른 저녁 빛, 사진 입자 없이"
+      },
+      colourNote: {
+        en: "Colour: snow white, cool blue-grey shadow and black ink only; the painting is left entirely in greys and nothing in the frame is tinted warmly.",
+        ko: "색: 눈의 흰색, 푸른 회색 그림자, 검정 먹뿐입니다. 그림의 나머지는 회색으로 남고, 화면 어디에도 따뜻한 색을 더하지 않습니다."
+      },
+      scene: {
+        en: "the painted park fills the right two thirds — bench and lamp post near the right edge, mist and thin trees behind — while the left third stays open white paper where the three lines of writing sit at mid height",
+        ko: "그린 공원이 오른쪽 3분의 2를 채우고 — 벤치와 가로등이 오른쪽 가장자리 가까이, 그 뒤로 안개와 앙상한 나무 — 왼쪽 3분의 1은 빈 흰 종이로 남아 그 가운데 높이에 세 줄의 글씨가 앉습니다"
+      },
+      seed: { captionMode: "block3", ink: "black", accent: "none", layout: "left", seal: "square", sealPos: "br", motion: "breathe", ratio: "4:5" }
+    },
+    {
+      id: "aquaflor",
+      emoji: "🪷",
+      label: "수채화 꽃 캘리",
+      thumb: "calli/aquaflor.jpg",
+      thumbPos: "center 45%",
+      caption: "조금 느려도 제 계절에 핀다",
+      captions: [
+        "조금 느려도 제 계절에 핀다",
+        "마음이 머문 자리에 꽃이 핀다",
+        "서두르지 않아도 피어나는 날이 온다"
+      ],
+      paper: {
+        en: "a clean white sheet of hanji, its fibre smooth and faint, no table edge and no shadow, filling the frame with a plain margin all round",
+        ko: "결이 곱고 섬유가 희미하게 비치는 깨끗한 흰 한지 한 장, 탁자도 그림자도 없이 사방에 단정한 여백을 두고 화면을 채웁니다."
+      },
+      medium: {
+        en: "a fine brush with black ink writing four short Hangul lines — thin crisp strokes that swell at the downstroke and taper to a dry point where the brush lifts, the spacing uneven, one or two characters set a little larger",
+        ko: "검정 먹을 먹인 가는 붓으로 쓴 짧은 한글 네 줄 — 획이 가늘고 또렷하며 내려가는 자리에서 살짝 부풀고 붓이 들린 끝은 마른 점으로 잦아들며, 자간이 고르지 않고 한두 글자가 조금 큽니다"
+      },
+      props: {
+        en: "two open blossoms at the lower left, painted in translucent sky-blue and teal watercolour, each with a fine dark pen outline around its petals and the wash bleeding a little past that line, a small ochre-yellow centre and a thin stem; the rest of the sheet is empty",
+        ko: "왼쪽 아래에 피어난 꽃 두 송이 — 맑고 투명한 하늘색·청록색 수채로 그리고 꽃잎마다 가는 짙은 펜선 윤곽을 둘러 물감이 그 선 밖으로 살짝 번지게 했으며, 작은 황토색 꽃심과 가는 줄기가 있고 종이의 나머지는 비어 있는"
+      },
+      finish: {
+        en: "a flat overhead scan of the sheet, the watercolour drying darker at its edges, the paper's white clean and untouched",
+        ko: "지면을 바로 스캔한 듯한 평면, 수채가 마르며 가장자리가 조금 진해지고 종이의 흰색은 깨끗하게 남은"
+      },
+      colourNote: {
+        en: "Colour: the only colour is the sky-blue and teal watercolour of the two blossoms and their ochre centres; the writing and the paper stand apart from it and no other tint is added.",
+        ko: "색: 색은 두 송이 꽃의 하늘색·청록색 수채와 황토색 꽃심뿐이고, 글씨와 종이는 그와 따로 있으며 다른 색조는 더하지 않습니다."
+      },
+      scene: {
+        en: "the four lines of writing hold the upper middle of the sheet and the two blossoms open at the lower left, with bare white paper between them and a wide margin all round",
+        ko: "네 줄의 글씨가 지면 위쪽 가운데를 잡고 두 송이 꽃이 왼쪽 아래에서 피어나며, 그 사이는 빈 흰 종이이고 사방에 넓은 여백이 남습니다"
+      },
+      seed: { captionMode: "block", ink: "black", accent: "none", layout: "center", seal: "square", sealPos: "br", motion: "light", ratio: "4:5" }
     }
   ];
 
@@ -1148,7 +1225,7 @@
     ink: "#241f19",
     tagline: "한 문장을, 손끝으로",
     summary:
-      "손글씨가 놓인 자리마다 결이 다른 캘리그라피 스타일. 붓펜 엽서, 딥펜 필사, 두꺼운 먹 붓, 찢은 종이 위 데스크 사진, 흑백 필기 영상, 수채 풍경, 무드 콜라주, 미니멀 카드, 크라프트 태그, 흰 천 위 낙관, 그리고 장미를 곁들인 먹글씨·밤하늘과 안개 위 흰 글씨·사다리를 그린 낙서 엽서·캐릭터와 마커 글씨·드라이플라워 카드·여러 색 잉크 노트·수채 정물 그림글씨·그림 위 거리 글씨·낡은 한지 위 세로 두 줄·회벽에 매단 낙엽 줄·국화를 곁들인 붓글씨·첫 단어를 크게 쓴 대자 붓글씨·사진 위에 바로 쓴 손글씨·수묵 담채 바다 생물·크기가 얽힌 자유 구성까지 — 문구와 작가명을 적으면 그 결에 맞는 캘리그라피 프롬프트가 이미지·영상 각 영문·국문으로 나옵니다. 작가명은 붉은 낙관에 새겨집니다.",
+      "손글씨가 놓인 자리마다 결이 다른 캘리그라피 스타일. 붓펜 엽서, 딥펜 필사, 두꺼운 먹 붓, 찢은 종이 위 데스크 사진, 흑백 필기 영상, 수채 풍경, 무드 콜라주, 미니멀 카드, 크라프트 태그, 흰 천 위 낙관, 그리고 장미를 곁들인 먹글씨·밤하늘과 안개 위 흰 글씨·사다리를 그린 낙서 엽서·캐릭터와 마커 글씨·드라이플라워 카드·여러 색 잉크 노트·수채 정물 그림글씨·그림 위 거리 글씨·낡은 한지 위 세로 두 줄·회벽에 매단 낙엽 줄·국화를 곁들인 붓글씨·첫 단어를 크게 쓴 대자 붓글씨·사진 위에 바로 쓴 손글씨·수묵 담채 바다 생물·크기가 얽힌 자유 구성·설경 벤치 캘리·수채화 꽃 캘리까지 — 문구와 작가명을 적으면 그 결에 맞는 캘리그라피 프롬프트가 이미지·영상 각 영문·국문으로 나옵니다. 작가명은 붉은 낙관에 새겨집니다.",
     hero: { src: "calli/seal.jpg", alt: "흰 무명천 위에 세로로 내려 쓴 검정 붓글씨와 붉은 정방 낙관", pos: "center 45%" },
     facts: [
       { k: "바탕", v: "종이 · 천 · 그림", d: "스타일마다 다른 지면" },
@@ -1217,7 +1294,7 @@
       /* 밤·안개·노트·편지 카드와 사진 위·수묵 카드는 먹빛을 카드가 직접 정합니다(inkNote) — 색 칩을 숨깁니다. */
       { key: "ink", type: "swatch", label: "먹빛", options: Object.entries(INKS).map(([id, v]) => ({ id, label: v.label, hex: v.hex })), hideIn: ["night", "fog", "character", "notebook", "overphoto", "inksea"] },
       /* 그림 바탕·장미·호박·낙서·사진·수묵 카드는 색을 카드가 직접 정합니다(colourNote) — 색 칩을 숨깁니다. */
-      { key: "accent", type: "swatch", label: "곁들이는 색", options: Object.entries(ACCENTS).map(([id, v]) => ({ id, label: v.label, hex: v.hex })), hideIn: ["rose", "night", "fog", "doodle", "character", "dryflower", "notebook", "stilllife", "street", "classic", "leafline", "chrys", "bigfirst", "overphoto", "inksea", "freeform"] },
+      { key: "accent", type: "swatch", label: "곁들이는 색", options: Object.entries(ACCENTS).map(([id, v]) => ({ id, label: v.label, hex: v.hex })), hideIn: ["rose", "night", "fog", "doodle", "character", "dryflower", "notebook", "stilllife", "street", "classic", "leafline", "chrys", "bigfirst", "overphoto", "inksea", "freeform", "snowbench", "aquaflor"] },
       { key: "layout", type: "chips", label: "문구 자리", options: Object.entries(LAYOUTS).map(([id, v]) => ({ id, label: v.label })) },
       { key: "motion", type: "chips", label: "영상 움직임", options: Object.entries(MOTIONS).map(([id, v]) => ({ id, ...v })) },
       { key: "ratio", type: "chips", label: "화면 비율", options: MPS.RATIOS }
