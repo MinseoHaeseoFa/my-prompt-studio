@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = (ROOT / "index.html").resolve().as_uri()
 SHOT_DIR = pathlib.Path("/workspace/downloads")
-STYLES = ["linni", "hsh", "yuna", "zen", "mini", "wash", "poster", "calli", "wool"]
+STYLES = ["linni", "hsh", "yuna", "zen", "mini", "wash", "poster", "calli", "wool", "papercut"]
 SIZES = [(1280, 800), (800, 900), (390, 844)]
 BAD = ["사용자 직접 지정 — 최우선", "그리지 마세요", "효력을 잃습니다", "USER OVERRIDE"]
 
@@ -72,7 +72,7 @@ def main():
             page.wait_for_timeout(400)
             rec = {"size": f"{w}x{h}", "load": measure(page)}
 
-            # 9개 스타일 · 프리셋 존재 확인
+            # 10개 스타일 · 프리셋 존재 확인
             for sid in STYLES:
                 page.click(f'#styleTabs [data-style="{sid}"]')
                 page.wait_for_timeout(60)

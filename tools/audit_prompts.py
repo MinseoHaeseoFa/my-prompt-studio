@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 STYLE_FILES = [
     "linni.js", "hsh.js", "yuna.js", "zen.js", "mini.js",
-    "wash.js", "poster.js", "calli.js", "wool.js",
+    "wash.js", "poster.js", "calli.js", "wool.js", "papercut.js",
 ]
 
 

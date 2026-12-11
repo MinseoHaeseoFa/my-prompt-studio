@@ -1144,7 +1144,7 @@
       ],
       paper: {
         en: "no paper at all — the ground is a painted winter park at dusk: fresh snow lying deep and unmarked across the whole scene, the far edge of the park melting into pale grey mist",
-        ko: "종이가 아니라, 해 질 무렵의 겨울 공원을 그린 바탕 — 장면 전체에 새 눈이 소복하게 쌓여 있고, 공원의 먼 가장자리는 옅은 회색 안개로 풀립니다."
+        ko: "종이가 아니라, 해 질 무렵의 겨울 공원을 그린 바탕 — 장면 전체에 새 눈이 소복하게 쌓여 있고, 공원의 먼 가장자리는 옅은 회색 안개로 풀립니다"
       },
       medium: {
         en: "a brush with black ink writing three short lines straight onto the painting — a clean, upright, deliberately firm hand, the strokes ending square where the brush lifts, and the last line set one step smaller in soft grey ink so it reads as a quiet caption beneath the other two",
@@ -1182,7 +1182,7 @@
       ],
       paper: {
         en: "a clean white sheet of hanji, its fibre smooth and faint, no table edge and no shadow, filling the frame with a plain margin all round",
-        ko: "결이 곱고 섬유가 희미하게 비치는 깨끗한 흰 한지 한 장, 탁자도 그림자도 없이 사방에 단정한 여백을 두고 화면을 채웁니다."
+        ko: "결이 곱고 섬유가 희미하게 비치는 깨끗한 흰 한지 한 장, 탁자도 그림자도 없이 사방에 단정한 여백을 두고 화면을 채웁니다"
       },
       medium: {
         en: "a fine brush with black ink writing four short Hangul lines — thin crisp strokes that swell at the downstroke and taper to a dry point where the brush lifts, the spacing uneven, one or two characters set a little larger",

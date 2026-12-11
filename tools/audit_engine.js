@@ -327,7 +327,8 @@
     wash: ["subject", "weather", "place", "outfit", "umbrella", "shot", "palette", "light", "motion"],
     poster: ["season", "palette", "ground", "figures", "sky", "label", "motion"],
     calli: ["captionMode", "seal", "sealPos", "ink", "accent", "layout", "motion"],
-    wool: ["figure", "wool", "tone", "light", "motion"]
+    wool: ["figure", "wool", "tone", "light", "motion"],
+    papercut: ["sky", "traveler", "motion"]
   };
 
   const hiddenKey = (style, preset, key) => {
