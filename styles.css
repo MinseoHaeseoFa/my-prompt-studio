@@ -126,6 +126,14 @@ body[data-style="papercut"] {
   --thumb-ratio: 4 / 5;
   --hero-ratio: 4 / 5;
 }
+body[data-style="motion"] {
+  --accent: #e06a1f;
+  --accent-soft: #fbe6d3;
+  --accent-deep: #a84a12;
+  --shot-ratio: 16 / 9;
+  --thumb-ratio: 16 / 9;
+  --hero-ratio: 16 / 9;
+}
 
 /* ---------- reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }

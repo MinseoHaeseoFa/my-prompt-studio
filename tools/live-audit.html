@@ -19,7 +19,7 @@
 <script>
 (async function () {
   const sizes = [[1280, 800], [800, 900], [390, 844]];
-  const styleIds = ["linni","hsh","yuna","zen","mini","wash","poster","calli","wool","papercut"];
+  const styleIds = ["linni","hsh","yuna","zen","mini","wash","poster","calli","wool","papercut","motion"];
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const results = { pageErrors: [], sizes: [], finishedAt: new Date().toISOString() };
   window.addEventListener("error", (e) => results.pageErrors.push(String(e.message || e.error)));

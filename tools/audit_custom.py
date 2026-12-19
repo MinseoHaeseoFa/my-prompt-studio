@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PicturePrompt Studio — '직접 변경' 회귀 검사.
 
-9개 스타일 × 모든 프리셋 × 입력칸(장면·인물·소품·표시·색) 조합으로 프롬프트 4종을
+11개 스타일 × 모든 프리셋 × 입력칸(장면·인물·소품·표시·색) 조합으로 프롬프트 4종을
 만들어, 우선지시 블록·잔여 문구·빈 문단·중복 문단·글자 가드·직접 입력 내용의
 반영 여부를 확인합니다. 실행: python3 tools/audit_custom.py
 """
@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 STYLE_FILES = [
     "linni.js", "hsh.js", "yuna.js", "zen.js", "mini.js",
-    "wash.js", "poster.js", "calli.js", "wool.js", "papercut.js",
+    "wash.js", "poster.js", "calli.js", "wool.js", "papercut.js", "motion.js",
 ]
 
 

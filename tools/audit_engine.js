@@ -151,6 +151,11 @@
       ["feltCat", /\bfelted wool cat\b|펠트 양모 고양이|펠트 고양이/i],
       ["blanket", /\bwool blanket\b|울 담요/i],
       ["feltFlowers", /\bfelt balls?\b|펠트 (공|꽃)/i]
+    ]],
+    motion: ["mascot", [
+      ["cat", /\b(black cat|cat|kitten)\b|고양이/i],
+      ["dog", /\b(puppy|dog|puppies)\b|강아지/i],
+      ["rabbit", /\b(rabbit|bunny)\b|토끼/i]
     ]]
   };
 
@@ -328,7 +333,8 @@
     poster: ["season", "palette", "ground", "figures", "sky", "label", "motion"],
     calli: ["captionMode", "seal", "sealPos", "ink", "accent", "layout", "motion"],
     wool: ["figure", "wool", "tone", "light", "motion"],
-    papercut: ["sky", "traveler", "motion"]
+    papercut: ["sky", "traveler", "motion"],
+    motion: ["mascot", "duration", "fps", "bgm", "sfx", "ratio"]
   };
 
   const hiddenKey = (style, preset, key) => {

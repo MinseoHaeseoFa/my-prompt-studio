@@ -486,9 +486,11 @@
     const guardNote = $("#guardCustomNote");
     if (guardNote) {
       if (cv.text) {
-        guardNote.innerHTML = style.textGuard
+        guardNote.innerHTML = !style.textGuard
+          ? `직접 입력한 표시 문구 <b>‘${esc(cv.text)}’</b>만 글자로 허용되고, 다른 글자·서명·워터마크·로고는 계속 금지됩니다.`
+          : style.id === "calli"
           ? `직접 입력한 표시 문구 <b>‘${esc(cv.text)}’</b>가 이 스타일의 글귀로 들어가고, <b>낙관·작가명 규칙은 그대로</b> 유지됩니다.`
-          : `직접 입력한 표시 문구 <b>‘${esc(cv.text)}’</b>만 글자로 허용되고, 다른 글자·서명·워터마크·로고는 계속 금지됩니다.`;
+          : `직접 입력한 표시 문구 <b>‘${esc(cv.text)}’</b>가 이 스타일의 화면 문구로 들어가고, <b>그 밖의 글자·워터마크 금지 규칙은 그대로</b> 유지됩니다.`;
         guardNote.hidden = false;
       } else {
         guardNote.hidden = true;
@@ -1055,7 +1057,7 @@
       const ss = state();
       const key = btn.dataset.key;
       const val = btn.dataset.val;
-      const spec = style.controls.find((c) => c.key === key);
+      const spec = style.controls.find((c) => c.key === key || (key === "captionMode" && c.key === "caption"));
       if (!spec) return;
 
       if (key === "captionMode") {
