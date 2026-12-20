@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PicturePrompt Studio — 프롬프트 전수 점검 실행기.
 
-data/*.js 빌더를 QuickJS로 그대로 실행해 스타일 11종 × 프리셋 × 옵션 조합의
+data/*.js 빌더를 QuickJS로 그대로 실행해 스타일 14종 × 프리셋 × 옵션 조합의
 4종 프롬프트를 생성하고, tools/audit_engine.js 의 규칙으로 모순을 모읍니다.
 
     python3 tools/audit_prompts.py            # 요약 + 실패 목록
@@ -19,6 +19,7 @@ DATA = ROOT / "data"
 STYLE_FILES = [
     "linni.js", "hsh.js", "yuna.js", "zen.js", "mini.js",
     "wash.js", "poster.js", "calli.js", "wool.js", "papercut.js", "motion.js",
+    "paperdiorama.js", "minidiorama.js", "vignette.js",
 ]
 
 

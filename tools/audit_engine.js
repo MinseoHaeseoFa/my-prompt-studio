@@ -334,7 +334,10 @@
     calli: ["captionMode", "seal", "sealPos", "ink", "accent", "layout", "motion"],
     wool: ["figure", "wool", "tone", "light", "motion"],
     papercut: ["sky", "traveler", "motion"],
-    motion: ["mascot", "duration", "fps", "bgm", "sfx", "ratio"]
+    motion: ["mascot", "duration", "fps", "bgm", "sfx", "ratio"],
+    paperdiorama: ["place", "season", "time", "weather", "motion", "camera"],
+    minidiorama: ["form", "place", "season", "time", "weather", "motion", "camera"],
+    vignette: ["place", "season", "time", "weather", "motion", "camera"]
   };
 
   const hiddenKey = (style, preset, key) => {

@@ -134,6 +134,30 @@ body[data-style="motion"] {
   --thumb-ratio: 16 / 9;
   --hero-ratio: 16 / 9;
 }
+body[data-style="paperdiorama"] {
+  --accent: #2b8c89;
+  --accent-soft: #dcf1ee;
+  --accent-deep: #1c615f;
+  --shot-ratio: 9 / 16;
+  --thumb-ratio: 9 / 16;
+  --hero-ratio: 9 / 16;
+}
+body[data-style="minidiorama"] {
+  --accent: #5f7f4e;
+  --accent-soft: #e9f0e2;
+  --accent-deep: #3f5a33;
+  --shot-ratio: 9 / 16;
+  --thumb-ratio: 9 / 16;
+  --hero-ratio: 9 / 16;
+}
+body[data-style="vignette"] {
+  --accent: #a9714b;
+  --accent-soft: #f5e7db;
+  --accent-deep: #7a4d31;
+  --shot-ratio: 9 / 16;
+  --thumb-ratio: 9 / 16;
+  --hero-ratio: 9 / 16;
+}
 
 /* ---------- reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }

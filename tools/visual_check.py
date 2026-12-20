@@ -3,7 +3,7 @@
 
 3해상도(1280×800, 800×900, 390×844)에서
   1) 가로 넘침 0px, 2) 콘솔 오류 0건,
-  3) 11개 스타일 × 직접 변경 입력에서 프롬프트 4종이 모순 없이 바뀌는지
+  3) 14개 스타일 × 직접 변경 입력에서 프롬프트 4종이 모순 없이 바뀌는지
 를 확인하고 스크린샷을 남깁니다.
 
     python3 tools/visual_check.py
@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = (ROOT / "index.html").resolve().as_uri()
 SHOT_DIR = pathlib.Path("/workspace/downloads")
-STYLES = ["linni", "hsh", "yuna", "zen", "mini", "wash", "poster", "calli", "wool", "papercut", "motion"]
+STYLES = ["linni", "hsh", "yuna", "zen", "mini", "wash", "poster", "calli", "wool", "papercut", "motion", "paperdiorama", "minidiorama", "vignette"]
 SIZES = [(1280, 800), (800, 900), (390, 844)]
 BAD = ["사용자 직접 지정 — 최우선", "그리지 마세요", "효력을 잃습니다", "USER OVERRIDE"]
 
@@ -72,7 +72,7 @@ def main():
             page.wait_for_timeout(400)
             rec = {"size": f"{w}x{h}", "load": measure(page)}
 
-            # 11개 스타일 · 프리셋 존재 확인
+            # 14개 스타일 · 프리셋 존재 확인
             for sid in STYLES:
                 page.click(f'#styleTabs [data-style="{sid}"]')
                 page.wait_for_timeout(60)
