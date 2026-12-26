@@ -158,6 +158,17 @@ body[data-style="vignette"] {
   --thumb-ratio: 9 / 16;
   --hero-ratio: 9 / 16;
 }
+/* 15. UIDASH — UI·대시보드 모션. 대시보드 금강(Glacier Blue) 계열 + 16:9 화면 캡처 */
+body[data-style="uidash"] {
+  --accent: #1579e6;
+  --accent-soft: #eaf6ff;
+  --accent-deep: #0d3e7c;
+  --ink: #0f172a;
+  --shot-ratio: 16 / 9;
+  --thumb-ratio: 16 / 9;
+  --hero-ratio: 16 / 9;
+}
+body[data-style="uidash"] .hero h1 .hand { font-family: var(--sans); font-weight: 700; letter-spacing: -.02em; -webkit-text-stroke: 0; }
 
 /* ---------- reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -490,6 +501,7 @@ main { display: block; }
   border: 1px solid rgba(36, 31, 25, .18); display: block;
 }
 .swatch:hover { border-color: var(--accent); }
+.swatch i.swatch-ramp { width: 38px; border-radius: 6px; }
 .swatch[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); font-weight: 600; }
 
 .controls-foot { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 2px; }

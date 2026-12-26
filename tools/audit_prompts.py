@@ -20,6 +20,7 @@ STYLE_FILES = [
     "linni.js", "hsh.js", "yuna.js", "zen.js", "mini.js",
     "wash.js", "poster.js", "calli.js", "wool.js", "papercut.js", "motion.js",
     "paperdiorama.js", "minidiorama.js", "vignette.js",
+    "uidash.js",
 ]
 
 

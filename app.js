@@ -291,11 +291,15 @@
 
     if (spec.type === "swatch") {
       const opts = (spec.options || [])
-        .map(
-          (o) => `<button type="button" class="swatch" data-key="${spec.key}" data-val="${o.id}" aria-pressed="${ss.c[spec.key] === o.id}">
-            <i style="background:${esc(o.hex || "#ccc")}"></i><span>${esc(o.label)}</span>
-          </button>`
-        )
+        .map((o) => {
+          /* 6단 램프처럼 여러 색을 한 번에 보여 줄 때는 o.ramp(HEX 배열)를 그라데이션 띠로 그립니다 */
+          const sw = Array.isArray(o.ramp) && o.ramp.length
+            ? `<i class="swatch-ramp" style="background:linear-gradient(90deg,${o.ramp.map(esc).join(",")})"></i>`
+            : `<i style="background:${esc(o.hex || "#ccc")}"></i>`;
+          return `<button type="button" class="swatch" data-key="${spec.key}" data-val="${o.id}" aria-pressed="${ss.c[spec.key] === o.id}"${o.use ? ` title="${esc(o.use)}"` : ""}>
+            ${sw}<span>${esc(o.label)}</span>
+          </button>`;
+        })
         .join("");
       return `<div class="field" role="group" aria-label="${esc(spec.label)}">
         <p class="f-label">${esc(spec.label)}</p>

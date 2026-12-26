@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = (ROOT / "index.html").resolve().as_uri()
 SHOT_DIR = pathlib.Path("/workspace/downloads")
-STYLES = ["linni", "hsh", "yuna", "zen", "mini", "wash", "poster", "calli", "wool", "papercut", "motion", "paperdiorama", "minidiorama", "vignette"]
+STYLES = ["linni", "hsh", "yuna", "zen", "mini", "wash", "poster", "calli", "wool", "papercut", "motion", "paperdiorama", "minidiorama", "vignette", "uidash"]
 SIZES = [(1280, 800), (800, 900), (390, 844)]
 BAD = ["사용자 직접 지정 — 최우선", "그리지 마세요", "효력을 잃습니다", "USER OVERRIDE"]
 
